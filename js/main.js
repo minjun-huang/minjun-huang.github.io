@@ -279,9 +279,68 @@ function splitBlock(block) {
   return wrap;
 }
 
+// Scroll walkthrough: steps scroll on the left, one screen stays pinned on the right.
+// No scroll hijacking; under 900px each step carries its own screen instead.
+let scrollyCount = 0;
+function scrollyBlock(block) {
+  scrollyCount += 1;
+  const afterId = `scrolly-after-${scrollyCount}`;
+  const wrap = el("div", "scrolly");
+  const skip = el("a", "label scrolly__skip", `${block.skip || "Skip the walkthrough"} \u2193`);
+  skip.href = `#${afterId}`;
+  const grid = el("div", "scrolly__grid");
+  const steps = el("div", "scrolly__steps");
+  const figure = el("div", "scrolly__figure");
+  figure.setAttribute("aria-hidden", "true");
+  const screen = el("div", "scrolly__screen");
+  const pinned = [];
+  block.steps.forEach((step, i) => {
+    const item = el("article", i === 0 ? "scrolly__step is-active" : "scrolly__step");
+    item.dataset.step = i;
+    const time = el("p", "label scrolly__time");
+    time.append(el("span", "scrolly__clock", step.time), el("span", "", step.tag));
+    const inline = el("img", "scrolly__inline");
+    inline.src = step.src;
+    inline.alt = step.alt;
+    inline.width = step.width;
+    inline.height = step.height;
+    inline.loading = "lazy";
+    item.append(time, el("h3", "scrolly__title", step.title), el("p", "body", step.text), inline);
+    steps.append(item);
+    const img = el("img", i === 0 ? "is-on" : "");
+    img.src = step.src;
+    img.alt = "";
+    img.width = step.width;
+    img.height = step.height;
+    pinned.push(img);
+    screen.append(img);
+  });
+  figure.append(screen);
+  grid.append(steps, figure);
+  const after = el("div", "scrolly__after");
+  after.id = afterId;
+  after.tabIndex = -1;
+  wrap.append(skip, grid, after);
+
+  if ("IntersectionObserver" in window) {
+    const items = [...steps.children];
+    const show = (n) => {
+      items.forEach((s, k) => s.classList.toggle("is-active", k === n));
+      pinned.forEach((m, k) => m.classList.toggle("is-on", k === n));
+    };
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && show(Number(e.target.dataset.step))),
+      { rootMargin: "-45% 0px -45% 0px" }
+    );
+    items.forEach((s) => observer.observe(s));
+  }
+  return wrap;
+}
+
 function renderBlock(block, project, sectionIndex) {
   if (block.type === "section") return sectionRule(sectionIndex, block.value);
   if (block.type === "split") return splitBlock(block);
+  if (block.type === "scrolly") return scrollyBlock(block);
   if (block.type === "compare") {
     const wrap = el("div", "compare");
     wrap.append(el("span", "label spec__label", block.label));
@@ -377,7 +436,8 @@ async function renderCase(root) {
       if (block.type === "section") sectionIndex += 1;
       const element = renderBlock(block, project, sectionIndex);
       blocks.append(element);
-      reveal(element);
+      // The walkthrough is never hidden behind a reveal: its pinned screen must be there when you arrive.
+      if (block.type !== "scrolly") reveal(element);
     });
 
     const next = nextProject(projects, project);
