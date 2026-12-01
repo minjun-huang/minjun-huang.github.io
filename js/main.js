@@ -337,10 +337,33 @@ function scrollyBlock(block) {
   return wrap;
 }
 
+// Everyman's motif: the window when food comes to your seat, drawn as one bar.
+function timelineBlock(block) {
+  const wrap = el("div", "timeline");
+  wrap.setAttribute("role", "img");
+  wrap.setAttribute("aria-label", `${block.label}: ${block.start.time} to ${block.end.time}. ${block.after}`);
+  wrap.append(el("span", "label timeline__label", block.label));
+  const bar = el("div", "timeline__bar");
+  bar.append(el("span", "timeline__window"));
+  wrap.append(bar);
+  const marks = el("div", "timeline__marks");
+  [block.start, block.end].forEach((m) => {
+    const mark = el("div", "timeline__mark");
+    mark.append(el("strong", "timeline__time", m.time), el("span", "timeline__text", m.text));
+    marks.append(mark);
+  });
+  const after = el("div", "timeline__mark timeline__mark--after");
+  after.append(el("span", "timeline__text", block.after));
+  marks.append(after);
+  wrap.append(marks);
+  return wrap;
+}
+
 function renderBlock(block, project, sectionIndex) {
   if (block.type === "section") return sectionRule(sectionIndex, block.value);
   if (block.type === "split") return splitBlock(block);
   if (block.type === "scrolly") return scrollyBlock(block);
+  if (block.type === "timeline") return timelineBlock(block);
   if (block.type === "compare") {
     const wrap = el("div", "compare");
     wrap.append(el("span", "label spec__label", block.label));
@@ -427,6 +450,7 @@ async function renderCase(root) {
     }
 
     document.title = `${project.title}, MinJun Huang`;
+    if (project.theme) document.body.classList.add(`theme-${project.theme}`);
 
     const back = el("a", "label back-link", "Back to work");
     back.href = "index.html#work";

@@ -98,13 +98,37 @@ window.PROJECTS = [
     },
   {
     slug: "everyman",
-    status: "wip",
+    theme: "cinema",
     title: "Everyman",
     year: 2026,
     summary: "Seat ordering only works while the trailers run. A concept redesign that tells guests before they arrive.",
-    tags: ["Mobile app", "UX research", "UI design", "In progress"],
-    cover: "assets/everyman/cover.webp?v=1",
-    blocks: []
+    tags: ["Mobile app", "UI design", "Concept redesign"],
+    cover: "assets/everyman/cover.webp?v=3",
+    blocks: [
+      {"type": "split", "variant": "hero", "label": "UX / UI case study · 2026", "title": "Seat ordering only works while the trailers run. A concept redesign that tells guests before they arrive.", "text": "Unsolicited concept. Not affiliated with Everyman. Film images from Wicker, Hamnet and Casablanca, shown for illustration only.", "headFacts": [{"k": "Role", "v": "UX/UI designer, solo"}, {"k": "Context", "v": "Self-initiated concept"}, {"k": "Tools", "v": "Figma"}], "image": {"src": "assets/everyman/s-open.webp?v=2", "alt": "The ticket during the trailers: dark screen, 18 minutes left, last orders 20:25, and an Order food and drinks button", "width": 600, "height": 1298}},
+      {"type": "timeline", "label": "Order to your seat", "start": {"time": "20:00", "text": "Trailers start"}, "end": {"time": "20:25", "text": "Last orders"}, "after": "Film starts. Order at the bar."}, {"type": "section", "value": "The problem"},
+      {"type": "heading", "value": "Three ways to order to your seat. The app shows none of them."},
+      {"type": "text", "value": "Everyman brings food and drinks to your sofa. Its FAQ lists three ways to order once you are seated: wait for a team member, scan the QR code on your table, or follow a link in the confirmation email. The app, where the ticket lives, mentions none of them."},
+      {"type": "text", "value": "On one day at Baker Street I counted about 130 guests. More than 80 asked staff how to order food. Almost everyone who didn't ask had been before."},
+      {"type": "text", "value": "Ordering to the seat closes shortly before the film begins, so the window is about as long as the trailers. The ordering page knows when it opens and closes, but a guest only sees those times after scanning the code."},
+      {"type": "split", "label": "Findings", "title": "Four findings shaped the redesign.", "rows": [{"title": "Guests ask how to order, not whether they can.", "text": "Home and the booking confirmation list the three ways before the visit."}, {"title": "Opening and closing times appear only after you scan.", "text": "The ticket shows both times from the moment you book."}, {"title": "When ordering is closed, the page only offers a way back to its home page.", "text": "The closed state points to the bar and its menu."}, {"title": "The table sticker carries a QR code and a seat number, nothing else.", "text": "The sticker says what the code does and until when."}]},
+      {"type": "section", "value": "Decision"},
+      {"type": "heading", "value": "No new ordering system."},
+      {"type": "text", "value": "The Order button opens the seat ordering page Everyman already runs, with the seat filled in, the same page the email link opens today. I considered building menus and payment into the app and left them out. The gap is in telling people, not in taking orders."},
+      {"type": "section", "value": "Screens"},
+      {"type": "image", "value": "assets/everyman/cover.webp?v=3", "alt": "The booking confirmation and a reminder on the lock screen", "width": 1000, "height": 667, "mobile": {"no": "01", "title": "Told at booking", "text": "The confirmation says when ordering opens, when last orders are, and the three ways to order. A reminder before the film is switched on.", "shots": [{"src": "assets/everyman/s-booked.webp?v=2", "label": "booked", "caption": "", "width": 600, "height": 1298}, {"src": "assets/everyman/s-push.webp?v=2", "label": "19:30", "caption": "", "width": 600, "height": 1298}]}},
+      {"type": "image", "value": "assets/everyman/cover.webp?v=3", "alt": "The ticket before, during and after seat ordering", "width": 1000, "height": 667, "mobile": {"no": "02", "title": "One ticket, three states", "text": "Before the trailers the ticket counts down to opening. While they run it turns dark, shows the minutes left and carries the Order button. After last orders it points to the bar.", "shots": [{"src": "assets/everyman/s-before.webp?v=2", "label": "before", "caption": "", "width": 600, "height": 1298}, {"src": "assets/everyman/s-open.webp?v=2", "label": "open", "caption": "", "width": 600, "height": 1298}, {"src": "assets/everyman/s-closed.webp?v=2", "label": "closed", "caption": "", "width": 600, "height": 1298}]}},
+      {"type": "image", "value": "assets/everyman/cover.webp?v=3", "alt": "The lock screen during the trailers and the ticket list", "width": 1000, "height": 667, "mobile": {"no": "03", "title": "Minutes left, without opening the app", "text": "While the trailers run, the lock screen shows the time left. The room is already dark by then, so it is a quiet Live Activity and not a push notification. The ticket list shows the same state in one line.", "shots": [{"src": "assets/everyman/s-live.webp?v=1", "label": "lock screen", "caption": "", "width": 600, "height": 1298}, {"src": "assets/everyman/s-tickets.webp?v=3", "label": "tickets", "caption": "", "width": 600, "height": 1298}]}},
+      {"type": "image", "value": "assets/everyman/cover.webp?v=3", "alt": "Home, What's on and a film page", "width": 1000, "height": 667, "mobile": {"no": "04", "title": "Before the visit", "text": "Home opens on the next visit and explains how food works at this cinema. What's on and the film page repeat it in one line.", "shots": [{"src": "assets/everyman/s-home.webp?v=3", "label": "home", "caption": "", "width": 600, "height": 1298}, {"src": "assets/everyman/s-whatson.webp?v=3", "label": "what's on", "caption": "", "width": 600, "height": 1298}, {"src": "assets/everyman/s-film.webp?v=2", "label": "film", "caption": "", "width": 600, "height": 1298}]}},
+      {"type": "image", "value": "assets/everyman/cover.webp?v=3", "alt": "The seat map and the account screen", "width": 1000, "height": 667, "mobile": {"no": "05", "title": "Seats and account", "text": "Sofas for two are drawn as pairs, and one line says how far the row is from the screen. The app stays light and turns dark only while the trailers run.", "shots": [{"src": "assets/everyman/s-seats.webp?v=1", "label": "seats", "caption": "", "width": 600, "height": 1298}, {"src": "assets/everyman/s-account.webp?v=1", "label": "account", "caption": "", "width": 600, "height": 1298}]}},
+      {"type": "split", "label": "Table sticker", "title": "The sticker says what the code is for.", "text": "Today it carries a QR code and a seat number. The redesign adds what the code does and until when it works.", "image": {"src": "assets/everyman/s-sticker.webp?v=1", "alt": "Redesigned table sticker: QR code, seat A3, Scan to order to your seat, until the film starts, after that order at the bar", "width": 748, "height": 358}},
+      {"type": "section", "value": "Limits"},
+      {"type": "heading", "value": "What this concept rests on."},
+      {"type": "list", "items": ["The count is one day at one venue.", "I have not seen the confirmation email. The design assumes its link behaves like the page behind the table code.", "Times in the screens are examples. Last orders vary between venues and films."]},
+      {"type": "section", "value": "Next"},
+      {"type": "heading", "value": "What comes next."},
+      {"type": "list", "items": ["Show the confirmation screen to five first-time guests and ask how to order, until when, and where it arrives.", "Add photos of the view from the front, middle and back rows to the seat map.", "Count how many guests are turned away after last orders."]}
+    ]
   }
 ]
 ;
