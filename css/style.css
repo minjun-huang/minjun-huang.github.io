@@ -1702,10 +1702,9 @@ main {
 }
 .theme-cinema .feature-m { background: #080707; }
 .theme-cinema .feature-m__no { color: #2E2928; }
-.theme-cinema .feature-m__shot img,
-.theme-cinema .spec__image,
-.theme-cinema .case-image {
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 24px 80px -24px rgba(238, 156, 166, .28);
+/* Phone screens get the device's rounded corners; no glow. */
+.theme-cinema img[src*="everyman/s-"]:not([src*="sticker"]) {
+  border-radius: 11% / 5.1%;
 }
 .theme-cinema .section-rule { position: relative; }
 .theme-cinema .section-rule::before {
