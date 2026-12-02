@@ -501,8 +501,13 @@ function initProjector() {
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
   window.addEventListener("scroll", kick, { passive: true });
   window.addEventListener("pointermove", (e) => {
-    // Pointer low on the screen tilts the beam down, high tilts it up: at most 6 degrees.
-    target = ((e.clientY / window.innerHeight) - 0.45) * 12;
+    // Aim the beam at the pointer, measured from the lens, capped at 15 degrees either way.
+    // The beam points left from its pivot, so a pointer below the lens needs a negative (anticlockwise) turn.
+    const box = wrap.getBoundingClientRect();
+    const lensX = box.left + box.width * (32 / 360), lensY = box.top + box.height * (190 / 300);
+    const dx = lensX - e.clientX, dy = e.clientY - lensY;
+    const angle = (Math.atan2(dy, Math.max(dx, 1)) * 180) / Math.PI;
+    target = -Math.max(-15, Math.min(15, angle));
     kick();
   }, { passive: true });
 }
