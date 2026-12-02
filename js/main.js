@@ -439,6 +439,74 @@ function renderMissing(root, message) {
   root.replaceChildren(back, el("h1", "h2", message));
 }
 
+// Everyman background: a line-drawn projector. Its reels turn as you scroll (the film advances)
+// and its beam leans a few degrees toward the pointer. Decorative only; off for reduced motion and under 900px.
+function initProjector() {
+  if (window.matchMedia("(max-width: 899px)").matches) return;
+  const wrap = el("div", "projector");
+  wrap.setAttribute("aria-hidden", "true");
+  const P = (cx, cy, r, a) => `${(cx + r * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(cy + r * Math.sin(a * Math.PI / 180)).toFixed(1)}`;
+  const window_ = (cx, cy, a) => `<path class="pj-win" d="M${P(cx, cy, 18, a - 34)} L${P(cx, cy, 43, a - 30)} A43 43 0 0 1 ${P(cx, cy, 43, a + 30)} L${P(cx, cy, 18, a + 34)} A18 18 0 0 0 ${P(cx, cy, 18, a - 34)} Z"/>`;
+  const reel = (cx, cy) => `<g class="projector__reel" style="transform-origin:${cx}px ${cy}px">
+    <circle class="pj-solid" cx="${cx}" cy="${cy}" r="52"/><circle cx="${cx}" cy="${cy}" r="48"/>
+    <circle class="pj-film" cx="${cx}" cy="${cy}" r="36"/>
+    ${[90, 210, 330].map((a) => window_(cx, cy, a)).join("")}
+    <circle cx="${cx}" cy="${cy}" r="14"/><circle cx="${cx}" cy="${cy}" r="5"/>
+  </g>`;
+  wrap.innerHTML = `<div class="projector__beam"></div>
+  <svg class="projector__body" viewBox="0 0 360 300" fill="none">
+    <path d="M113 122 L121 150 M125 122 L131 150"/><path d="M236 122 L231 135 M246 122 L243 135"/>
+    ${reel(119, 70)}${reel(241, 70)}
+    <path class="pj-strip" d="M71 82 C 74 130, 92 150, 104 156"/><path class="pj-perf" d="M71 82 C 74 130, 92 150, 104 156"/>
+    <path class="pj-strip" d="M160 226 C 190 238, 208 200, 212 150 S 205 112, 197 100"/><path class="pj-perf" d="M160 226 C 190 238, 208 200, 212 150 S 205 112, 197 100"/>
+    <rect class="pj-solid" x="88" y="148" width="116" height="88" rx="6"/>
+    <rect class="pj-solid" x="200" y="134" width="92" height="102" rx="7"/>
+    <path d="M262 134 V120 H286 V134 M258 120 H290"/>
+    ${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${214 + i * 11} 150 V182"/>`).join("")}
+    <circle cx="246" cy="208" r="13"/><circle cx="246" cy="208" r="6"/>
+    <circle cx="110" cy="166" r="9"/><circle class="pj-teeth" cx="110" cy="166" r="12"/>
+    <circle cx="156" cy="218" r="9"/><circle class="pj-teeth" cx="156" cy="218" r="12"/>
+    <circle cx="170" cy="178" r="15"/><circle cx="170" cy="178" r="5"/><path d="M170 163 V193 M155 178 H185"/>
+    <rect x="114" y="200" width="28" height="9" rx="1.5"/><circle cx="190" cy="224" r="3.5"/>
+    <rect class="pj-solid" x="62" y="170" width="28" height="40" rx="3"/>
+    <rect class="pj-solid" x="42" y="175" width="20" height="30" rx="2"/><path d="M50 175 V205 M56 175 V205"/>
+    <rect class="pj-solid" x="32" y="170" width="10" height="40" rx="3"/>
+    <ellipse class="pj-lens" cx="32" cy="190" rx="3" ry="14"/>
+    <path d="M178 236 V262 M206 236 V262"/><rect class="pj-solid" x="110" y="262" width="168" height="12" rx="6"/>
+    <path d="M122 274 V282 H140 V274 M248 274 V282 H266 V274"/>
+  </svg>`;
+  document.body.prepend(wrap);
+  // Wide screens: pin it in the empty margin right of the content column, where it never covers anything.
+  // Narrower screens have no margin, so it sits at the top of the page and scrolls away with the hero.
+  const place = () => {
+    const col = document.querySelector("main.wrap") || document.querySelector("main");
+    const right = col ? col.getBoundingClientRect().right - parseFloat(getComputedStyle(col).paddingRight) : window.innerWidth;
+    const gutter = window.innerWidth - right;
+    const pinned = gutter >= 360;
+    wrap.classList.toggle("projector--pinned", pinned);
+    wrap.style.right = pinned ? `${Math.max(16, (gutter - 330) / 2)}px` : "";
+  };
+  place();
+  window.addEventListener("resize", place, { passive: true });
+  const reels = wrap.querySelectorAll(".projector__reel");
+  const beam = wrap.querySelector(".projector__beam");
+  if (reducedMotion) return;
+  let target = 0, current = 0, raf = 0;
+  const frame = () => {
+    current += (target - current) * 0.08;
+    beam.style.transform = `rotate(${current.toFixed(2)}deg)`;
+    reels.forEach((r) => { r.style.transform = `rotate(${(window.scrollY * 0.25) % 360}deg)`; });
+    raf = Math.abs(target - current) > 0.01 ? requestAnimationFrame(frame) : 0;
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  window.addEventListener("scroll", kick, { passive: true });
+  window.addEventListener("pointermove", (e) => {
+    // Pointer low on the screen tilts the beam down, high tilts it up: at most 6 degrees.
+    target = ((e.clientY / window.innerHeight) - 0.45) * 12;
+    kick();
+  }, { passive: true });
+}
+
 async function renderCase(root) {
   const slug = new URLSearchParams(window.location.search).get("slug");
   try {
@@ -451,6 +519,7 @@ async function renderCase(root) {
 
     document.title = `${project.title}, MinJun Huang`;
     if (project.theme) document.body.classList.add(`theme-${project.theme}`);
+    if (project.theme === "cinema") initProjector();
 
     const back = el("a", "label back-link", "Back to work");
     back.href = "index.html#work";

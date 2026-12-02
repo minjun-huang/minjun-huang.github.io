@@ -1777,3 +1777,24 @@ main {
   font-weight: 400;
   letter-spacing: -0.01em;
 }
+
+/* Projector in the dark room, behind everything. */
+.projector { position: absolute; top: 84px; right: 2vw; width: 330px; height: 275px; z-index: 0; pointer-events: none; }
+.projector--pinned { position: fixed; top: 22vh; }
+.projector__body { position: relative; width: 100%; height: 100%; stroke: #6A5F5B; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.projector__body .pj-solid { fill: #151212; }
+.projector__body .pj-film { fill: #1E1A19; stroke: #4A413E; }
+.projector__body .pj-win { fill: #0F0D0D; }
+.projector__body .pj-strip { stroke: #2E2826; stroke-width: 6; }
+.projector__body .pj-perf { stroke: #6A5F5B; stroke-width: 1.2; stroke-dasharray: 2 4; }
+.projector__body .pj-teeth { stroke-dasharray: 1.5 2.6; }
+.projector__body .pj-lens { fill: #F6E7E2; stroke: none; opacity: .85; }
+.projector__reel { transition: none; }
+.projector__beam {
+  position: absolute; top: calc(174px - 35vh); left: calc(29px - 110vw); width: 110vw; height: 70vh;
+  transform-origin: 100% 50%;
+  background: linear-gradient(270deg, rgba(255, 236, 228, .10), rgba(255, 236, 228, 0) 85%);
+  clip-path: polygon(100% 50%, 0 0, 0 100%);
+}
+.theme-cinema .nav, .theme-cinema main, .theme-cinema .footer { position: relative; z-index: 1; }
+.theme-cinema .nav { z-index: 10; position: sticky; }
