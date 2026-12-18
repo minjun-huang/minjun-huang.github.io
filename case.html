@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    if (new URLSearchParams(location.search).get("slug") === "greener") {
+      location.replace("greener.html" + location.search + location.hash);
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Case study by MinJun Huang</title>
   <meta name="description" content="Case study by MinJun Huang, UX/UI designer based in London.">

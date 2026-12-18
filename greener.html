@@ -1,0 +1,1526 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greener · V1 &amp; V2 · MinJun Huang</title>
+<meta name="description" content="A UX case study on helping Kingston residents find a short park task and submit a photo for review.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MinJun Huang">
+  <meta property="og:title" content="Greener · UX case study by MinJun Huang">
+  <meta property="og:description" content="A UX case study on helping Kingston residents find a short park task and submit a photo for review.">
+  <meta property="og:url" content="https://minjun-huang.github.io/greener.html">
+  <meta property="og:image" content="https://minjun-huang.github.io/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MinJun Huang. UX/UI designer based in London.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://minjun-huang.github.io/greener.html">
+<!--Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+--><style>@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(assets/greener/type-01170409e32e.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(assets/greener/type-bf52802dc93c.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(assets/greener/type-bed60488c2f5.ttf) format('truetype');
+}
+*{box-sizing:border-box}
+:root{--line:#d7d8d4;--green:#465b3c;--muted:#535551;--gap:clamp(24px,4vw,64px)}
+body{margin:0;background:#f6f6f6;color:#10110f;font:17px/1.52 Archivo,Arial,sans-serif}
+.wrap{width:min(89%,1280px);margin:auto}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button{cursor:pointer;font:inherit;color:inherit;padding:0;border:none;background:none}
+:focus-visible{outline:3px solid #2357b3;outline-offset:3px}
+img{width:100%;height:auto;display:block}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3{line-height:1.1;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(28px,2.7vw,42px);max-width:23ch}
+h3{font-size:clamp(21px,1.85vw,28px)}
+p{color:var(--muted);max-width:60ch;text-wrap:pretty}
+p+p,h2+p,h3+p{margin-top:14px}
+.label,dt,figcaption{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:500;line-height:1.4}
+header{position:sticky;top:0;background:#f6f6f6;z-index:3;border-bottom:1px solid var(--line)}
+nav,.rule,.end{display:flex;align-items:center;gap:24px}
+header a:first-child{margin-right:auto}
+nav a,.rule a,.end>a{display:flex;align-items:center;min-height:48px}
+.pair{display:grid;grid-template-columns:4fr 6fr;gap:var(--gap)}
+dt,figcaption,.rule{color:var(--muted)}
+#contents,.rule,.end{justify-content:space-between;border-top:1px solid var(--line)}
+#contents{border-bottom:1px solid var(--line);padding:6px 0;flex-wrap:wrap;gap:0 14px}
+section,#contents{scroll-margin-top:56px}
+section{margin:clamp(54px,6vw,100px) 0}
+.rule{margin-bottom:22px}
+#research{margin-top:24px}
+#research .rule{border:0}
+.comparisons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:32px 0}
+article h3{margin-top:20px}
+article p{font-size:16px}
+.zoom{display:block;width:100%;cursor:zoom-in}
+article .zoom{background:#f1f0ec}
+article img{max-width:560px;margin:auto}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{font-weight:500;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;padding:18px 0;line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:24px;line-height:1}
+details[open]>summary:after{content:'−'}
+.flow{margin:28px 0;background:#eaece6;padding:clamp(18px,3vw,44px)}
+.switch{display:flex;gap:24px;border-bottom:1px solid #bec5b9}
+.switch button{min-height:48px;padding:0 4px;color:#4d5649;border-bottom:3px solid transparent;font-weight:500}
+.switch [aria-pressed=true]{color:#192c14;border-color:var(--green);font-weight:700}
+.stage:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,270px));gap:var(--gap);margin-top:32px}
+.stage h3{font-size:clamp(25px,2.4vw,36px)}
+.stage p{max-width:36ch}
+figcaption{margin-top:10px;text-align:center}
+.gallery{display:flex;justify-content:center;gap:22px;margin:16px 0 32px}
+.gallery figure{max-width:245px;min-width:0}
+.gallery img,.stage img{aspect-ratio:588/1275;object-fit:contain}
+.palette{display:flex;margin-bottom:16px;font-size:14px}
+.palette span{flex:1;padding:22px 0;text-align:center;color:white;background:#3c5536}
+.palette span:first-child{background:#f1f0ec;color:#3a3228}
+.palette span:nth-child(3){background:#362f26}
+.palette span:last-child{background:#a85230}
+#ui-system .pair{margin-bottom:32px}
+#ui-system .comparisons img{height:auto}
+#ui-system .comparisons .zoom{align-self:start}
+.icon{max-width:760px;margin:0 auto 22px}
+.end{padding:44px 0}
+.end a:first-child{display:block}
+.end h2{margin-top:10px}
+footer{padding:56px 0;background:#10110f;color:white}
+footer .wrap>a{font-size:clamp(23px,3.2vw,50px);font-weight:700;letter-spacing:-.035em}
+footer nav{margin-top:24px}
+dialog{border:none;background:none;padding:0;max-width:96vw;max-height:96dvh;color:white}
+dialog::backdrop{background:#10110ff2}
+dialog form{text-align:right}
+dialog button{min-height:48px;padding:0 10px}
+dialog>div{max-height:calc(95dvh - 54px);overflow:auto}
+dialog img{width:auto;max-width:94vw;max-height:calc(95dvh - 60px)}
+html:has(dialog[open]){overflow:hidden}
+@media(max-width:1050px){
+.stage:not([hidden]){grid-template-columns:1fr 1fr;gap:24px}
+.stage>div{grid-column:1/-1}
+.stage p{max-width:60ch}
+.stage figure{max-width:270px;width:100%;margin:auto}
+.pair{grid-template-columns:1fr 1.15fr}
+}
+@media(max-width:800px){
+.pair{grid-template-columns:1fr;gap:20px}
+#contents{display:grid;grid-template-columns:1fr 1fr}
+.comparisons{grid-template-columns:1fr;gap:32px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gallery figure{margin:auto}
+.stage:not([hidden]){gap:20px 12px;margin-top:20px}
+.stage p{font-size:16px}
+.switch{gap:0;justify-content:space-between}
+.switch button{font-size:15px;padding:0}
+.flow{margin-inline:-3vw;padding:12px 4vw 22px}
+}
+@media(max-width:480px){
+body{font-size:16px}
+.label,dt,figcaption{font-size:11px;letter-spacing:.055em}
+nav,.rule,.end{gap:12px}
+section{margin:42px 0}
+.rule{margin-bottom:12px}
+.comparisons{margin:24px 0}
+.switch button{font-size:14px}
+dialog img{max-height:none}
+}
+dialog form{display:flex;justify-content:space-between;background:#171815;padding:0 6px}
+dialog>div{max-width:94vw}
+dialog img.actual{max-height:none;max-width:none}
+.pair>p{margin-top:0}
+
+/* Greener – case study introduction */
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0, 4fr) minmax(0, 6fr);
+  grid-template-rows:auto auto;
+  column-gap:var(--gap);
+  padding-block:clamp(2rem,3.5vw,3.5rem);
+  align-content:center;
+}
+.hero .intro{align-self:end}
+.hero .label{color:var(--green);font-size:.8125rem;letter-spacing:.07em}
+.hero .label span{margin:0 .45em;color:#737a6f}
+.hero h1{font-size:clamp(4rem,6.6vw,6.5rem);line-height:1;letter-spacing:-.055em;margin:.2em 0 .24em}
+.hero .lead{font-size:clamp(1.125rem,1.52vw,1.375rem);line-height:1.44;color:#393b38;max-width:41ch}
+.hero-facts{display:grid;align-self:start;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.25rem 1.4rem;border-top:1px solid var(--line);padding-top:1.5rem;margin-top:2rem}
+.hero-facts dt{font-size:.75rem;letter-spacing:.065em}
+.hero-facts dd{font-size:1rem;line-height:1.4;margin-top:.28rem}
+.hero-screens{
+  grid-area:1/2/3/3;align-self:center;
+  display:flex;justify-content:center;gap:5%;
+  background:#eaece6;
+  padding-block:clamp(1.6rem,2.6vw,2.6rem);
+}
+.hero-screens .zoom,.hero-screens>img{width:min(33%,27vh,15.8rem);align-self:flex-start}
+.hero-screens .zoom:last-child,.hero-screens>img:last-child{margin-top:6.5%}
+.hero-screens img{filter:drop-shadow(0 8px 10px rgba(38,52,33,.10)) drop-shadow(0 2px 2px rgba(38,52,33,.045))}
+@media(max-width:68rem){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:3.5vw}
+  .hero-facts{margin-top:1.25rem;padding-top:1rem;gap:1rem}
+  .hero-screens .zoom,.hero-screens>img{width:39%}
+}
+@media(max-width:50rem){
+  .hero{display:flex;flex-direction:column;gap:1rem;padding-block:1.35rem}
+  .hero .intro,.hero-facts,.hero-screens{width:100%}
+  .hero .intro{align-self:stretch}
+  .hero h1{font-size:clamp(3.5rem,10vw,4.5rem);margin:.16em 0 .22em}
+  .hero .label{font-size:.75rem;letter-spacing:.04em}
+  .hero .lead{max-width:55ch;text-wrap:pretty}
+  .hero-screens{padding-block:4%}
+  .hero-screens .zoom,.hero-screens>img{width:min(38%,12rem)}
+  .hero-screens .zoom:last-child,.hero-screens>img:last-child{margin-top:5%}
+  .hero-facts{border:0;margin:0;padding:0;grid-template-columns:1.4fr 1fr}
+  .hero-facts dd{font-size:.9375rem}
+}
+@media(max-width:23rem){
+  .hero .label{letter-spacing:0}
+  .hero .lead{font-size:1.0625rem}
+  .hero-facts{gap:.8rem .5rem}
+  .hero-facts dd{text-wrap:balance}
+}
+
+/* Research – interview findings beside the annotated task detail. */
+.research-layout {
+  --ink:#2d603e;
+  display:grid;
+  grid-template-columns:minmax(0,4fr) minmax(0,6fr);
+  column-gap:var(--gap);
+  align-items:center;
+}
+.research-story{max-width:27rem}
+.research-story h2{
+  font-size:clamp(2.375rem,3.55vw,3.25rem);
+  font-weight:500;
+  letter-spacing:-.04em;
+  line-height:1.06;
+  max-width:100%;
+}
+.research-story p{
+  margin-top:1.1em;
+  font-size:clamp(1.06rem,1.36vw,1.25rem);
+  line-height:1.48;
+  color:#323531;
+}
+.research-story strong{color:var(--ink)}
+.research-story .research-source{
+  font-size:.9375rem;
+  font-weight:400;
+  color:var(--muted);
+  margin:0 0 1.3rem;
+}
+.research-source span{margin-inline:.35em}
+.research-stamps{
+  position:relative;
+  width:min(86%,21rem);
+  aspect-ratio:331/84;
+  margin-top:1rem;
+  overflow:hidden;
+  mix-blend-mode:multiply;
+}
+.research-stamps .zoom{position:absolute;inset:0}
+.research-stamps .zoom:focus-visible{outline-offset:-3px}
+.research-stamps img{
+  position:absolute;
+  inset:0;
+  width:118.7311%;
+  transform:translate(-7.88804%,-39.78873%);
+  filter:brightness(1.03);
+}
+.research-example{
+  position:relative;
+  aspect-ratio:1000 / 835;
+  background:#e0e9db;
+  color:var(--ink);
+}
+.research-detail{
+  position:absolute;
+  width:53%;
+  left:6%;
+  top:7.186%;
+  height:85.628%;
+  overflow:hidden;
+  box-shadow:0 5px 18px rgba(43,52,29,.09);
+}
+.research-detail .zoom,.research-detail img{
+  position:absolute;
+  inset:0;
+}
+.research-detail .zoom:focus-visible{outline-offset:-4px}
+.research-detail img{transform:translateY(-24.6%)}
+.research-example figcaption{
+  margin:0;
+  text-align:left;
+  text-transform:none;
+  letter-spacing:-.012em;
+  font-weight:500;
+  color:inherit;
+  font-size:clamp(.9375rem,1.3vw,1.1875rem);
+  line-height:1.3;
+}
+.research-example figcaption span{
+  position:absolute;
+  left:66%;
+  width:30%;
+  top:16%;
+  transform:translateY(-50%);
+  text-wrap:balance;
+}
+.research-example figcaption span+span{top:50.3%}
+.research-notes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:68rem){
+  .research-layout{column-gap:2rem}
+  .research-source span{margin-inline:0}
+  .research-story .research-source{font-size:.875rem}
+  .research-example figcaption{font-size:.875rem}
+}
+@media(max-width:50rem){
+  .research-layout{grid-template-columns:1fr;gap:1.625rem}
+  .research-story{max-width:36rem}
+  .research-story h2{font-size:2.125rem;max-width:none}
+  .research-story p{font-size:1.0625rem;margin-top:1rem}
+  .research-story .research-source{margin:0 0 1rem}
+}
+@media(max-width:33rem){
+  .research-example{display:grid;aspect-ratio:auto;padding:1.25rem;gap:1rem}
+  .research-detail{position:relative;width:100%;inset:auto;height:auto;aspect-ratio:588/793}
+  .research-notes{display:none}
+  .research-example figcaption span{position:static;display:inline;transform:none;width:auto}
+  .research-example figcaption{line-height:1.4;font-size:1rem}
+}
+
+
+/* Greener / V1 and V2 */
+#testing{--ink:#2d603e}
+#testing .rule{margin-bottom:14px}
+.test-heading{font-size:clamp(35px,3.4vw,50px);font-weight:500;letter-spacing:-.045em;max-width:none}
+.early{font-size:clamp(15px,1.2vw,17px);margin-top:10px;max-width:none}
+.early b{color:var(--ink);margin-right:10px;font-weight:500}
+.test-picker,.subpicker{display:flex;align-items:center;flex-wrap:wrap}
+.test-picker{column-gap:clamp(14px,2.6vw,44px);margin:18px 0 20px;border-bottom:1px solid var(--line)}
+.test-picker button{min-height:46px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;font-weight:500}
+.test-picker button:is(:hover,[aria-pressed=true]),.subpicker button:is(:hover,[aria-pressed=true]){color:var(--ink);border-color:currentColor}
+.test-picker .notes-toggle{margin-left:auto;font-size:14px;display:flex;align-items:center;gap:8px;border:none}
+.notes-toggle:before{content:'';width:26px;height:16px;border-radius:1rem;background:radial-gradient(circle at 8px 50%,white 5px,transparent 5.6px),#767975}
+.notes-toggle[aria-pressed=true]:before{background:radial-gradient(circle at 18px 50%,white 5px,transparent 5.6px),var(--ink)}
+.test-example:not([hidden]){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);grid-template-rows:1fr auto 1fr;column-gap:var(--gap);align-items:center}
+.comparison:not([hidden]){display:contents}
+.subpicker{gap:0 18px;grid-column:1;grid-row:1;align-self:end;margin-bottom:21px;font-size:15px}
+.subpicker button{min-height:40px;color:#515851;border-bottom:2px solid transparent}
+.subpicker button[aria-pressed=true]{font-weight:700}
+.design-reason{grid-column:1;grid-row:2;max-width:440px}
+.design-reason h3{font-size:clamp(28px,2.4vw,37px);font-weight:500;margin:0 0 24px;line-height:1.1}
+.design-reason p{display:grid;grid-template-columns:auto 1fr;gap:14px;font-size:clamp(17px,1.31vw,19px);color:#393d37;line-height:1.5}
+.design-reason p+p{margin-top:20px}
+.design-reason strong{color:var(--ink)}
+.version-pair{grid-column:2;grid-row:1/-1;background:#eaece6;display:grid;grid-template-columns:repeat(2,minmax(0,min(26svh,246px)));justify-content:center;gap:clamp(16px,3vw,52px);padding:18px 6% 24px}
+.version-pair figcaption,.version-marker{font-size:14px;letter-spacing:.03em;font-weight:700;line-height:24px;text-align:center;color:#4c5148}
+.version-marker{min-width:31px;background:#e5e6e1;border-radius:4px;align-self:start;margin-top:1px}
+.design-reason p+p .version-marker{background:#dbe7d6;color:#23532c}
+.version-pair figcaption{margin:0 auto 10px;font-size:16px}
+.version-pair figure+figure figcaption{color:var(--ink)}
+.version-pair figure{min-width:0;width:100%}
+.screen-note,.gallery img,.stage img{border-radius:9% / 4.15%;aspect-ratio:393/852}
+.screen-note{position:relative;box-shadow:0 5px 16px #1d291710}
+.screen-note .zoom{background:none;border-radius:inherit}
+.screen-note img{max-width:none;width:100%;height:auto;aspect-ratio:393/852;border-radius:9% / 4.15%}
+.screen-note svg{position:absolute;inset:0;pointer-events:none;width:100%;fill:none;stroke:#286640;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#testing:has(.notes-toggle[aria-pressed=false]) .screen-note svg{display:none}
+.test-foot{font-size:14px;border-top:1px solid var(--line);padding-top:15px;margin-top:19px;max-width:none}
+.flow-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #bec5b9}
+.flow-nav .switch{border:none;align-self:stretch}
+.version-switch{display:flex;gap:2px;background:#dce1d6;border-radius:26px;padding:3px;margin-block:6px}
+.version-switch button{font-size:14px;font-weight:500;min-width:57px;min-height:36px;border-radius:24px;color:#374334}
+.version-switch button:hover{background:#f7f8f3}
+.version-switch button[aria-pressed=true]{color:white;background:#3c5536}
+.stage-copy{margin-top:14px}
+.stage-copy p+p{margin-top:0}
+.gallery figure{width:min(100%,245px)}
+.extra-revision{margin-left:auto;font-size:14px;color:var(--green)}
+@media(max-width:1090px){
+ .test-picker{gap:0 1.9vw;font-size:16px}
+ .subpicker{gap:0 12px;font-size:14px}
+ .version-pair{padding-inline:5%;gap:20px}
+}
+@media(max-width:900px){
+ .test-picker .notes-toggle{font-size:13px}
+ .subpicker{margin-bottom:14px}
+ .test-example:not([hidden]){display:block}
+ .test-example .version-pair{margin-top:22px}
+ .design-reason{max-width:65ch}
+ .design-reason h3{margin-bottom:15px}
+ .design-reason p+p{margin-top:12px}
+ .version-pair{gap:6%;padding-inline:6%}
+ .flow-nav .switch{gap:15px}
+}
+@media(max-width:620px){
+ .early b{display:block;margin-bottom:4px}
+ .test-picker{font-size:15px;gap:0 18px;margin:12px 0 18px}
+ .test-picker button{min-height:40px}
+ .test-picker .notes-toggle{margin-left:0}
+ .version-pair{gap:4%;padding:9px 3.2% 14px}
+ .version-pair figcaption{margin:0 auto 6px;font-size:14px}
+ .design-reason p{font-size:16px;gap:10px}
+ .flow-nav{align-items:flex-start;flex-direction:column-reverse;gap:0}
+ .flow-nav .switch{width:100%}
+ .version-switch button{min-height:34px}
+}
+
+#send>div{align-self:center}
+#send strong{color:#2d603e}
+#send p{max-width:33ch;color:#363d34}
+#send figure img,#track figure:first-of-type img{border-radius:9%/4.15%}
+@media(max-width:1050px){#send p{max-width:60ch}}
+@media(min-width:1051px){
+ #app-screens>.pair{grid-template-columns:1.15fr 1fr;align-items:center}
+ #app-screens>.pair h2{max-width:none}
+ #app-screens>.pair p{justify-self:end}
+ #app-screens .flow{margin-top:20px;padding-block:12px 24px}
+ #app-screens .stage:not([hidden]){margin-top:21px;grid-template-columns:minmax(0,1fr) repeat(2,clamp(222px,calc((100svh - 355px)*.4612676),270px))}
+ #app-screens .stage>div{align-self:center}
+ #app-screens .stage figure img{border-radius:9%/4.15%}
+}
+
+#track strong{color:#2d603e}
+#track p{max-width:34ch;color:#363d34}
+#track figure img{border-radius:9%/4.15%}
+
+/* Week and month in the V2 dashboard and the image viewer. */
+.chart-note{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin:16px 0 0 45px;max-width:40ch}
+.chart-device,.expanded-image{position:relative}
+.chart-device,.chart-device .zoom{border-radius:9% / 4.15%}
+.expanded-image{width:max-content;margin:auto}
+.chart-switch{position:absolute;z-index:1;left:57.50636%;width:37.40458%;top:33.92%;height:4.695%;display:flex}
+.expanded-image:not(.has-chart) .chart-switch{display:none}
+.chart-switch button{min-height:0;width:50%;padding:0;flex:1;border-radius:999px}
+.chart-switch button:hover,.chart-switch button:focus-visible{box-shadow:inset 0 0 0 2px #3c553688}
+@media(max-width:620px){.chart-note{margin-left:41px}}
+/* Review: the same points event in both views and in the image viewer. */
+.points-demo:not([hidden]){display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.design-reason .points-demo{margin-left:45px}
+.points-demo button{color:#fcfbf8;background:#3c5536;padding:10px 18px;min-height:42px;font-size:15px;line-height:1.4;font-weight:500;border-radius:24px}
+.points-demo button:hover{background:#2d452b}
+.points-demo small{font-size:14px;line-height:1.4;max-width:35ch;color:#50574c}
+.balance-trigger{position:absolute;z-index:1;left:5.08906%;top:11.26761%;width:89.82188%;height:11.26761%;border-radius:5.1%/18.75%;min-height:0;padding:0;overflow:hidden}
+.expanded-image:not(.has-chart) .balance-trigger{display:none}
+.balance-trigger:focus-visible{outline:3px solid #a85230;outline-offset:2px}
+@media(hover:hover){.balance-trigger:hover{box-shadow:inset 0 0 0 1.5px #e4f3ce88}}
+@media(prefers-reduced-motion:no-preference){
+  .balance-trigger.arriving::after{content:"";position:absolute;left:80.73654%;top:59.375%;width:8.78187%;aspect-ratio:1;border-radius:50%;border:1px solid #d5efac;opacity:0;animation:points-in .76s cubic-bezier(.23,.6,.32,1) 1 both;pointer-events:none}
+  @keyframes points-in{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}22%{opacity:.52}100%{opacity:0;transform:translate(-50%,-50%) scale(2.18)}}
+  .activity-sheet:not([hidden]) img{animation:points-sheet .2s ease-out}
+  @keyframes points-sheet{from{opacity:.4;transform:translateY(8%)}to{opacity:1;transform:none}}
+}
+dialog .expanded-image.has-chart:not(:has(>img.actual)){
+ width:min(94vw,calc((95dvh - 60px) * .4612676),430px);aspect-ratio:393/852
+}
+dialog .expanded-image.has-chart>img:not(.actual){width:100%;height:auto;aspect-ratio:393/852;max-height:none;max-width:none}
+dialog .chart-switch button{min-height:0;padding:0}
+dialog .balance-trigger{min-height:0;padding:0}
+dialog .activity-sheet{position:absolute;inset:0;background:#1424144f;overflow:hidden;z-index:2;border-radius:9%/4.15%}
+dialog .activity-sheet img{position:absolute;bottom:0;left:0;max-height:none;max-width:none;width:100%;height:auto;aspect-ratio:393/376;pointer-events:auto}
+dialog .activity-done{position:absolute;z-index:1;left:6.10687%;top:87.44131%;width:87.78626%;height:6.10329%;padding:0;min-height:0;border-radius:999px}
+dialog .activity-done:focus-visible{outline-offset:2px}
+dialog #scale:disabled{opacity:.42;cursor:default}
+@media(max-width:620px){.design-reason .points-demo{margin-left:41px}.points-demo small{font-size:13px}}
+
+/* Map prototype */
+.map-entry{margin:18px 0 0 45px}
+.map-entry button{min-height:42px;padding:10px 18px;background:#3c5536;color:#fcfbf8;font-weight:500;font-size:15px;line-height:1.4;border-radius:24px}
+.map-entry button:hover{background:#2d452b}
+.map-entry.gallery-entry{text-align:center;margin:-8px 0 24px}
+@media(max-width:620px){.map-entry{margin-left:41px}}
+#map-explorer{overflow:visible;width:min(93vw,calc((95dvh - 56px) * .4612676),393px);max-height:98dvh}
+#map-explorer form{display:flex;align-items:center;justify-content:space-between;background:none;padding:0 4px;color:white;gap:8px}
+#map-state{font-size:15px;font-weight:500;text-align:left;line-height:1.2}
+#map-close{white-space:nowrap;padding:0 3px;color:white;font-size:16px}
+#map-explorer .phone{--quiet:#595e53;--paper:#fdfcf9;--green:#395332;--ink:#3a3228;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;max-height:none;isolation:isolate;container-type:inline-size;width:100%;aspect-ratio:393/852;position:relative;background:var(--paper);border-radius:9.16% / 4.225%;overflow:hidden}
+#map-explorer [hidden]{display:none!important}
+#map-explorer .phone button,#map-explorer .phone input{touch-action:manipulation;margin:0;min-height:0;border:0;background:none;padding:0;color:inherit;font:inherit}
+#map-explorer .phone :focus-visible{outline:3px solid #984721;outline-offset:2px}
+#map-explorer #screen{width:100%;height:100%;max-width:none;max-height:none;position:absolute;inset:0;pointer-events:none;user-select:none}
+#map-explorer #sample-location{position:absolute;top:38.25%;left:44.53%;transform:translateX(-50%);padding:1.1cqw 3.1cqw;color:#214778;background:#fff;box-shadow:0 1cqw 3cqw rgba(27,43,61,.13);border-radius:6cqw;font:600 3.34cqw/1.32 Archivo,Arial,sans-serif;white-space:nowrap;pointer-events:none}
+#map-explorer #hits{position:absolute;inset:0}
+#map-explorer #hits>button{position:absolute;border-radius:100px}
+#map-explorer #hits>button:not(.blank):hover{box-shadow:0 0 0 2px rgba(67,94,53,.58);background:#f8fff51b}
+#map-explorer #hits>button.row{border-radius:8px}
+#map-explorer #hits>button.blank{border-radius:0;cursor:default}
+#map-explorer .task-results{position:absolute;top:34.50704225%;left:5.08905852%;width:89.82188295%;height:54.69483568%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+#map-explorer .task-results::-webkit-scrollbar{display:none}
+#map-explorer .task-results>div{position:relative;background-size:100% 100%;background-repeat:no-repeat}
+#map-explorer .task-results button{position:absolute;border-radius:10px;outline-offset:-3px;scroll-margin-block:4px}
+#map-explorer .task-results button:hover{box-shadow:inset 0 0 0 2px rgba(67,94,53,.55)}
+#map-explorer #hits button[aria-pressed]{border-radius:999px}
+/* Mask the subpixel edge of the fixed artwork when the live list scrolls. */
+#map-explorer .task-results.has-scroll{background:#f1f0ec;box-shadow:-2px 0 #f1f0ec,2px 0 #f1f0ec}
+
+#map-explorer #quick{margin:0}
+#map-explorer #quick p{margin:0;color:var(--quiet)}
+/* C1 · Open search in place of the district heading. */
+#map-explorer #map-search{position:absolute;inset:0;z-index:4;pointer-events:none}
+#map-explorer #map-search>*{pointer-events:auto}
+#map-explorer #map-search-row{position:absolute;display:flex;align-items:center;top:4.46%;left:3.56%;right:3.56%;height:5.16%;background:#faf8ef;color:var(--green)}
+#map-explorer #query{flex:1;min-width:0;height:100%;padding:0 3cqw 0 10cqw;border-radius:3cqw;font-size:16px;line-height:1.25;appearance:none;background:#fff;box-shadow:inset 0 0 0 1px #d2d7c9;caret-color:var(--green)}
+#map-explorer #map-search-row>svg{position:absolute;left:3cqw;width:5.1cqw;height:5.1cqw;pointer-events:none}
+#map-explorer #query::placeholder{color:#626357;font-size:3.7cqw}
+#map-explorer #query-close{display:grid;place-items:center;width:11.2cqw;height:100%;border-radius:50%;color:var(--ink)}
+#map-explorer #query-close svg{width:5.1cqw;height:5.1cqw}
+#map-explorer #query-close:hover{background:#e2ead8}
+#map-explorer #results{position:absolute;top:10.45%;left:3.56%;right:3.56%;background:var(--paper);border-radius:3.6cqw;padding:1cqw 4cqw;max-height:71%;overflow:auto;overscroll-behavior:contain;box-shadow:0 6px 20px #24361c26}
+#map-explorer #hits>button.map-category:hover{background:transparent;box-shadow:none}
+#map-explorer #hits>button.map-category[aria-pressed=false]:hover::before{content:"";position:absolute;inset:14% 5%;background:#44643c12;border-radius:50%}
+#map-explorer #results button, #map-explorer #results p{display:block;text-align:left;width:100%;padding:2.9cqw .5cqw;line-height:1.35;font-size:max(13px,3.9cqw);font-weight:600}
+#map-explorer #results button+button{border-top:1px solid #dfdfd6}
+#map-explorer #results button:hover{color:var(--green);background:#edf1e7}
+#map-explorer #results span{display:block;font-size:max(11px,3.4cqw);font-weight:400;color:var(--quiet);padding-top:.7cqw}
+#map-explorer #shade{position:absolute;inset:0;background:#221d163b;z-index:3;display:flex;align-items:flex-end;padding:4.9cqw 4.9cqw 8.1cqw}
+#map-explorer #quick{width:100%;border-radius:5cqw;background:var(--paper);padding:6cqw}
+#map-explorer #quick h2{font-size:7.4cqw;margin:2cqw 0 3cqw}
+#map-explorer #quick p{font-size:4cqw}
+#map-explorer #quick b{display:block;color:#a24b28;font-size:5.3cqw;margin-top:5cqw}
+#map-explorer #quick button{background:#3d5535;border-radius:100px;color:white;width:100%;padding:3cqw;margin-top:5cqw;font-size:max(14px,4cqw)}
+
+/* Inside the interactive demo, keep the controls outside the original phone artwork. */
+#map-explorer form { container-type:inline-size; min-height:48px }
+#map-explorer #map-approval { min-height:34px; padding:2px 12px; font-size:14px; border-radius:22px; white-space:nowrap; background:#e5eddd; color:#2e492a; line-height:1.25 }
+#map-approval:not([hidden]) + #map-close { font-size:15px }
+#map-explorer #map-approval:enabled:hover { background:white }
+#map-explorer #map-approval:disabled { opacity:.5; cursor:default }
+#map-explorer form :focus-visible { outline:2px solid #e5eddd; outline-offset:2px }
+@container (max-width:323px) {
+  #map-explorer #map-approval { font-size:12px; padding:2px 8px }
+  #map-explorer #map-state { font-size:13px }
+  #map-approval:not([hidden]) + #map-close { font-size:13px }
+}
+@container (max-width:250px) {
+  #map-explorer #map-state:has(+ #map-approval:not([hidden])) { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+}
+#map-explorer #map-controls { position:absolute; inset:0; pointer-events:none }
+#map-explorer #map-controls button { pointer-events:auto }
+#map-explorer #map-controls .balance-trigger, #map-explorer #map-controls .chart-switch {z-index:2}
+#map-explorer #points-activity {z-index:5}
+#map-explorer #map-note { position:absolute; z-index:1; resize:none; top:63.38%; left:6.10687%; width:87.78626%; height:9.62%; background:#f2f0ec; color:var(--ink); border:0; font:400 3.82cqw/1.45 Archivo,Arial,sans-serif; border-radius:3.56cqw; padding:3.82cqw 4.07cqw; touch-action:manipulation }
+#map-explorer #map-note::placeholder {color:#5d5b55;opacity:1}
+
+.consent{--space-8:8px;--space-16:16px;--space-24:24px;--gutter:clamp(24px,5vw,80px);--ink:#0a0a0a;--line:#e2e2e2;--ink-2:#5a5a5a;--surface:#fff}
+/* Analytics consent: one thin line along the bottom edge, never a card over the work */
+
+.consent {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8) var(--space-24);
+  padding: var(--space-8) var(--gutter);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.consent__text {
+  margin: 0;
+}
+
+.consent__actions {
+  display: flex;
+  flex: none;
+  gap: var(--space-8);
+}
+
+.consent__btn {
+  min-height: 32px;
+  padding: 0 var(--space-16);
+  font: inherit;
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.consent__btn--yes {
+  color: var(--surface);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+@media (max-width: 639px) {
+  .consent {
+    justify-content: space-between;
+    font-size: 12px;
+  }
+
+  .consent__btn {
+    padding: 0 var(--space-8);
+  }
+}
+
+</style>
+<script src="js/analytics.js?v=20261110" defer></script>
+</head>
+<body id="top">
+<header><nav class="wrap label" aria-label="Main"><a href="https://minjun-huang.github.io/">MinJun Huang</a><a href="https://minjun-huang.github.io/#work">Work</a><a href="https://minjun-huang.github.io/about.html">About</a></nav></header>
+<main class="wrap" data-case>
+<div class="hero">
+  <div class="intro">
+    <p class="label">MSc UX Design <span aria-hidden="true">/</span> Kingston University</p>
+    <h1>Greener</h1>
+    <p class="lead">I designed a mobile prototype to help Kingston residents find five-minute tasks in local parks, like picking up litter.</p>
+  </div>
+  <div class="hero-screens">
+    <img src="assets/greener/screen-59a0ab27bd8e.svg" width="588" height="1275" alt="Greener home screen showing nearby parks, tasks and time estimates" fetchpriority="high">
+    <img src="assets/greener/screen-4946cd55914a.webp" width="786" height="1704" alt="A five-minute litter pick in Kingston Park, with equipment, walking route and photo instructions" fetchpriority="high">
+  </div>
+  <dl class="hero-facts">
+    <div><dt>My role</dt><dd>Solo UX/UI designer</dd></div>
+    <div><dt>MSc project</dt><dd>3 months</dd></div>
+    <div><dt>MSc research</dt><dd>12 interviews · 2 test rounds</dd></div>
+    <div><dt>V2 redesign</dt><dd>Not yet tested</dd></div>
+  </dl>
+</div>
+<nav id="contents" class="label" aria-label="Case study contents"><a href="#research">01 / Research</a><a href="#testing">02 / Redesign</a><a href="#app-screens">03 / Task flow</a><a href="#ui-system">04 / UI system</a><a href="#next-steps">05 / Next steps</a></nav>
+<section id="research"><div class="rule label section-rule"><span>01 / Research</span><a href="#contents">Contents ↑</a></div>
+<div class="research-layout">
+  <div class="research-story">
+    <p class="research-source">12 semi-structured interviews <span aria-hidden="true">·</span> Ages 18–35</p>
+    <h2>Can I fit a litter pick into my walk?</h2>
+    <p><strong>Lack of time</strong> came up most often. People were also unsure where to start.</p>
+    <p>Some found badges childish. I based the stamps on local details, like Canbury’s bandstand.</p>
+    <div class="research-stamps">
+      <img src="assets/greener/screen-2972ca648d79.svg" width="786" height="1704" alt="Park stamps for Latchmere Rec, Canbury Gardens, Hogsmill and Richmond Park.">
+    </div>
+  </div>
+  <figure class="research-example">
+    <div class="research-detail">
+      <img src="assets/greener/screen-4946cd55914a.webp" width="786" height="1704" alt="Kingston Park litter pick, 300 metres away. The task takes five minutes and starts with bringing a bag and gloves.">
+    </div>
+    <svg class="research-notes" viewBox="0 0 1000 835" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M457 174 C390 162 233 165 238 186 C243 210 491 207 486 183 Q484 171 428 170"/>
+      <path d="M640 133 Q593 176 501 185 M516 175 L501 185 L518 192"/>
+      <path d="M640 410 C579 368 544 236 399 261 M417 267 L399 261 L413 249"/>
+    </svg>
+    <figcaption>
+      <span>A five-minute job can still mean a detour.</span>
+      <span>Check what to bring before setting off.</span>
+    </figcaption>
+  </figure>
+</div>
+</section>
+<section id="testing"><div class="rule label section-rule"><span>02 / Redesign</span><a href="#contents">Contents ↑</a></div>
+<h2 class="test-heading">From V1 to V2</h2>
+<p class="early"><b>Early design · 2025</b> I tested my MSc prototype in two rounds before designing V1.</p>
+<div class="test-picker" role="group" aria-label="Compare screens">
+<button type="button" aria-pressed="true" aria-controls="test-task-detail" >Task detail</button>
+<button type="button" aria-pressed="false" aria-controls="test-home" >Home</button>
+<button type="button" aria-pressed="false" aria-controls="test-onboarding" >Onboarding</button>
+<button type="button" aria-pressed="false" aria-controls="test-submit" >Submit</button>
+<button type="button" aria-pressed="false" aria-controls="test-review" >Review</button>
+<button type="button" aria-pressed="false" aria-controls="test-stamps" >Stamps</button>
+<button type="button" aria-pressed="false" aria-controls="test-rewards" >Rewards</button>
+<button type="button" aria-pressed="false" aria-controls="test-map" >Map</button>
+<button type="button" class="notes-toggle" aria-pressed="true" aria-label="Show annotations">Annotations</button>
+</div>
+<article id="test-task-detail" class="test-example" aria-label="Task detail">
+<div class="comparison" id="pair-02-home-2">
+<div class="design-reason"><h3>Can I stop after five minutes?</h3><p><span class="version-marker">V1</span><span>I called it a five-minute task, but step 3 asked for a photo of a full bag.</span></p><p><span class="version-marker">V2</span><span>You can stop after <strong>five minutes</strong> and photograph what you’ve collected. I moved the route to step 2.</span></p></div>
+<div class="version-pair"><figure><figcaption>V1</figcaption><div class="screen-note"><img src="assets/greener/screen-c8bfe11a1f2d.webp" width="588" height="1275" alt="V1 · Three instructions followed by a route map and a Start task button."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M64 535 Q161 542 251 535 M47 555 Q26 554 24 572 L24 728 Q25 740 45 739"/></svg></div></figure><figure><figcaption>V2</figcaption><div class="screen-note"><img src="assets/greener/screen-4946cd55914a.webp" width="786" height="1704" alt="V2 · Pick up litter by the pond for five minutes, then photograph what you collected. Your bag doesn’t need to be full."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M16 423 C18 405 52 406 52 425 C53 441 18 443 16 423 Q13 411 30 409 M68 448 Q48 447 49 470 L49 608 Q49 626 68 625 M65 692 Q158 696 259 692"/></svg></div></figure></div></div>
+</article>
+
+<article id="test-home" class="test-example" aria-label="Home" hidden>
+<div class="comparison" id="pair-02-home-1">
+<div class="design-reason"><h3>Which task is closest?</h3><p><span class="version-marker">V1</span><span>I put the rewards panel above the filters, pushing the first task down the screen.</span></p><p><span class="version-marker">V2</span><span>I reduced the panel to a <strong>Rewards</strong> button and put Kingston Park, 300 m away, first.</span></p><div class="map-entry"><button type="button" data-map-open="home" aria-haspopup="dialog" aria-controls="map-explorer">Try task filters</button></div></div>
+<div class="version-pair"><figure><figcaption>V1</figcaption><div class="screen-note"><img src="assets/greener/screen-d2f71f773249.webp" width="588" height="1275" loading="lazy" alt="V1 · A rewards panel above the task list. Town Centre is the first place listed."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M16 245 Q5 244 5 259 L5 349 Q5 363 16 361"/></svg></div></figure><figure><figcaption>V2</figcaption><div class="screen-note"><img src="assets/greener/screen-59a0ab27bd8e.svg" width="786" height="1704" loading="lazy" alt="V2 · A small Rewards button sits beside Tasks near you. Kingston Park is first in the list."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M293 186 C242 191 247 242 316 241 C408 241 400 184 325 186 Q294 185 280 192 M66 340 Q128 344 183 340"/></svg></div></figure></div></div>
+</article>
+
+<article id="test-onboarding" class="test-example" aria-label="Onboarding" hidden>
+<div class="subpicker" role="group" aria-label="Onboarding screens"><button type="button" aria-pressed="true" aria-controls="pair-01-onboarding-1" >Welcome</button><button type="button" aria-pressed="false" aria-controls="pair-01-onboarding-2" >Find</button><button type="button" aria-pressed="false" aria-controls="pair-01-onboarding-3" >Photo</button><button type="button" aria-pressed="false" aria-controls="pair-01-onboarding-4" >Collect</button></div>
+<div class="comparison" id="pair-01-onboarding-1">
+<div class="design-reason"><h3>What would I actually do?</h3><p><span class="version-marker">V1</span><span>The welcome screen showed a park and a floating points label. The task itself was missing.</span></p><p><span class="version-marker">V2</span><span>I used <strong>one litter pick</strong> to show the distance, time and reward together. You can also skip straight to the task list.</span></p></div>
+<div class="version-pair"><figure><figcaption>V1</figcaption><div class="screen-note"><img src="assets/greener/screen-5242af880bb2.webp" width="294" height="637" loading="lazy" alt="V1 · The welcome screen has a preview of Latchmere Rec and a separate 20-point label."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M48 249 C27 268 61 296 111 290 C142 282 126 246 70 246 Q50 245 42 257"/></svg></div></figure><figure><figcaption>V2</figcaption><div class="screen-note"><img src="assets/greener/screen-379eb928efe1.webp" width="786" height="1704" loading="lazy" alt="V2 · The welcome screen shows a five-minute litter pick 300 m away worth 20 points."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M65 497 Q199 503 340 482 M337 76 Q356 80 375 76"/></svg></div></figure></div></div>
+<div class="comparison" id="pair-01-onboarding-2" hidden>
+<div class="design-reason"><h3>What happens when I tap a park?</h3><p><span class="version-marker">V1</span><span>The map key explained the pin colours, but left the next step to the imagination.</span></p><p><span class="version-marker">V2</span><span>I put the <strong>task itself</strong> on the park card. You can check the time and points before you tap.</span></p></div>
+<div class="version-pair"><figure><figcaption>V1</figcaption><div class="screen-note"><img src="assets/greener/screen-3bdf514230f0.webp" width="294" height="637" loading="lazy" alt="V1 · Two pins with a colour key at the bottom of the map."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M49 507 Q140 513 301 506"/></svg></div></figure><figure><figcaption>V2</figcaption><div class="screen-note"><img src="assets/greener/screen-bd1d6b69da48.webp" width="786" height="1704" loading="lazy" alt="V2 · Kingston Park is 300 m away. Its task row shows Pick up litter, 5 mins and +20 pts."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M51 403 Q42 403 42 414 L42 446 Q42 456 52 456 M58 450 Q107 454 151 450"/></svg></div></figure></div></div>
+<div class="comparison" id="pair-01-onboarding-3" hidden>
+<div class="design-reason"><h3>What should be in the photo?</h3><p><span class="version-marker">V1</span><span>I showed an empty park, even though I was asking for proof of a completed task.</span></p><p><span class="version-marker">V2</span><span>I showed <strong>what someone picked up</strong> alongside the park name and location check.</span></p></div>
+<div class="version-pair"><figure><figcaption>V1</figcaption><div class="screen-note"><img src="assets/greener/screen-7eb807530ffd.webp" width="294" height="637" loading="lazy" alt="V1 · An open field inside the camera guides."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M43 504 Q193 511 304 505"/></svg></div></figure><figure><figcaption>V2</figcaption><div class="screen-note"><img src="assets/greener/screen-70fc008a587e.webp" width="786" height="1704" loading="lazy" alt="V2 · A photo of collected litter at Kingston Park, with the location confirmed."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M205 508 Q270 512 350 506"/></svg></div></figure></div></div>
+<div class="comparison" id="pair-01-onboarding-4" hidden>
+<div class="design-reason"><h3>When do I earn a stamp?</h3><p><span class="version-marker">V1</span><span>The only clue was a small line under the park name that said “3 of 3 tasks”.</span></p><p><span class="version-marker">V2</span><span>I paired the <strong>Fairfield Park stamp</strong> with a completion message and explained how to earn it.</span></p></div>
+<div class="version-pair"><figure><figcaption>V1</figcaption><div class="screen-note"><img src="assets/greener/screen-2c6205ab8b11.webp" width="294" height="637" loading="lazy" alt="V1 · Three small nature symbols and the name Fairfield Park with a task count."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M161 440 Q195 445 232 441"/></svg></div></figure><figure><figcaption>V2</figcaption><div class="screen-note"><img src="assets/greener/screen-1dc747714a22.webp" width="786" height="1704" loading="lazy" alt="V2 · An ink stamp for Fairfield Park and a message confirming all three tasks are complete."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M112 431 Q204 437 292 431"/></svg></div></figure></div></div>
+</article>
+
+<article id="test-submit" class="test-example" aria-label="Submit" hidden>
+<div class="subpicker" role="group" aria-label="Submit screens"><button type="button" aria-pressed="true" aria-controls="pair-03-submit-1" >Add photo</button><button type="button" aria-pressed="false" aria-controls="pair-03-submit-2" >Ready</button></div>
+<div class="comparison" id="pair-03-submit-1">
+<div class="design-reason"><h3>What do I need to upload?</h3><p><span class="version-marker">V1</span><span>“Take a photo on site” told you where to stand, but left out what to photograph.</span></p><p><span class="version-marker">V2</span><span>I asked for a photo of <strong>what you collected</strong> and gave the camera and photo library separate buttons.</span></p></div>
+<div class="version-pair"><figure><figcaption>V1</figcaption><div class="screen-note"><img src="assets/greener/screen-dd0afd5b3cf3.webp" width="588" height="1275" loading="lazy" alt="V1 · An empty upload box says Take a photo on site, with location confirmation below."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M42 192 Q113 197 192 192"/></svg></div></figure><figure><figcaption>V2</figcaption><div class="screen-note"><img src="assets/greener/screen-14a96af3abc3.webp" width="786" height="1704" loading="lazy" alt="V2 · Photo of what you collected, with Take a photo and Choose from library actions."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M23 198 Q146 203 266 197 M116 386 Q201 392 279 386"/></svg></div></figure></div></div>
+<div class="comparison" id="pair-03-submit-2" hidden>
+<div class="design-reason"><h3>Is this the right photo?</h3><p><span class="version-marker">V1</span><span>The upload preview cropped the photo to a narrow strip. The location card took up almost as much room.</span></p><p><span class="version-marker">V2</span><span>I made the preview larger and added <strong>Remove</strong> beside it, so you can check the photo and replace it before sending.</span></p></div>
+<div class="version-pair"><figure><figcaption>V1</figcaption><div class="screen-note"><img src="assets/greener/screen-5e0a5c08bacd.webp" width="588" height="1275" loading="lazy" alt="V1 · A narrow park image and a separate location card above Submit for review."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M47 213 Q33 211 34 226 L34 326 Q34 341 49 340"/></svg></div></figure><figure><figcaption>V2</figcaption><div class="screen-note"><img src="assets/greener/screen-8e3404920997.webp" width="786" height="1704" loading="lazy" alt="V2 · A preview of the collected litter, a Remove action and a 24-hour review notice."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M303 171 C278 193 321 206 355 199 C393 191 377 161 339 163 Q311 163 300 176"/></svg></div></figure></div></div>
+</article>
+
+<article id="test-review" class="test-example" aria-label="Review" hidden>
+<div class="subpicker" role="group" aria-label="Review screens"><button type="button" aria-pressed="true" aria-controls="pair-04-status-1" >Receipt</button><button type="button" aria-pressed="false" aria-controls="pair-04-status-2" >Dashboard</button></div>
+<div class="comparison" id="pair-04-status-1">
+<div class="design-reason"><h3>Has the task been approved?</h3><p><span class="version-marker">V1</span><span>The receipt ended with “Points added” in the review timeline, even while the task was still under review.</span></p><p><span class="version-marker">V2</span><span>I marked the 20 points as <strong>pending</strong> and linked the receipt to the dashboard so the task is easy to find again.</span></p></div>
+<div class="version-pair"><figure><figcaption>V1</figcaption><div class="screen-note"><img src="assets/greener/screen-9e07a671ab44.webp" width="588" height="1275" loading="lazy" alt="V1 · A receipt with Submitted, Under review and Points added in a three-step timeline."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M59 657 Q194 661 350 655"/></svg></div></figure><figure><figcaption>V2</figcaption><div class="screen-note"><img src="assets/greener/screen-ea9543ce9575.webp" width="786" height="1704" loading="lazy" alt="V2 · A 20-point litter pick marked pending with a link to View progress."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M306 438 C269 456 297 504 345 499 C398 495 390 434 344 431 Q310 430 304 442"/></svg></div></figure></div></div>
+<div class="comparison" id="pair-04-status-2" hidden>
+<div class="design-reason"><h3>Can I spend those 20 points?</h3><p><span class="version-marker">V1</span><span>I could see how many points I’d earned each week, but the chart didn’t tell me whether my latest task counted.</span></p><p><span class="version-marker">V2</span><span>I kept the chart and separated the <strong>20 pending points</strong> from the 540 available. The dot lights up when the points arrive.</span></p><div class="points-demo"><button type="button" data-approval-demo>Simulate approval</button><small data-balance-hint role="status">Open the green card for details. Month uses sample data.</small></div></div>
+<div class="version-pair"><figure><figcaption>V1</figcaption><div class="screen-note"><img src="assets/greener/screen-7baa9bbff8af.webp" width="588" height="1275" loading="lazy" alt="V1 · Dashboard with 1,350 total points, a bar chart and a streak."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M42 202 Q87 207 141 202"/></svg></div></figure><figure><figcaption>V2</figcaption><div class="screen-note"><img data-month="assets/greener/screen-dc821c39dacc.svg" src="assets/greener/screen-192f9a8cd78e.svg" width="786" height="1704" loading="lazy" alt="V2 · 540 points available, 20 pending. The weekly chart shows 85 earned this week and an average of 52."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M305 208 C272 236 310 281 358 263 C403 247 379 195 338 200 Q315 199 303 213"/></svg></div></figure></div></div>
+</article>
+
+<article id="test-stamps" class="test-example" aria-label="Stamps" hidden>
+<div class="subpicker" role="group" aria-label="Stamps screens"><button type="button" aria-pressed="true" aria-controls="pair-05-rewards-1" >Park completed</button><button type="button" aria-pressed="false" aria-controls="pair-05-rewards-2" >Profile</button></div>
+<div class="comparison" id="pair-05-rewards-1">
+<div class="design-reason"><h3>Can you see the stamp?</h3><p><span class="version-marker">V1</span><span>I placed a fine, pale stamp over the trees. The lines disappeared against the leaves.</span></p><p><span class="version-marker">V2</span><span>I moved the mark to the <strong>darker side of the photo</strong> and gave the ink a rougher edge.</span></p><div class="map-entry"><button type="button" data-map-open="stamp" aria-haspopup="dialog" aria-controls="map-explorer">Follow the stamp</button></div></div>
+<div class="version-pair"><figure><figcaption>V1</figcaption><div class="screen-note"><img src="assets/greener/screen-15b157710889.webp" width="588" height="1275" loading="lazy" alt="V1 · A fine Latchmere stamp on the right side of the park photo."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M201 399 Q285 406 353 397"/></svg></div></figure><figure><figcaption>V2</figcaption><div class="screen-note"><img src="assets/greener/screen-cdcd38efd59d.svg" width="786" height="1704" loading="lazy" alt="V2 · A textured Latchmere Rec stamp on the left of the park photo. See your stamps opens Profile."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M40 417 Q105 423 194 414"/></svg></div></figure></div></div>
+<div class="comparison" id="pair-05-rewards-2" hidden>
+<div class="design-reason"><h3>Which park did I visit?</h3><p><span class="version-marker">V1</span><span>I used the same tree motif for every park. You had to read the names to tell them apart.</span></p><p><span class="version-marker">V2</span><span>I put the <strong>newest stamp first</strong>. Each park has its own mark, from Canbury’s bandstand to the bend in the Hogsmill.</span></p><div class="map-entry"><button type="button" data-map-open="profile" aria-haspopup="dialog" aria-controls="map-explorer">Try the navigation</button></div></div>
+<div class="version-pair"><figure><figcaption>V1</figcaption><div class="screen-note"><img src="assets/greener/screen-8642827e5d18.webp" width="588" height="1275" loading="lazy" alt="V1 · Matching tree stamps labelled Canbury, Hogsmill and Richmond."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M41 436 Q169 443 268 436"/></svg></div></figure><figure><figcaption>V2</figcaption><div class="screen-note"><img src="assets/greener/screen-2972ca648d79.svg" width="786" height="1704" loading="lazy" alt="V2 · The latest Latchmere stamp comes first, followed by Canbury, Hogsmill and Richmond. Profile is selected in the bottom navigation."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M40 422 Q174 428 350 421 M38 350 Q30 351 30 363 L30 395 Q30 404 38 404"/></svg></div></figure></div></div>
+</article>
+
+<article id="test-rewards" class="test-example" aria-label="Rewards" hidden>
+<div class="comparison" id="pair-05-rewards-3">
+<div class="design-reason"><h3>What can 540 points buy?</h3><p><span class="version-marker">V1</span><span>I put “60 pts to your next reward” above the whole shop, away from the item it referred to.</span></p><p><span class="version-marker">V2</span><span>Before approval, you have 540 points. I put <strong>“60 pts to go”</strong> beside the £5 café voucher so you can see which reward is still out of reach.</span></p><div class="map-entry"><button type="button" data-map-open="rewards" aria-haspopup="dialog" aria-controls="map-explorer">Explore rewards</button></div></div>
+<div class="version-pair"><figure><figcaption>V1</figcaption><div class="screen-note"><img src="assets/greener/screen-a70c66279b4b.webp" width="588" height="1275" loading="lazy" alt="V1 · A grid of four rewards with a 60-point gap displayed near the balance."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M20 237 Q89 243 173 238"/></svg></div></figure><figure><figcaption>V2</figcaption><div class="screen-note"><img src="assets/greener/screen-21c0a3493b45.webp" width="786" height="1704" loading="lazy" alt="V2 · Before approval, 540 points are available and the £5 café voucher needs another 60 points."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M284 718 C249 734 279 753 334 749 C402 744 378 710 332 713 Q292 711 281 720"/></svg></div></figure></div></div>
+</article>
+
+<article id="test-map" class="test-example" aria-label="Map" hidden>
+<div class="subpicker" role="group" aria-label="Map screens"><button type="button" aria-pressed="true" aria-controls="pair-06-map-1" >Overview</button><button type="button" aria-pressed="false" aria-controls="pair-06-map-2" >Park details</button></div>
+<div class="comparison" id="pair-06-map-1">
+<div class="design-reason"><h3>Which parks still need help?</h3><p><span class="version-marker">V1</span><span>The pin colours showed which parks still needed help. I had to open a park to see how many tasks were left.</span></p><p><span class="version-marker">V2</span><span>I put the <strong>number of tasks left</strong> below each place name. Latchmere Rec has a filled stamp and says “Done”.</span></p><div class="map-entry"><button type="button" data-map-open="ov" aria-haspopup="dialog" aria-controls="map-explorer">Try the map</button></div></div>
+<div class="version-pair"><figure><figcaption>V1</figcaption><div class="screen-note"><img src="assets/greener/screen-8f1c79bf5333.webp" width="588" height="1272" loading="lazy" alt="V1 · The map shows Latchmere Rec and Kingston Gate with task filters at the top."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M97 432 Q181 438 238 430"/></svg></div></figure><figure><figcaption>V2</figcaption><div class="screen-note"><img src="assets/greener/map-ov-27f13c98fec3.svg" width="786" height="1704" loading="lazy" alt="V2 · Each place has its own stamp. Task counts appear below place names and Latchmere Rec is marked Done."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M101 317 Q117.5 319.5 134 316.3 M86 473 Q104 475.5 122 472.3"/></svg></div></figure></div></div>
+<div class="comparison" id="pair-06-map-2" hidden>
+<div class="design-reason"><h3>What if every task is done?</h3><p><span class="version-marker">V1</span><span>Latchmere Rec still offered “View tasks” after I’d finished all three.</span></p><p><span class="version-marker">V2</span><span>I removed the button and kept <strong>60 pts earned</strong>. At Kingston Park, the card shows the remaining task and how long it takes.</span></p><div class="map-entry"><button type="button" data-map-open="kingston" aria-haspopup="dialog" aria-controls="map-explorer">See Kingston Park</button></div></div>
+<div class="version-pair"><figure><figcaption>V1</figcaption><div class="screen-note"><img src="assets/greener/screen-4a9f8f64bdfa.webp" width="588" height="1272" loading="lazy" alt="V1 · The Latchmere Rec card is open, with a View tasks button."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M126 744 Q200 748 269 744"/></svg></div></figure><figure><figcaption>V2</figcaption><div class="screen-note"><img src="assets/greener/map-done-c19c9e0cf029.svg" width="786" height="1704" loading="lazy" alt="V2 · Latchmere Rec shows 3 of 3 tasks completed and 60 points earned, with no View tasks button."><svg viewBox="0 0 393 852" aria-hidden="true"><path d="M251 713 Q300 716 359 712"/></svg></div></figure></div></div>
+</article>
+<p class="test-foot">V2 has not yet been tested with users.</p>
+</section>
+<section id="app-screens"><div class="rule label section-rule"><span>03 / Task flow</span><a href="#contents">Contents ↑</a></div>
+<div class="pair"><h2>Picking up litter in Kingston Park</h2><p>Choose a version and a step. Click a screen to enlarge it.</p></div>
+<div class="flow">
+<div class="flow-nav">
+<div class="switch" role="group" aria-label="Task stage"><button type="button" aria-pressed="true" aria-controls="find" >1. Choose</button><button type="button" aria-pressed="false" aria-controls="send" >2. Submit</button><button type="button" aria-pressed="false" aria-controls="track" >3. Review</button></div>
+<div class="version-switch" role="group" aria-label="Task flow version">
+<button type="button" aria-pressed="false" data-version="v1">V1</button>
+<button type="button" aria-pressed="true" data-version="v2">V2</button>
+</div></div>
+<div id="find" class="stage"><div><h3>Can I do this now?</h3><div class="stage-copy" aria-live="polite"><p data-view="v1" hidden>I showed the points target before the task list. The walking route was at the bottom of the instructions.</p><p data-view="v2">Kingston Park is 300 m away. Bring a bag and gloves, then spend <strong>five minutes</strong> picking up litter by the pond.</p></div></div>
+<figure><div data-view="v1" hidden><img src="assets/greener/screen-d2f71f773249.webp" width="588" height="1275" loading="lazy" alt="V1 · A rewards panel above the task list. Town Centre is the first place listed."><figcaption>Tasks by place</figcaption></div><div data-view="v2"><img src="assets/greener/screen-59a0ab27bd8e.svg" width="786" height="1704" loading="lazy" alt="V2 · A small Rewards button sits beside Tasks near you. Kingston Park is first in the list."><figcaption>Nearby tasks</figcaption></div></figure>
+<figure><div data-view="v1" hidden><img src="assets/greener/screen-c8bfe11a1f2d.webp" width="588" height="1275" loading="lazy" alt="V1 · Three instructions followed by a route map and a Start task button."><figcaption>Task instructions</figcaption></div><div data-view="v2"><img src="assets/greener/screen-4946cd55914a.webp" width="786" height="1704" loading="lazy" alt="V2 · Pick up litter by the pond for five minutes, then photograph what you collected. Your bag doesn’t need to be full."><figcaption>Equipment and route</figcaption></div></figure>
+</div>
+
+<div id="send" class="stage" hidden><div><h3>What counts as proof?</h3><div class="stage-copy" aria-live="polite"><p data-view="v1" hidden>I asked for an on-site photo and showed the location check in a separate card.</p><p data-view="v2">Take <strong>a photo of what you collected</strong>, even if the bag isn’t full. Greener confirms the park and shows the 24-hour review window before you submit.</p></div></div>
+<figure><div data-view="v1" hidden><img src="assets/greener/screen-dd0afd5b3cf3.webp" width="588" height="1275" loading="lazy" alt="V1 · An empty upload box says Take a photo on site, with location confirmation below."><figcaption>Photo required</figcaption></div><div data-view="v2"><img src="assets/greener/screen-14a96af3abc3.webp" width="786" height="1704" loading="lazy" alt="V2 · Photo of what you collected, with Take a photo and Choose from library actions."><figcaption>Photo required</figcaption></div></figure>
+<figure><div data-view="v1" hidden><img src="assets/greener/screen-5e0a5c08bacd.webp" width="588" height="1275" loading="lazy" alt="V1 · A narrow park image and a separate location card above Submit for review."><figcaption>Photo attached</figcaption></div><div data-view="v2"><img src="assets/greener/screen-8e3404920997.webp" width="786" height="1704" loading="lazy" alt="V2 · A preview of the collected litter, a Remove action and a 24-hour review notice."><figcaption>Ready to submit</figcaption></div></figure>
+</div>
+
+<div id="track" class="stage" hidden><div><h3>When can I spend my points?</h3><div class="stage-copy" aria-live="polite"><p data-view="v1" hidden>The receipt showed the steps in the review. The dashboard gave a total without showing which tasks were pending.</p><p data-view="v2">The <strong>20 points</strong> count once the photo is approved. Opening the balance shows which task earned them and clears the dot.</p><div class="points-demo" data-view="v2"><button type="button" data-approval-demo>Simulate approval</button><small data-balance-hint role="status">Open the green card for details. Month uses sample data.</small></div></div></div>
+<figure><div data-view="v1" hidden><img src="assets/greener/screen-9e07a671ab44.webp" width="588" height="1275" loading="lazy" alt="V1 · A receipt with Submitted, Under review and Points added in a three-step timeline."><figcaption>Submission receipt</figcaption></div><div data-view="v2"><img src="assets/greener/screen-ea9543ce9575.webp" width="786" height="1704" loading="lazy" alt="V2 · A 20-point litter pick marked pending with a link to View progress."><figcaption>At submission</figcaption></div></figure>
+<figure><div data-view="v1" hidden><img src="assets/greener/screen-7baa9bbff8af.webp" width="588" height="1275" loading="lazy" alt="V1 · Dashboard with 1,350 total points, a bar chart and a streak."><figcaption>Total points</figcaption></div><div data-view="v2"><img data-month="assets/greener/screen-dc821c39dacc.svg" src="assets/greener/screen-192f9a8cd78e.svg" width="786" height="1704" loading="lazy" alt="V2 · 540 points available, 20 pending. The weekly chart shows 85 earned this week and an average of 52."><figcaption class="period-caption">Points pending · Week</figcaption></div></figure>
+</div>
+</div>
+<div class="extras">
+<details><summary>Onboarding <span class="extra-revision">V2</span></summary><div class="gallery"><figure><div data-view="v1" hidden><img src="assets/greener/screen-5242af880bb2.webp" width="294" height="637" loading="lazy" alt="V1 · The welcome screen has a preview of Latchmere Rec and a separate 20-point label."><figcaption>Welcome</figcaption></div><div data-view="v2"><img src="assets/greener/screen-379eb928efe1.webp" width="786" height="1704" loading="lazy" alt="V2 · The welcome screen shows a five-minute litter pick 300 m away worth 20 points."><figcaption>Welcome</figcaption></div></figure><figure><div data-view="v1" hidden><img src="assets/greener/screen-3bdf514230f0.webp" width="294" height="637" loading="lazy" alt="V1 · Two pins with a colour key at the bottom of the map."><figcaption>Find</figcaption></div><div data-view="v2"><img src="assets/greener/screen-bd1d6b69da48.webp" width="786" height="1704" loading="lazy" alt="V2 · Kingston Park is 300 m away. Its task row shows Pick up litter, 5 mins and +20 pts."><figcaption>Find</figcaption></div></figure><figure><div data-view="v1" hidden><img src="assets/greener/screen-7eb807530ffd.webp" width="294" height="637" loading="lazy" alt="V1 · An open field inside the camera guides."><figcaption>Photo</figcaption></div><div data-view="v2"><img src="assets/greener/screen-70fc008a587e.webp" width="786" height="1704" loading="lazy" alt="V2 · A photo of collected litter at Kingston Park, with the location confirmed."><figcaption>Photo</figcaption></div></figure><figure><div data-view="v1" hidden><img src="assets/greener/screen-2c6205ab8b11.webp" width="294" height="637" loading="lazy" alt="V1 · Three small nature symbols and the name Fairfield Park with a task count."><figcaption>Collect</figcaption></div><div data-view="v2"><img src="assets/greener/screen-1dc747714a22.webp" width="786" height="1704" loading="lazy" alt="V2 · An ink stamp for Fairfield Park and a message confirming all three tasks are complete."><figcaption>Collect</figcaption></div></figure></div></details>
+<details><summary>Stamps and rewards <span class="extra-revision">V2</span></summary><div class="gallery"><figure><div data-view="v1" hidden><img src="assets/greener/screen-15b157710889.webp" width="588" height="1275" loading="lazy" alt="V1 · A fine Latchmere stamp on the right side of the park photo."><figcaption>Park completed</figcaption></div><div data-view="v2"><img src="assets/greener/screen-cdcd38efd59d.svg" width="786" height="1704" loading="lazy" alt="V2 · A textured Latchmere Rec stamp on the left of the park photo. See your stamps opens Profile."><figcaption>Park completed</figcaption></div></figure><figure><div data-view="v1" hidden><img src="assets/greener/screen-8642827e5d18.webp" width="588" height="1275" loading="lazy" alt="V1 · Matching tree stamps labelled Canbury, Hogsmill and Richmond."><figcaption>Profile</figcaption></div><div data-view="v2"><img src="assets/greener/screen-2972ca648d79.svg" width="786" height="1704" loading="lazy" alt="V2 · The latest Latchmere stamp comes first, followed by Canbury, Hogsmill and Richmond. Profile is selected in the bottom navigation."><figcaption>Profile</figcaption></div></figure><figure><div data-view="v1" hidden><img src="assets/greener/screen-a70c66279b4b.webp" width="588" height="1275" loading="lazy" alt="V1 · A grid of four rewards with a 60-point gap displayed near the balance."><figcaption>Rewards</figcaption></div><div data-view="v2"><img src="assets/greener/screen-21c0a3493b45.webp" width="786" height="1704" loading="lazy" alt="V2 · Before approval, 540 points are available and the £5 café voucher needs another 60 points."><figcaption>Rewards</figcaption></div></figure></div></details>
+<details><summary>Map <span class="extra-revision">V2</span></summary><div class="gallery"><figure><div data-view="v1" hidden><img src="assets/greener/screen-8f1c79bf5333.webp" width="588" height="1272" loading="lazy" alt="V1 · The map shows Latchmere Rec and Kingston Gate with task filters at the top."><figcaption>Overview</figcaption></div><div data-view="v2"><img src="assets/greener/map-ov-27f13c98fec3.svg" width="786" height="1704" loading="lazy" alt="V2 · Each place has its own stamp. Task counts appear below place names and Latchmere Rec is marked Done."><figcaption>Overview</figcaption></div></figure><figure><div data-view="v1" hidden><img src="assets/greener/screen-4a9f8f64bdfa.webp" width="588" height="1272" loading="lazy" alt="V1 · The Latchmere Rec card is open, with a View tasks button."><figcaption>Park details</figcaption></div><div data-view="v2"><img src="assets/greener/map-done-c19c9e0cf029.svg" width="786" height="1704" loading="lazy" alt="V2 · Latchmere Rec shows 3 of 3 tasks completed and 60 points earned, with no View tasks button."><figcaption>Park completed</figcaption></div></figure></div><div class="map-entry gallery-entry" data-view="v2"><button type="button" data-map-open="ov" aria-haspopup="dialog" aria-controls="map-explorer">Try the map</button></div></details>
+</div>
+</section>
+<section id="ui-system"><div class="rule label section-rule"><span>04 / UI system</span><a href="#contents">Contents ↑</a></div>
+<div class="pair"><div><h2>Separating actions from rewards</h2><p>I used green for task actions and orange for points. On the task screen, the green button shows where to start and the orange number shows what the task is worth.</p></div>
+<div><div class="palette"><span>Base</span><span>Action</span><span>Ink</span><span>Points</span></div>
+<img src="assets/greener/screen-63e29611e48e.webp" width="1800" height="472" alt="DM Serif Display for titles and DM Sans for numbers and body text"></div></div>
+<details><summary>Components · Navigation, tasks and rewards</summary>
+<p>The four tabs stay in the same order across the app. Rewards opens from Tasks or Profile and takes you back to the tab you came from.</p>
+<div class="comparisons"><img src="assets/greener/screen-94b7fdf895a8.svg" width="1800" height="1064" alt="Task actions with the points shown separately, four navigation tabs, task filters, park stamps and map markers with task counts or Done."><img src="assets/greener/screen-d9ffa98b5e18.webp" width="1800" height="1064" alt="Before approval, the dashboard shows 540 spendable points, a five-day streak and 20 points pending. A sapling costs 150 points and a café voucher needs 60 more."></div></details>
+<details><summary>App icon · Building a leaf into the letter g</summary><img class="icon" src="assets/greener/screen-a11cf12c1845.webp" alt="Greener app icon construction grid and size variations"></details>
+</section>
+<section id="next-steps"><div class="rule label section-rule"><span>05 / Next steps</span><a href="#contents">Contents ↑</a></div>
+<div class="pair"><h2>Could someone finish a task without help?</h2><div><p>I’d ask five new participants to find a five-minute task, explain what they need and submit a photo without prompting. I’d record where they pause or ask for help.</p><p>Afterwards, I’d ask when they expect the points to arrive. Whether rewards bring people back would need a longer trial.</p></div></div>
+</section>
+<div class="end"><a href="https://minjun-huang.github.io/case.html?slug=sitaware"><span class="label">Next project</span><h2>Margin Bell ↗</h2></a><a class="label" href="#top">Back to top ↑</a></div>
+</main>
+<footer><div class="wrap"><a href="mailto:huangminjun1@gmail.com">huangminjun1<wbr>@gmail.com</a><nav class="label" aria-label="Contact"><a href="https://www.linkedin.com/in/minjun-huang1">LinkedIn</a><a href="https://www.behance.net/minjunhuang1">Behance</a><a href="https://minjun-huang.github.io/assets/cv.pdf">CV</a></nav></div></footer>
+<dialog aria-label="Enlarged screen"><form method="dialog"><button id="scale" type="button">Zoom in +</button><button>Close ×</button></form><div><img alt=""></div></dialog>
+<dialog id="map-explorer" aria-label="Greener interactive prototype"><form method="dialog"><span id="map-state" aria-live="polite"></span><button type="button" id="map-approval" hidden>Simulate approval</button><button id="map-close" autofocus>Close ×</button></form>
+<div class="phone" id="phone">
+<img id="screen" alt="Greener map">
+<span id="sample-location" aria-hidden="true" hidden>You’re here</span>
+<div id="map-controls" hidden></div>
+<textarea id="map-note" aria-label="Add a note (optional, demo only)" placeholder="Add a note (optional)" autocomplete="off" maxlength="180" hidden></textarea>
+<div id="map-search" role="search" aria-label="Find a task or place" hidden>
+<div id="map-search-row">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.75"/><path d="M16.1 16.1 21 21"/></svg>
+<input type="search" id="query" aria-label="Search tasks or places" placeholder="Search tasks or places" autocomplete="off" autocapitalize="none" spellcheck="false" aria-controls="results">
+<button type="button" id="query-close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+</div>
+<div id="results" aria-label="Matches" hidden></div>
+</div>
+<div id="hits"></div>
+<div id="shade" hidden><div id="quick" role="dialog" aria-labelledby="what" aria-modal="true">
+<p id="where"></p><h2 id="what"></h2><p id="when"></p><b id="points"></b><p>After approval</p><button id="back">Back to map</button>
+</div></div>
+</div>
+</dialog>
+<script>// The approval control demonstrates a sample event. It never sends an approval.
+const progressImages = [...document.querySelectorAll('img[data-month]')]
+const pointsScreens = {
+  pending: {Week:progressImages[0].src,Month:progressImages[0].dataset.month},
+  approved: {Week:'assets/greener/screen-0a7ec151691f.svg',Month:'assets/greener/screen-7d691e499974.svg'},
+  read: {Week:'assets/greener/screen-cad3117f7f28.svg',Month:'assets/greener/screen-3dde9b438b14.svg'}
+}
+const activityViews = {pending:'assets/greener/screen-f11faf743b2b.webp', approved:'assets/greener/screen-3d9c374c450b.webp'}
+const dialog=document.querySelector('dialog'), big=dialog.querySelector('img')
+const bigScroll = big.parentElement
+const expanded = document.createElement('div')
+expanded.className='expanded-image'
+big.replaceWith(expanded)
+expanded.append(big)
+const scale=document.querySelector('#scale')
+const mapControls = document.getElementById('map-controls')
+const mapScreen = document.getElementById('screen')
+const mapApproval = document.getElementById('map-approval')
+const approvalButtons = [...document.querySelectorAll('[data-approval-demo]'), mapApproval]
+const balanceButtons = []
+const sheet = document.createElement('div')
+const detail = document.createElement('img')
+const done = document.createElement('button')
+sheet.className='activity-sheet'
+sheet.hidden=true
+sheet.setAttribute('role','group')
+sheet.setAttribute('aria-label','Points activity')
+detail.id='points-activity-detail'
+detail.width=786
+detail.height=752
+done.type='button'
+done.className='activity-done'
+done.setAttribute('aria-label','Done')
+done.setAttribute('aria-describedby',detail.id)
+sheet.append(detail,done)
+expanded.append(sheet)
+let phase='pending', period='Week', sheetOrigin=null, savedZoom=null
+function refreshProgress(){
+  const waiting=phase==='pending', unread=phase==='approved'
+  const value=waiting?540:560
+  const status=waiting?'20 points pending.':unread?'20 new points from Kingston Park.':'20 points received from Kingston Park.'
+  const periodNote=period==='Month'?'Monthly chart (sample data).':(waiting?'85':'105')+' points earned this week.'
+  const alt='V2 · '+value+' points available. '+status+' '+periodNote
+  const source=pointsScreens[phase][period]
+  document.body.dataset.pointsState=phase
+  for(const img of progressImages){
+    if(img.src!==source && img.getAttribute('src')!==source)img.src=source
+    img.alt=alt
+    img.parentElement.setAttribute('aria-label','Enlarge image: '+alt)
+  }
+  // All three entry points read the same phase and chart period.
+  if(!mapControls.hidden){
+    if(mapScreen.getAttribute('src')!==source && mapScreen.src!==source)mapScreen.src=source
+    mapScreen.alt=alt
+  }
+  if(expanded.classList.contains('has-chart')){
+    if(big.src!==source && big.getAttribute('src')!==source)big.src=source
+    big.alt=alt
+  }
+  for(const button of balanceButtons){
+    button.setAttribute('aria-label','View points activity. '+value+' available. '+status)
+  }
+  for(const control of document.querySelectorAll('[data-chart-period]')){
+    control.setAttribute('aria-pressed',String(control.dataset.chartPeriod===period))
+  }
+  document.querySelector('.period-caption').textContent=(waiting?'Points pending':'Points added')+' · '+(period==='Month'?'Month (sample)':'Week')
+  for(const button of approvalButtons)button.textContent=waiting?'Simulate approval':'Reset demo'
+  const hint=waiting?'Open the green card for details. Month uses sample data.':unread?'20 points added. Open the card to see why.':'The dot has cleared. All 560 points are available.'
+  for(const line of document.querySelectorAll('[data-balance-hint]'))line.textContent=hint
+}
+function showPeriod(name){
+  period=name
+  refreshProgress()
+}
+function addBalance(container){
+  const b=document.createElement('button')
+  b.type='button'
+  b.className='balance-trigger'
+  b.setAttribute('aria-haspopup',container===expanded || container===mapControls?'false':'dialog')
+  b.setAttribute('aria-expanded','false')
+  b.setAttribute('aria-controls','points-activity')
+  b.addEventListener('click',()=>openActivity(b))
+  const clearRipple=event=>{if(event.animationName==='points-in')b.classList.remove('arriving')}
+  b.addEventListener('animationend',clearRipple)
+  b.addEventListener('animationcancel',clearRipple)
+  container.append(b)
+  balanceButtons.push(b)
+}
+function showZoom(img){
+  expanded.classList.toggle('has-chart',Boolean(img.dataset.month))
+  big.src=img.src
+  big.alt=img.alt
+  dialog.showModal()
+  bigScroll.scrollTo(0,0)
+}
+function magnify(full){
+  big.classList.toggle('actual',full)
+  scale.textContent=full?'Fit image −':'Zoom in +'
+  bigScroll.scrollTo(0,0)
+}
+function openActivity(sender){
+  if(sheetOrigin)return
+  const inMap=document.getElementById('phone').contains(sender)
+  const direct=!inMap && !dialog.open
+  if(phase==='approved'){phase='read';refreshProgress()}
+  document.querySelectorAll('.balance-trigger').forEach(el=>el.classList.remove('arriving'))
+  sheetOrigin={sender,direct,inMap}
+  if(inMap){
+    document.getElementById('phone').append(sheet)
+    mapControls.inert=true
+    document.getElementById('hits').inert=true
+    mapApproval.disabled=true
+  }
+  if(direct)showZoom(progressImages[0])
+  if(!inMap && big.classList.contains('actual')){
+    savedZoom={x:bigScroll.scrollLeft,y:bigScroll.scrollTop}
+    magnify(false)
+  }
+  const waiting=phase==='pending'
+  detail.src=waiting?activityViews.pending:activityViews.approved
+  detail.alt=waiting?'Pick up litter at Kingston Park. 20 points pending. 540 available now, 560 if approved.':'Pick up litter at Kingston Park. 20 points approved. Previous balance 540, now 560.'
+  sender.setAttribute('aria-expanded','true')
+  sheet.hidden=false
+  scale.disabled=true
+  expanded.querySelector('.chart-switch').inert=true
+  expanded.querySelector('.balance-trigger').inert=true
+  dialog.setAttribute('aria-label','Points activity')
+  done.focus({preventScroll:true})
+  done.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+function closeActivity(leaving=false){
+  if(!sheetOrigin)return
+  const {sender,direct,inMap}=sheetOrigin
+  sheetOrigin=null
+  sender.setAttribute('aria-expanded','false')
+  sheet.hidden=true
+  if(inMap){
+    expanded.append(sheet)
+    mapControls.inert=false
+    document.getElementById('hits').inert=false
+    mapApproval.disabled=false
+  }
+  scale.disabled=false
+  expanded.querySelector('.chart-switch').inert=false
+  expanded.querySelector('.balance-trigger').inert=false
+  dialog.setAttribute('aria-label','Enlarged screen')
+  if(!leaving && direct)dialog.close()
+  if(savedZoom && !leaving){
+    magnify(true)
+    bigScroll.scrollTo(savedZoom.x,savedZoom.y)
+  }
+  savedZoom=null
+  if(!leaving)sender.focus({preventScroll:true})
+}
+sheet.id='points-activity'
+done.addEventListener('click',()=>closeActivity())
+sheet.addEventListener('click',ev=>{if(ev.target===sheet)closeActivity()})
+dialog.addEventListener('cancel',ev=>{
+  if(sheetOrigin && !sheetOrigin.direct){ev.preventDefault();closeActivity()}
+})
+dialog.addEventListener('close',()=>{if(!sheetOrigin?.inMap)closeActivity(true);magnify(false)})
+scale.addEventListener('click',()=>magnify(!big.classList.contains('actual')))
+dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})
+for(const ctl of approvalButtons){
+  ctl.addEventListener('click',()=>{
+    phase=phase==='pending'?'approved':'pending'
+    refreshProgress()
+    for(const b of balanceButtons){
+      b.classList.remove('arriving')
+      if(phase==='approved' && !matchMedia('(prefers-reduced-motion: reduce)').matches && b.offsetWidth>0 && b.parentElement!==expanded){
+        b.classList.add('arriving')
+      }
+    }
+  })
+}
+
+function addPeriodControls(container) {
+  const picker = document.createElement('div')
+  picker.className='chart-switch'
+  picker.setAttribute('role','group')
+  picker.setAttribute('aria-label','Points earned, sample data')
+  const options=['Week','Month']
+  for (const name of options) {
+    const item = document.createElement('button')
+    item.type='button'
+    item.dataset.chartPeriod=name
+    item.setAttribute('aria-label',name)
+    item.setAttribute('aria-pressed',String(name===period))
+    item.addEventListener('click',()=>showPeriod(name))
+    item.addEventListener('keydown',event=>{
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return
+      event.preventDefault()
+      const index=event.key==='Home'?0:event.key==='End'?1:1-options.indexOf(name)
+      showPeriod(options[index])
+      picker.children[index].focus({preventScroll:true})
+    })
+    picker.append(item)
+  }
+  container.append(picker)
+}
+
+addPeriodControls(expanded)
+addBalance(expanded)
+addBalance(mapControls)
+addPeriodControls(mapControls)
+document.querySelectorAll('main img').forEach(img=>{
+ const button=document.createElement('button')
+ button.type='button'
+ button.className='zoom'
+ button.setAttribute('aria-label','Enlarge image: '+img.alt)
+ img.replaceWith(button)
+ button.append(img)
+ if(img.dataset.month){
+   const device=document.createElement('div')
+   device.className='chart-device'
+   button.replaceWith(device)
+   device.append(button)
+   addBalance(device)
+   addPeriodControls(device)
+ }
+ button.addEventListener('click',()=>showZoom(img))
+})
+refreshProgress()
+// Each group controls its own panels, retaining the last selected screen per section.
+for (const group of document.querySelectorAll('.test-picker,.subpicker,.switch')) {
+  const buttons = [...group.querySelectorAll('button[aria-controls]')]
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const option of buttons) {
+        option.setAttribute('aria-pressed', String(option === button))
+        document.getElementById(option.getAttribute('aria-controls')).hidden = option !== button
+      }
+    })
+  }
+}
+const notes = document.querySelector('.notes-toggle')
+notes.addEventListener('click', () => {
+  notes.setAttribute('aria-pressed', String(notes.getAttribute('aria-pressed') !== 'true'))
+})
+const flow = document.querySelector('#app-screens')
+const versions = [...flow.querySelectorAll('[data-version]')]
+for (const selected of versions) {
+  selected.addEventListener('click', () => {
+    const version = selected.dataset.version
+    versions.forEach(button => button.setAttribute('aria-pressed', String(button === selected)))
+    flow.querySelectorAll('[data-view]').forEach(view => { view.hidden = view.dataset.view !== version })
+    flow.querySelectorAll('.extra-revision').forEach(label => { label.textContent = version.toUpperCase() })
+  })
+}
+
+// The map uses the same place cards and task artwork as the comparison.
+;(() => {
+  const el = id => document.getElementById(id)
+  const modal=el('map-explorer'), img=mapScreen, hits=el('hits')
+  const note=el('map-note'), searchBox=el('map-search')
+  const query = el('query'), results = el('results'), shade = el('shade')
+  const assets = {"kingston": "assets/greener/map-kingston-4e0951d66747.svg", "done": "assets/greener/map-done-c19c9e0cf029.svg", "town": "assets/greener/map-town-f0ea708b793a.svg", "canbury": "assets/greener/map-canbury-05b2094dbaa4.svg", "gate": "assets/greener/map-gate-ca17c9fa43a0.svg", "litter": "assets/greener/map-litter-4d70cd6c844e.svg", "recycle": "assets/greener/map-recycle-044229e8ab81.svg", "planting": "assets/greener/map-planting-f9c0395884ba.svg", "ov": "assets/greener/map-ov-27f13c98fec3.svg", "home": "assets/greener/screen-59a0ab27bd8e.svg", "detail": "assets/greener/screen-4946cd55914a.webp"}
+  // Reuse the portfolio's V2 Submit and receipt screens, including offline.
+  const [emptyPhoto,withPhoto]=document.querySelectorAll('#send [data-view="v2"] img')
+  assets.stamp='assets/greener/screen-cdcd38efd59d.svg'
+  assets.submit=emptyPhoto.getAttribute('src')
+  assets.ready=withPhoto.getAttribute('src')
+  assets.receipt=document.querySelector('#track [data-view="v2"] img').getAttribute('src')
+  // Keep the review demo's balance when moving between the four main tabs.
+  // Looking at a reward does not mark the activity on Dashboard as read.
+  const profileView={pending:'assets/greener/screen-2972ca648d79.svg',approved:'assets/greener/screen-88291b54d01d.svg'}
+  const rewardViews={
+    rewards:{name:'All',area:[20,241,60,44],pending:'assets/greener/screen-21c0a3493b45.webp',approved:'assets/greener/screen-0e41883860fc.webp'},
+    eco:{name:'Eco goods',area:[88,241,102,44],pending:'assets/greener/screen-1c1230c6f32f.webp',approved:'assets/greener/screen-3aa249bd6908.webp'},
+    vouchers:{name:'Vouchers',area:[198,241,98,44],pending:'assets/greener/screen-958fd093f24f.webp',approved:'assets/greener/screen-63427a744f6a.webp'}
+  }
+  const tabs=[['home','Tasks'],['dashboard','Dashboard'],['ov','Map'],['profile','Profile']]
+  const geo = {"kingston":{"spots":[[2,27,376,176,56],[1,31,226,44,44]],"top":465,"rows":[["Pick up litter","Litter · 5 mins","+20 pts"]],"name":"Kingston Park","meta":"300 m away · 1 task"},"done":{"spots":[[1,27,268,180,56],[0,124,172,44,44],[2,31,430,44,44]],"top":533,"rows":[],"name":"Latchmere Rec","meta":"200 m away · 3 of 3 done"},"town":{"spots":[[3,166,339,163,56],[2,31,242,44,44]],"top":465,"rows":[["Recycle at Boots","Recycle · 5 mins","+15 pts"]],"name":"Town Centre","meta":"400 m away · 1 task"},"canbury":{"spots":[[0,120,151,199,56],[1,31,259,44,44]],"top":397,"rows":[["Water the young trees","Planting · 5 mins","+25 pts"],["Weed the community bed","Planting · 5 mins","+30 pts"]],"name":"Canbury Gardens","meta":"700 m away · 2 tasks"},"gate":{"spots":[[4,47,398,234,56],[2,31,218,44,44],[3,170,321,44,44]],"top":465,"rows":[["Clear leaves from the path","Litter · 5 mins","+10 pts"]],"name":"Kingston Gate Garden","meta":"800 m away · 1 task left"},"litter":{"spots":[[2,27,424,176,56],[4,47,610,234,56]]},"recycle":{"spots":[[3,166,527,163,56]]},"planting":{"spots":[[0,120,166,199,56]]},"ov":{"spots":[[0,120,166,199,56],[1,27,268,180,56],[2,27,424,176,56],[3,166,527,163,56],[4,47,610,234,56]]}}
+  // Pre-filtered place views preserve the category, including on return.
+  const filteredDetail={
+    kingston:{filter:"litter",spots:[[2,27,376,176,56]],artwork:"assets/greener/map-kingston-filtered-3a7a5dc891ff.svg"},
+    gate:{filter:"litter",spots:[[4,47,398,234,56],[2,31,218,44,44]],artwork:"assets/greener/map-gate-filtered-07c08e148db7.svg"},
+    town:{filter:"recycle",spots:[[3,166,339,163,56]],artwork:"assets/greener/map-town-filtered-f4219393b7d0.svg"},
+    canbury:{filter:"planting",spots:[[0,120,151,199,56]],artwork:"assets/greener/map-canbury-filtered-09b7a261bd68.svg"}
+  }
+  // This portfolio uses the position shown in the artwork. It never asks for GPS data.
+  const here=el('sample-location')
+  let hereTimer
+  function hideLocation(){
+    clearTimeout(hereTimer)
+    here.hidden=true
+  }
+  function locate(filter){
+    pick(filter)
+    const live=el('map-state')
+    live.textContent='Sample location · '+(filter==='ov'?'All tasks':labels[filter])
+    here.hidden=false
+    if(keyboard)hits.querySelector('[data-go="locate"]')?.focus({preventScroll:true})
+    hereTimer=setTimeout(()=>{
+      here.hidden=true
+      if(state===filter)live.textContent=labels[state]
+    },2400)
+  }
+  const parks = ['canbury','done','kingston','town','gate']
+  const filters = ['ov','litter','recycle','planting']
+  const labels = {ov:'Nearby places',litter:'Litter',recycle:'Recycle',planting:'Planting',detail:'Pick up litter',home:'Tasks',dashboard:'Dashboard',profile:'Profile',stamp:'Park completed',
+    submit:'Submit · Sample photo',ready:'Photo attached',receipt:'At submission'}
+  let state='ov',returnTo='ov',detailBack='kingston',rewardsBack='home',lastFocus=null
+  let keyboard=false
+  modal.addEventListener('keydown',()=>{keyboard=true},true)
+  modal.addEventListener('pointerdown',()=>{keyboard=false},true)
+  const homeArt={ov:assets.home,
+    litter:"assets/greener/screen-2befc52a2962.svg",
+    recycle:"assets/greener/screen-3d7674d57f9c.svg",
+    planting:"assets/greener/screen-b7013a7990f8.svg",
+  }
+  const allListArt="assets/greener/screen-1f7fc92ce032.webp"
+  let taskScroll=0
+  // Tasks and Map share a single category. Only the list scrolls inside the phone.
+  const categories=['All tasks','Litter','Recycle','Planting']
+  const mapAreas=[[5,81,84.5,48],[89.5,81,88.5,48],[178,81,98,48],[276,81,112,48]]
+  const taskAreas=[[20,243,64,44],[92,243,65,44],[165,243,79,44],[252,243,80,44]]
+  function filterButtons(onList){
+    const areas=onList?taskAreas:mapAreas
+    filters.forEach((key,i)=>{
+      const b=add(key,areas[i],categories[i],onList?'':'map-category',()=>{
+        if(key===returnTo && (onList||state===key))return
+        if(onList){returnTo=key;pick('home')}else pick(key)
+      })
+      b.setAttribute('aria-pressed', String(returnTo===key))
+      b.addEventListener('keydown',ev=>{
+        if(!['ArrowLeft','ArrowRight','Home','End'].includes(ev.key))return
+        ev.preventDefault()
+        const idx=ev.key==='Home'?0:ev.key==='End'?filters.length-1:(i+(ev.key==='ArrowLeft'?-1:1)+filters.length)%filters.length
+        hits.querySelectorAll('button[aria-pressed]')[idx]?.click()
+      })
+    })
+  }
+  function taskList(){
+    const all=returnTo==='ov'
+    const present=geo[returnTo].spots.map(s=>parks[s[0]])
+    const placeKeys=['kingston','town','canbury','gate','done'].filter(key=>present.includes(key))
+    const count=placeKeys.reduce((s,key)=>s+geo[key].rows.length,0)
+    img.src=homeArt[returnTo]
+    img.alt='Tasks near you. '+categories[filters.indexOf(returnTo)]+'. '+count+(count===1?' task.':' tasks.')
+    el('map-state').textContent=all?'Tasks':'Tasks · '+labels[returnTo]
+    const pins=all?{kingston:[12,122,133,44],town:[245,90,128,44],canbury:[228,36,44,44],done:[65,53,44,44]}
+      :returnTo==='litter'?{kingston:[12,122,133,44]}:returnTo==='recycle'?{town:[245,90,128,44]}:{canbury:[213,38,158,44]}
+    for(const [key,area] of Object.entries(pins)){
+      const b=add(key,area,'Show '+geo[key].name+' on map')
+      b.title=geo[key].name
+    }
+    add('rewards',[269,191,104,44],'Rewards')
+    filterButtons(true)
+    // The same transparent controls sit over the native Figma artwork in every state.
+    const list=document.createElement('div')
+    list.className=all?'task-results has-scroll':'task-results'
+    list.setAttribute('role','group')
+    list.setAttribute('aria-label','Nearby tasks by distance')
+    const body=document.createElement('div')
+    const h=all?664:466
+    body.style.height=(h/466*100)+'%'
+    if(all)body.style.backgroundImage='url("'+allListArt+'")'
+    list.append(body);hits.append(list)
+    function row(key,y,height,name,where){
+      const button=add(key,[0,0,393,1],name,'row')
+      button.style.top=(100*y/h)+'%'
+      button.style.height=(100*height/h)+'%'
+      button.title=where
+      body.append(button)
+    }
+    let top=0
+    for(const key of placeKeys){
+      const place=geo[key]
+      const caption=place.name+' · '+place.meta
+      if(!place.rows.length){
+        row(key,top-4,44,place.name+' · Stamp collected','Open '+place.name)
+        continue
+      }
+      row(key,top,50,caption,'Show '+place.name+' on map')
+      top+=52
+      for(const info of place.rows){
+        row(key==='kingston'?'detail':key,top,68,key==='kingston'?info[0]:info.join(' · '),key==='kingston'?info[0]:'Show '+place.name+' on map')
+        top+=68
+      }
+      top+=16
+    }
+    if(all){
+      list.scrollTop=taskScroll
+      list.addEventListener('scroll',()=>{if(list.isConnected)taskScroll=list.scrollTop},{passive:true})
+    }
+  }
+
+  function pick(k) {
+    const previous=state
+    if(rewardViews[k]&&!rewardViews[previous])rewardsBack=previous==='profile'?'profile':'home'
+    if(k==='detail' && state!=='submit' && state!=='ready')detailBack=state==='home'?'home':'kingston'
+    if(filters.includes(k))returnTo=k
+    if(parks.includes(k)&&filters.includes(state))returnTo=state
+    if(parks.includes(k)&&!geo[returnTo].spots.some(s=>parks[s[0]]===k))returnTo='ov'
+    state=k
+    render()
+    // Preserve a logical focus position after replacing the phone's controls.
+    if(!modal.open || !keyboard)return
+    const primary={detail:'submit',submit:'ready',ready:'receipt',receipt:'dashboard',home:'detail',profile:'rewards',stamp:'profile'}
+    const buttonFor=dest=>[...hits.querySelectorAll('button')].find(b=>b.dataset.go===dest && b.tabIndex!==-1)
+    let next
+    if(rewardViews[k])next=buttonFor(rewardViews[previous]?k:rewardsBack)
+    else if(rewardViews[previous]&&k===rewardsBack)next=buttonFor('rewards')
+    else if(k==='home')next=previous==='detail'?buttonFor('detail'):buttonFor(returnTo)
+    else if(k==='dashboard')next=phase==='pending'?mapApproval:mapControls.querySelector('.balance-trigger')
+    else if(parks.includes(k))next=buttonFor(k==='kingston'?'detail':'summary')||buttonFor(returnTo)
+    else if(filters.includes(k))next=(parks.includes(previous)&&buttonFor(previous))||buttonFor(k)
+    else next=buttonFor(primary[k])
+    if(next)next.focus({preventScroll:true})
+  }
+  let searchTrigger=null
+  function closeSearch(){
+    results.hidden=true
+    results.replaceChildren()
+    searchBox.hidden=true
+    searchTrigger?.setAttribute('aria-expanded','false')
+    hits.inert=false
+  }
+  function openSearch(){
+    hideLocation()
+    searchBox.hidden=false
+    searchTrigger.setAttribute('aria-expanded','true')
+    search()
+    query.focus({preventScroll:true})
+  }
+function add(dest,area,description,kind='',act=null){
+ const b=document.createElement('button');b.type='button';b.dataset.go=dest;b.className=kind;b.setAttribute('aria-label',description);
+ const [x,y,w,h]=area;
+ Object.assign(b.style,{left:x/393*100+'%',top:y/852*100+'%',width:w/393*100+'%',height:h/852*100+'%'});
+ if(kind==='blank')b.tabIndex=-1;
+ b.addEventListener('click',()=>{if(act)act(b);else pick(dest)});
+ hits.append(b);return b
+}
+function quick(b,row){
+ lastFocus=b;const a=geo[state];el('where').textContent=a.name+' · '+a.meta.split(' · ')[0];el('what').textContent=row[0];el('when').textContent=row[1];el('points').textContent=row[2];
+ closeSearch();shade.hidden=false;hits.inert=true;query.inert=true;el('back').focus()
+}
+function unquick(){
+ shade.hidden=true;hits.inert=false;query.inert=false;if(lastFocus&&hits.contains(lastFocus))lastFocus.focus();lastFocus=null
+}
+
+  // The player previews one existing task. Replaying it must not award points twice.
+  const taskDescriptions={
+    detail:'Pick up litter in Kingston Park. 300 metres away. Bring a bag and gloves. Pick up litter by the pond for five minutes, then photograph what you collected. Your bag doesn’t need to be full. 20 points after approval.',
+    submit:'Kingston Park. Location confirmed. Add a sample photo of what you collected to continue. No camera access or upload.',
+    ready:'Kingston Park. Sample photo attached. Review within 24 hours. 20 points after approval.',
+    receipt:'At submission, 540 points were available and 20 were pending for Kingston Park. View progress for the current balance.'
+  }
+  function showTask(k){
+    if(k==='detail'){
+      add(detailBack,[19,45,48,48],detailBack==='home'?'Back to Tasks':'Back to Kingston Park')
+      add('submit',[145,743,224,56],'Start task')
+    }else if(k==='receipt'){
+      add('dashboard',[24,693,345,56],'View progress')
+      add('home',[90,760,213,44],'Find another task')
+    }else{
+      add('detail',[20,50,44,44],'Back to Pick up litter')
+      if(k==='submit'){
+        add('ready',[104,293,185,52],'Take a photo (use sample)')
+        add('ready',[112,355,169,44],'Choose from library (use sample)')
+      }else{
+        add('submit',[302,163,76,44],'Remove photo')
+        add('receipt',[145,743,224,56],'Submit for review')
+      }
+    }
+  }
+  function showRewards(k,balance){
+    const target=rewardsBack==='profile'?'Profile':'Tasks'
+    const goods='Tree sapling, reusable cup and tote bag are available.'
+    const voucher='You need '+(600-balance)+' more points for the £5 café voucher.'
+    const items=k==='eco'?goods:k==='vouchers'?voucher:goods+' '+voucher
+    img.alt='Rewards. '+balance+' points available. '+items+' Preview only. No redemption.'
+    add(rewardsBack,[20,50,44,44],'Back to '+target)
+    const choices=Object.keys(rewardViews)
+    choices.forEach((key,index)=>{
+      const {area,name}=rewardViews[key]
+      const option=add(key,area,name)
+      option.setAttribute('aria-pressed',String(k===key))
+      option.addEventListener('keydown',event=>{
+        if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return
+        event.preventDefault()
+        const n=choices.length
+        const next=event.key==='Home'?0:event.key==='End'?n-1:(index+(event.key==='ArrowLeft'?-1:1)+n)%n
+        pick(choices[next])
+      })
+    })
+  }
+  function render(){
+    closeSearch()
+    query.value=''
+    query.blur()
+    hits.replaceChildren()
+    shade.hidden=true
+    query.inert=false
+    hideLocation()
+    const k=state
+    const filteredPlace=filteredDetail[k]?.filter===returnTo?filteredDetail[k]:null
+    const a=filteredPlace?{...geo[k],spots:filteredPlace.spots}:geo[k]
+    note.hidden=k!=='submit' && k!=='ready'
+    mapControls.hidden=mapApproval.hidden=k!=='dashboard'
+    const filter=a?.top?returnTo:k
+    const rewards=rewardViews[k], balance=phase==='pending'?540:560
+    el('map-state').textContent=rewards?'Rewards · Preview only':labels[k] || a.name
+    if(k==='stamp'){
+      img.src=assets.stamp
+      img.alt='Latchmere Rec. All three tasks complete. Your new stamp is in Profile.'
+      add('profile',[44,532,305,56],'See your stamps')
+      add('home',[0,0,393,247],'Dismiss and return to Tasks','blank')
+      add('home',[0,612,393,240],'Return to Tasks','blank')
+      return
+    }
+    if(rewards || k==='profile'){
+      const view=rewards || profileView
+      img.src=phase==='pending'?view.pending:view.approved
+      if(rewards){
+        showRewards(k,balance)
+        return
+      }
+      img.alt='Profile. Latchmere is the newest park stamp. '+balance+' points available.'
+      add('rewards',[251,206,115,44],'Rewards · '+balance+' points available')
+    }else if(k==='dashboard'){
+      refreshProgress()
+      const recent=add('activity',[20,208,353,74],'View Kingston Park points activity','row',openActivity)
+      recent.setAttribute('aria-controls','points-activity')
+      recent.setAttribute('aria-expanded','false')
+    }else{
+      if(k!=='home')img.src=filteredPlace?.artwork||assets[k]
+      img.alt=taskDescriptions[k] || (a?.name?a.name+' · '+a.meta+' · '+(a.rows.length?a.rows.map(r=>r.join(' ')).join(', '):'60 pts earned'):labels[k])
+    }
+    if(taskDescriptions[k]){
+      showTask(k)
+      return
+    }
+    if(a){
+  img.alt='Kingston upon Thames · '+img.alt
+  searchTrigger=add('search',[336,37,44,44],'Find a task or place','',openSearch)
+  searchTrigger.setAttribute('aria-controls','map-search')
+  searchTrigger.setAttribute('aria-expanded','false')
+  if(a.top)add(returnTo,[0,147,393,a.top-147],'Dismiss place card','blank');
+  filterButtons(false)
+  for(const [i,x,y,w,h] of a.spots){
+   if(a.top && !geo[filter].spots.some(s=>s[0]===i))continue
+   const name=parks[i],c=geo[name];add(k===name?returnTo:name,[x,y,w,h],(k===name?'Close ':'Open ')+c.name+' · '+c.meta)
+  }
+  if(a.top){
+   add(returnTo,[325,a.top+4,44,44],'Close '+a.name+' card');
+   a.rows.forEach((row,i)=>add(k==='kingston'?'detail':'summary',[20,a.top+191+i*68,353,68],row.join(' · '),'row',k==='kingston'?null:b=>quick(b,row)))
+  }
+  const locateButton=add('locate',[329,a.top?a.top-56:700,44,44],'Centre map on my location','',()=>locate(filter))
+  locateButton.title='My location'
+ }
+    if(k==='home')taskList()
+    const current=a?'ov':k
+    tabs.forEach(([dest,name],i)=>{
+      const tab=add(dest,[12+93*i,766,90,58],name,'row',dest==='ov'?()=>pick(returnTo):null)
+      if(dest===current)tab.setAttribute('aria-current','page')
+    })
+}
+
+  function search(){
+ const s=query.value.trim().toLowerCase();results.replaceChildren();
+ for(const k of ['done','kingston','town','canbury','gate']){
+  const a=geo[k],match=a.rows.find(r=>r.join(' ').toLowerCase().includes(s));
+  if(s&&!a.name.toLowerCase().includes(s)&&!match)continue;
+  const b=document.createElement('button');b.dataset.go=k;b.textContent=a.name;
+  const sub=document.createElement('span');sub.textContent=s&&match?match[0]+' · '+match[2]:a.meta;b.append(sub);b.addEventListener('click',()=>{pick(k)});results.append(b)
+ }
+ if(!results.children.length){const p=document.createElement('p');p.textContent='No matches. Try a place or task name.';results.append(p)}
+ results.hidden=false;hits.inert=true
+}
+function closeInput(restore=false){
+ query.value='';closeSearch();query.blur()
+ if(restore)searchTrigger?.focus({preventScroll:true})
+}
+el('query-close').addEventListener('click',()=>closeInput(true))
+query.addEventListener('input',search)
+el('phone').addEventListener('keydown',e=>{
+ if(results.hidden)return;const list=Array.from(results.querySelectorAll('button'));
+ if(!list.length)return;const pos=list.indexOf(document.activeElement);
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const idx=e.key==='ArrowDown'?(pos+1)%list.length:pos<=0?list.length-1:pos-1;list[idx].focus()}
+ if(e.key==='Enter'&&!e.isComposing&&e.target===query){e.preventDefault();list[0].click()}
+});
+modal.addEventListener('pointerdown',e=>{if(!searchBox.hidden&&!searchBox.contains(e.target))closeInput()});
+modal.addEventListener('focusin',e=>{if(!searchBox.hidden&&!searchBox.contains(e.target))closeInput()});
+
+  function goBack(){
+    if(sheetOrigin?.inMap)closeActivity()
+    else if(!shade.hidden)unquick()
+    else if(!searchBox.hidden)closeInput(true)
+    else if(state==='stamp')pick('home')
+    else if(state==='ready')pick('submit')
+    else if(state==='submit')pick('detail')
+    else if(state==='receipt')pick('dashboard')
+    else if(state==='detail')pick(detailBack)
+    else if(rewardViews[state])pick(rewardsBack)
+    else if(geo[state]?.top)pick(returnTo)
+    else if(!filters.includes(state))pick(returnTo)
+    else if(state!=='ov')pick('ov')
+    else return false
+    return true
+  }
+  modal.addEventListener('keydown', e=>{
+    if(sheetOrigin?.inMap && e.key==='Tab'){e.preventDefault();done.focus();return}
+    if(!shade.hidden && e.key==='Tab'){e.preventDefault();el('back').focus();return}
+    if(e.key==='Escape'&&!e.isComposing&&goBack())e.preventDefault()
+  })
+  el('back').addEventListener('click',unquick)
+  shade.addEventListener('click',e=>{if(e.target===shade)unquick()})
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.close()})
+  modal.addEventListener('close',()=>{
+    keyboard=false
+    hideLocation()
+    if(sheetOrigin?.inMap)closeActivity(true)
+    mapControls.hidden=mapApproval.hidden=true
+    note.value=''
+    closeInput()
+    hits.replaceChildren()
+    lastFocus=null
+    shade.hidden=true
+    query.inert=false
+  })
+  for(const button of document.querySelectorAll('[data-map-open]')){
+    button.addEventListener('click',()=>{
+      returnTo='ov'
+      taskScroll=0
+      state='ov'
+      pick(button.dataset.mapOpen)
+      modal.showModal()
+      el('map-close').focus({preventScroll:true})
+    })
+  }
+})()
+
+if (location.hash === '#test-map') {
+  document.querySelector('[aria-controls="test-map"]').click()
+  document.querySelector('[aria-controls="pair-06-map-1"]').click()
+  const showComparison = () => document.getElementById('testing').scrollIntoView()
+  showComparison()
+  document.fonts.ready.then(showComparison)
+}
+</script></body></html>
