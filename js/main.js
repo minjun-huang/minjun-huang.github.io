@@ -69,7 +69,7 @@ function caseUrl(project) {
   return project.slug === "greener" ? "greener.html" : `case.html?slug=${encodeURIComponent(project.slug)}`;
 }
 
-function projectRow(project) {
+function projectRow(project, index) {
   const wip = project.status === "wip";
   // A project in progress has no case page yet: a plain block, not a link.
   const row = el(wip ? "div" : "a", wip ? "project-row project-row--wip" : "project-row");
@@ -77,6 +77,17 @@ function projectRow(project) {
     row.tabIndex = 0;
   } else {
     row.href = caseUrl(project);
+  }
+
+  // Cover layouts are optional. Other projects still use the standard image row.
+  const cover = !wip && document.getElementById("cover-" + project.slug);
+  if (cover) {
+    const content = cover.content.cloneNode(true);
+    content.querySelector(".project-row__title").prepend(project.title);
+    content.querySelector("[data-index]").textContent = String(index + 1).padStart(2, "0");
+    row.classList.add("work-cover", "work-cover--" + project.slug);
+    row.append(content);
+    return row;
   }
 
   const media = el("div", "project-row__media");
@@ -109,8 +120,8 @@ async function renderHome(list) {
     if (year && projects.length) {
       year.textContent = Math.max(...projects.map((project) => project.year));
     }
-    projects.forEach((project) => {
-      const row = projectRow(project);
+    projects.forEach((project, index) => {
+      const row = projectRow(project, index);
       list.append(row);
       reveal(row);
     });
