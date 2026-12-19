@@ -1,0 +1,186 @@
+/* Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(../assets/greener/type-01170409e32e.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(../assets/greener/type-bf52802dc93c.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(../assets/greener/type-bed60488c2f5.ttf) format('truetype');
+}
+
+/* Common page edges and controls. Case palettes are inherited. */
+:root { --page-inset:24px; --page-limit:1400px; }
+@media (min-width:640px) { :root { --page-inset:48px; } }
+@media (min-width:1024px) { :root { --page-inset:80px; } }
+html { scroll-padding-top:0; }
+#work { scroll-margin-top:60px; }
+:where(a, button, summary, [tabindex]) { scroll-margin-top:56px; }
+.nav {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:var(--bg,#f6f6f6);
+  border-bottom:1px solid transparent;
+}
+.nav.is-scrolled { border-color:var(--line,#e2e2e2); }
+.nav__inner,.nav__links {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:0 24px;
+}
+.nav__inner.wrap,.footer .wrap {
+  width:100%;
+  max-width:calc(var(--page-limit) + 2 * var(--page-inset));
+  padding-inline:var(--page-inset);
+  margin-inline:auto;
+}
+.nav .label,.footer .label {
+  font:500 12px/1.4 Archivo,Arial,sans-serif;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+}
+.nav .nav__link,.footer .footer__link {
+  display:inline-flex;
+  min-height:44px;
+  align-items:center;
+}
+.nav__link { color:var(--ink,#0a0a0a); }
+.nav__link[aria-current=page] { text-decoration:underline; text-underline-offset:5px; }
+@media(max-width:639px) {
+  .nav__inner,.nav__links { gap:0 12px; }
+  .nav__links .nav__link { min-width:44px; justify-content:center; }
+  .nav__links { margin-left:auto; }
+  .nav .label { letter-spacing:.065em; }
+}
+.footer {
+  padding-block:clamp(56px,7vw,96px) 48px;
+  background:var(--footer-bg,#0a0a0a);
+  color:var(--footer-ink,#f2f2f2);
+}
+.footer .stop { color:var(--accent-dark,#5b72ff); }
+.footer :focus-visible { outline-color:var(--footer-ink,#f2f2f2); }
+.footer .footer__email {
+  margin:0;
+  max-width:none;
+  font:700 clamp(27px,3.4vw,44px)/1.1 Archivo,Arial,sans-serif;
+  letter-spacing:-.025em;
+  color:inherit;
+  overflow-wrap:anywhere;
+}
+.footer__links { display:flex; flex-wrap:wrap; gap:0 24px; margin-top:36px; }
+@media(hover:hover) {
+  .nav a:hover,.footer a:hover { text-decoration:underline; text-underline-offset:4px; }
+  .nav a:hover { text-decoration-color:var(--accent,#2140f5); }
+  .footer a:hover { text-decoration-color:var(--accent-dark,#5b72ff); }
+}
