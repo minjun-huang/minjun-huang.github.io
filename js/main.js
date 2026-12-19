@@ -31,9 +31,13 @@ function initTown() {
   const town = document.querySelector("[data-town]");
   if (!town) return;
   const svg = town.querySelector(".town__svg");
+  window.addEventListener("pageshow", () => {
+    town.classList.remove("is-leaving");
+    svg.style.removeProperty("transform-origin");
+  });
   town.querySelectorAll(".town__plot[href]").forEach((plot) => {
     plot.addEventListener("click", (event) => {
-      if (reducedMotion || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+      if (reducedMotion || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
       // Zoom toward the plot that was clicked, then go to its case page.
       const box = svg.viewBox.baseVal;
@@ -61,6 +65,10 @@ function loadProjects() {
   return window.PROJECTS;
 }
 
+function caseUrl(project) {
+  return project.slug === "greener" ? "greener.html" : `case.html?slug=${encodeURIComponent(project.slug)}`;
+}
+
 function projectRow(project) {
   const wip = project.status === "wip";
   // A project in progress has no case page yet: a plain block, not a link.
@@ -68,7 +76,7 @@ function projectRow(project) {
   if (wip) {
     row.tabIndex = 0;
   } else {
-    row.href = `case.html?slug=${encodeURIComponent(project.slug)}`;
+    row.href = caseUrl(project);
   }
 
   const media = el("div", "project-row__media");
@@ -155,7 +163,11 @@ function zoomable(img) {
     const big = el("img");
     big.src = img.currentSrc || img.src;
     big.alt = img.alt;
-    dialog.append(big);
+    dialog.setAttribute("aria-label", "Enlarged image");
+    const close = el("button", "zoom-dialog__close", "Close ×");
+    close.type = "button";
+    close.autofocus = true;
+    dialog.append(close, big);
     dialog.addEventListener("click", () => dialog.close());
     dialog.addEventListener("close", () => dialog.remove());
     document.body.append(dialog);
@@ -323,6 +335,7 @@ function scrollyBlock(block) {
   wrap.append(skip, grid, after);
 
   if ("IntersectionObserver" in window) {
+    wrap.classList.add("scrolly--pinned");
     const items = [...steps.children];
     const show = (n) => {
       items.forEach((s, k) => s.classList.toggle("is-active", k === n));
@@ -426,7 +439,7 @@ function nextProject(allProjects, project) {
   if (projects.length < 2) return null;
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const link = el("a", "next-project");
-  link.href = `case.html?slug=${encodeURIComponent(next.slug)}`;
+  link.href = caseUrl(next);
   const title = el("span", "h2 next-project__title", next.title);
   title.append(el("span", "stop", "."));
   link.append(el("span", "label", "Next project"), title, el("span", "body", next.summary));

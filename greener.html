@@ -18,127 +18,10 @@
   <meta property="og:image:alt" content="MinJun Huang. UX/UI designer based in London.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://minjun-huang.github.io/greener.html">
-<!--Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-https://scripts.sil.org/OFL
-
-
------------------------------------------------------------
-SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
------------------------------------------------------------
-
-PREAMBLE
-The goals of the Open Font License (OFL) are to stimulate worldwide
-development of collaborative font projects, to support the font creation
-efforts of academic and linguistic communities, and to provide a free and
-open framework in which fonts may be shared and improved in partnership
-with others.
-
-The OFL allows the licensed fonts to be used, studied, modified and
-redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
-redistributed and/or sold with any software provided that any reserved
-names are not used by derivative works. The fonts and derivatives,
-however, cannot be released under any other type of license. The
-requirement for fonts to remain under this license does not apply
-to any document created using the fonts or their derivatives.
-
-DEFINITIONS
-"Font Software" refers to the set of files released by the Copyright
-Holder(s) under this license and clearly marked as such. This may
-include source files, build scripts and documentation.
-
-"Reserved Font Name" refers to any names specified as such after the
-copyright statement(s).
-
-"Original Version" refers to the collection of Font Software components as
-distributed by the Copyright Holder(s).
-
-"Modified Version" refers to any derivative made by adding to, deleting,
-or substituting -- in part or in whole -- any of the components of the
-Original Version, by changing formats or by porting the Font Software to a
-new environment.
-
-"Author" refers to any designer, engineer, programmer, technical
-writer or other person who contributed to the Font Software.
-
-PERMISSION & CONDITIONS
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of the Font Software, to use, study, copy, merge, embed, modify,
-redistribute, and sell modified and unmodified copies of the Font
-Software, subject to the following conditions:
-
-1) Neither the Font Software nor any of its individual components,
-in Original or Modified Versions, may be sold by itself.
-
-2) Original or Modified Versions of the Font Software may be bundled,
-redistributed and/or sold with any software, provided that each copy
-contains the above copyright notice and this license. These can be
-included either as stand-alone text files, human-readable headers or
-in the appropriate machine-readable metadata fields within text or
-binary files as long as those fields can be easily viewed by the user.
-
-3) No Modified Version of the Font Software may use the Reserved Font
-Name(s) unless explicit written permission is granted by the corresponding
-Copyright Holder. This restriction only applies to the primary font name as
-presented to the users.
-
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
-Software shall not be used to promote, endorse or advertise any
-Modified Version, except to acknowledge the contribution(s) of the
-Copyright Holder(s) and the Author(s) or with their explicit written
-permission.
-
-5) The Font Software, modified or unmodified, in part or in whole,
-must be distributed entirely under this license, and must not be
-distributed under any other license. The requirement for fonts to
-remain under this license does not apply to any document created
-using the Font Software.
-
-TERMINATION
-This license becomes null and void if any of the above conditions are
-not met.
-
-DISCLAIMER
-THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
-OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
-DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-OTHER DEALINGS IN THE FONT SOFTWARE.
---><style>@font-face {
-  font-family: 'Archivo';
-  font-style: normal;
-  font-weight: 400;
-  font-stretch: normal;
-  font-display: swap;
-  src: url(assets/greener/type-01170409e32e.ttf) format('truetype');
-}
-@font-face {
-  font-family: 'Archivo';
-  font-style: normal;
-  font-weight: 500;
-  font-stretch: normal;
-  font-display: swap;
-  src: url(assets/greener/type-bf52802dc93c.ttf) format('truetype');
-}
-@font-face {
-  font-family: 'Archivo';
-  font-style: normal;
-  font-weight: 700;
-  font-stretch: normal;
-  font-display: swap;
-  src: url(assets/greener/type-bed60488c2f5.ttf) format('truetype');
-}
-*{box-sizing:border-box}
-:root{--line:#d7d8d4;--green:#465b3c;--muted:#535551;--gap:clamp(24px,4vw,64px)}
+<style>*{box-sizing:border-box}
+:root{--case-paper:#fbfaf5;--case-pen:#205938;--line:#d7d8d4;--green:#465b3c;--muted:#535551;--gap:clamp(24px,4vw,64px)}
 body{margin:0;background:#f6f6f6;color:#10110f;font:17px/1.52 Archivo,Arial,sans-serif}
-.wrap{width:min(89%,1280px);margin:auto}
+main.wrap{width:min(calc(100% - 2 * var(--page-inset,24px)),var(--page-limit,1400px));margin-inline:auto}
 a{color:inherit;text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:4px}
 button{cursor:pointer;font:inherit;color:inherit;padding:0;border:none;background:none}
@@ -150,11 +33,9 @@ h2{font-size:clamp(28px,2.7vw,42px);max-width:23ch}
 h3{font-size:clamp(21px,1.85vw,28px)}
 p{color:var(--muted);max-width:60ch;text-wrap:pretty}
 p+p,h2+p,h3+p{margin-top:14px}
-.label,dt,figcaption{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:500;line-height:1.4}
-header{position:sticky;top:0;background:#f6f6f6;z-index:3;border-bottom:1px solid var(--line)}
+.label,dt,figcaption{font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:500;line-height:1.4}
 nav,.rule,.end{display:flex;align-items:center;gap:24px}
-header a:first-child{margin-right:auto}
-nav a,.rule a,.end>a{display:flex;align-items:center;min-height:48px}
+main nav a,.rule a,.end>a{display:flex;align-items:center;min-height:48px}
 .pair{display:grid;grid-template-columns:4fr 6fr;gap:var(--gap)}
 dt,figcaption,.rule{color:var(--muted)}
 #contents,.rule,.end{justify-content:space-between;border-top:1px solid var(--line)}
@@ -176,7 +57,7 @@ summary{font-weight:500;list-style:none;display:flex;align-items:center;justify-
 summary::-webkit-details-marker{display:none}
 summary:after{content:'+';font-size:24px;line-height:1}
 details[open]>summary:after{content:'−'}
-.flow{margin:28px 0;background:#eaece6;padding:clamp(18px,3vw,44px)}
+.flow{margin:28px 0;background:var(--case-paper);padding:clamp(18px,3vw,44px)}
 .switch{display:flex;gap:24px;border-bottom:1px solid #bec5b9}
 .switch button{min-height:48px;padding:0 4px;color:#4d5649;border-bottom:3px solid transparent;font-weight:500}
 .switch [aria-pressed=true]{color:#192c14;border-color:var(--green);font-weight:700}
@@ -199,9 +80,6 @@ figcaption{margin-top:10px;text-align:center}
 .end{padding:44px 0}
 .end a:first-child{display:block}
 .end h2{margin-top:10px}
-footer{padding:56px 0;background:#10110f;color:white}
-footer .wrap>a{font-size:clamp(23px,3.2vw,50px);font-weight:700;letter-spacing:-.035em}
-footer nav{margin-top:24px}
 dialog{border:none;background:none;padding:0;max-width:96vw;max-height:96dvh;color:white}
 dialog::backdrop{background:#10110ff2}
 dialog form{text-align:right}
@@ -263,7 +141,7 @@ dialog img.actual{max-height:none;max-width:none}
 .hero-screens{
   grid-area:1/2/3/3;align-self:center;
   display:flex;justify-content:center;gap:5%;
-  background:#eaece6;
+  background:var(--case-paper);
   padding-block:clamp(1.6rem,2.6vw,2.6rem);
 }
 .hero-screens .zoom,.hero-screens>img{width:min(33%,27vh,15.8rem);align-self:flex-start}
@@ -296,7 +174,7 @@ dialog img.actual{max-height:none;max-width:none}
 
 /* Research – interview findings beside the annotated task detail. */
 .research-layout {
-  --ink:#2d603e;
+  --ink:var(--case-pen);
   display:grid;
   grid-template-columns:minmax(0,4fr) minmax(0,6fr);
   column-gap:var(--gap);
@@ -344,7 +222,8 @@ dialog img.actual{max-height:none;max-width:none}
 .research-example{
   position:relative;
   aspect-ratio:1000 / 835;
-  background:#e0e9db;
+  background:var(--case-paper);
+  container-type:inline-size;
   color:var(--ink);
 }
 .research-detail{
@@ -366,11 +245,10 @@ dialog img.actual{max-height:none;max-width:none}
   margin:0;
   text-align:left;
   text-transform:none;
-  letter-spacing:-.012em;
-  font-weight:500;
+  letter-spacing:normal;
   color:inherit;
-  font-size:clamp(.9375rem,1.3vw,1.1875rem);
-  line-height:1.3;
+  font:400 21px/1.12 Caveat,"Segoe Print",cursive;
+  font-size:clamp(17px,4cqi,27px);
 }
 .research-example figcaption span{
   position:absolute;
@@ -386,7 +264,6 @@ dialog img.actual{max-height:none;max-width:none}
   .research-layout{column-gap:2rem}
   .research-source span{margin-inline:0}
   .research-story .research-source{font-size:.875rem}
-  .research-example figcaption{font-size:.875rem}
 }
 @media(max-width:50rem){
   .research-layout{grid-template-columns:1fr;gap:1.625rem}
@@ -395,89 +272,161 @@ dialog img.actual{max-height:none;max-width:none}
   .research-story p{font-size:1.0625rem;margin-top:1rem}
   .research-story .research-source{margin:0 0 1rem}
 }
-@media(max-width:33rem){
-  .research-example{display:grid;aspect-ratio:auto;padding:1.25rem;gap:1rem}
-  .research-detail{position:relative;width:100%;inset:auto;height:auto;aspect-ratio:588/793}
-  .research-notes{display:none}
-  .research-example figcaption span{position:static;display:inline;transform:none;width:auto}
-  .research-example figcaption{line-height:1.4;font-size:1rem}
+@container (max-width:360px){
+  .research-example figcaption span{width:33%;top:19%}
+  .research-example figcaption span+span{top:56%}
+  .research-notes{stroke-width:4}
 }
 
-
 /* Greener / V1 and V2 */
-#testing{--ink:#2d603e}
-#testing .rule{margin-bottom:14px}
-.test-heading{font-size:clamp(35px,3.4vw,50px);font-weight:500;letter-spacing:-.045em;max-width:none}
-.early{font-size:clamp(15px,1.2vw,17px);margin-top:10px;max-width:none}
-.early b{color:var(--ink);margin-right:10px;font-weight:500}
-.test-picker,.subpicker{display:flex;align-items:center;flex-wrap:wrap}
-.test-picker{column-gap:clamp(14px,2.6vw,44px);margin:18px 0 20px;border-bottom:1px solid var(--line)}
-.test-picker button{min-height:46px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;font-weight:500}
-.test-picker button:is(:hover,[aria-pressed=true]),.subpicker button:is(:hover,[aria-pressed=true]){color:var(--ink);border-color:currentColor}
-.test-picker .notes-toggle{margin-left:auto;font-size:14px;display:flex;align-items:center;gap:8px;border:none}
-.notes-toggle:before{content:'';width:26px;height:16px;border-radius:1rem;background:radial-gradient(circle at 8px 50%,white 5px,transparent 5.6px),#767975}
-.notes-toggle[aria-pressed=true]:before{background:radial-gradient(circle at 18px 50%,white 5px,transparent 5.6px),var(--ink)}
-.test-example:not([hidden]){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);grid-template-rows:1fr auto 1fr;column-gap:var(--gap);align-items:center}
-.comparison:not([hidden]){display:contents}
-.subpicker{gap:0 18px;grid-column:1;grid-row:1;align-self:end;margin-bottom:21px;font-size:15px}
-.subpicker button{min-height:40px;color:#515851;border-bottom:2px solid transparent}
-.subpicker button[aria-pressed=true]{font-weight:700}
-.design-reason{grid-column:1;grid-row:2;max-width:440px}
-.design-reason h3{font-size:clamp(28px,2.4vw,37px);font-weight:500;margin:0 0 24px;line-height:1.1}
-.design-reason p{display:grid;grid-template-columns:auto 1fr;gap:14px;font-size:clamp(17px,1.31vw,19px);color:#393d37;line-height:1.5}
-.design-reason p+p{margin-top:20px}
-.design-reason strong{color:var(--ink)}
-.version-pair{grid-column:2;grid-row:1/-1;background:#eaece6;display:grid;grid-template-columns:repeat(2,minmax(0,min(26svh,246px)));justify-content:center;gap:clamp(16px,3vw,52px);padding:18px 6% 24px}
-.version-pair figcaption,.version-marker{font-size:14px;letter-spacing:.03em;font-weight:700;line-height:24px;text-align:center;color:#4c5148}
-.version-marker{min-width:31px;background:#e5e6e1;border-radius:4px;align-self:start;margin-top:1px}
-.design-reason p+p .version-marker{background:#dbe7d6;color:#23532c}
-.version-pair figcaption{margin:0 auto 10px;font-size:16px}
-.version-pair figure+figure figcaption{color:var(--ink)}
-.version-pair figure{min-width:0;width:100%}
-.screen-note,.gallery img,.stage img{border-radius:9% / 4.15%;aspect-ratio:393/852}
-.screen-note{position:relative;box-shadow:0 5px 16px #1d291710}
-.screen-note .zoom{background:none;border-radius:inherit}
-.screen-note img{max-width:none;width:100%;height:auto;aspect-ratio:393/852;border-radius:9% / 4.15%}
-.screen-note svg{position:absolute;inset:0;pointer-events:none;width:100%;fill:none;stroke:#286640;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
-#testing:has(.notes-toggle[aria-pressed=false]) .screen-note svg{display:none}
-.test-foot{font-size:14px;border-top:1px solid var(--line);padding-top:15px;margin-top:19px;max-width:none}
+@font-face{font-family:"Caveat";font-style:normal;font-weight:400;font-display:swap;src:url(assets/greener/notes-caveat.woff) format("woff")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url(assets/greener/notes-cormorant-garamond.woff) format("woff")}
+/* A warm, open comparison spread. The page navigation retains Archivo. */
+#testing {
+  --paper:var(--case-paper);
+  --rule:#ccc8ba;
+  --ink:#28251e;
+  --pen:var(--case-pen);
+  background:var(--paper);
+  box-shadow:0 0 0 100vmax var(--paper);
+  clip-path:inset(0 -100vmax);
+  color:var(--ink);
+  padding-block:28px 36px;
+}
+#testing .rule { border-color:var(--rule); margin-bottom:10px; color:var(--ink); }
+.test-opening { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:28px; }
+.test-heading,.design-reason h3 {
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-weight:400;
+  line-height:1;
+  letter-spacing:-.032em;
+  text-wrap:balance;
+}
+.test-heading { font-size:clamp(46px,4.8vw,69px); max-width:none; }
+.test-opening .early { margin:0; font-size:16px; line-height:1.55; color:#5c5850; max-width:60ch; }
+.early b { display:block; font-weight:500; }
+.test-picker,.subpicker { display:flex; flex-wrap:wrap; align-items:center; }
+.test-picker {
+  gap:0 clamp(24px,3.55vw,56px);
+  border-block:1px solid var(--rule);
+  margin:30px 0 32px;
+  padding-block:9px;
+  scroll-margin-top:58px;
+}
+.test-picker button,.subpicker button { position:relative; font-weight:400; min-height:44px; color:#59574e; }
+.test-picker [aria-controls][aria-pressed=true],.subpicker [aria-pressed=true] { color:var(--ink); font-weight:700; }
+.test-picker [aria-controls][aria-pressed=true]::after {
+  content:""; position:absolute; inset:3px -13px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 42' preserveAspectRatio='none'%3E%3Cpath d='M45 3C-14 3-12 43 48 39S110-1 49 2Q26 1 14 9' fill='none' stroke='%23366141' stroke-width='2.1' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  pointer-events:none;
+}
+.test-picker .notes-toggle { margin-left:auto; display:inline-flex; gap:8px; align-items:center; color:var(--ink); font-size:16px; }
+.notes-toggle[aria-expanded=true] .slash { visibility:hidden; }
+.test-picker button:hover,.subpicker button:hover { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
+.test-example:not([hidden]) {
+  display:grid;
+  grid-template-columns:minmax(0,37fr) minmax(0,61fr);
+  column-gap:2%;
+  grid-template-rows:1fr auto 1fr;
+  align-items:center;
+}
+.comparison:not([hidden]) { display:contents; }
+.subpicker { gap:0 18px; grid-column:1; grid-row:1; align-self:end; margin-bottom:20px; font-size:15px; }
+.subpicker button { border-bottom:2px solid transparent; }
+.subpicker [aria-pressed=true] { border-color:currentColor; }
+.design-reason { grid-column:1; grid-row:2; max-width:440px; }
+.design-reason h3 { font-size:clamp(42px,4.1vw,59px); margin:0 0 30px; max-width:16ch; }
+.design-reason p {
+  display:grid;
+  grid-template-columns:34px minmax(0,1fr);
+  gap:16px;
+  color:#47453e;
+  font-size:clamp(17px,1.25vw,18px);
+  line-height:1.52;
+}
+.design-reason p+p { margin-top:22px; }
+.design-reason strong { color:var(--ink); font-weight:500; }
+.version-marker,.version-pair figcaption {
+  font:500 15px/1.55 Archivo,Arial,sans-serif;
+  color:var(--ink);
+  letter-spacing:.035em;
+}
+.version-marker { padding-top:2px; }
+.version-pair {
+  grid-column:2;
+  grid-row:1/-1;
+  display:grid;
+  grid-template-columns:repeat(2,min(30%,clamp(198px,26.5svh,238px)));
+  justify-content:center;
+  align-items:start;
+  gap:min(7%,60px);
+}
+.version-pair figure { width:100%; min-width:0; }
+.version-pair figcaption { font-size:17px; text-align:center; margin:0 0 11px; }
+.screen-note,.gallery img,.stage img { border-radius:9% / 4.15%; aspect-ratio:393/852; }
+.screen-note { position:relative; box-shadow:0 5px 18px #30281a17; }
+.screen-note .zoom { background:none; border-radius:inherit; }
+.screen-note img { max-width:none; width:100%; height:auto; aspect-ratio:393/852; border-radius:9% / 4.15%; }
+.screen-note svg.explain {
+  position:absolute; inset:0; width:100%; height:auto; aspect-ratio:393/852;
+  pointer-events:none; overflow:visible; fill:none; stroke:var(--pen);
+  stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round;
+}
+.screen-note .explain .leader { stroke-width:3.1; }
+.screen-note .explain :is(.target,.leader) { filter:drop-shadow(0 0 1.7px #fffee9); }
+.screen-note .script { font-family:Caveat,"Segoe Print",cursive; fill:var(--pen); stroke:none; }
+.screen-note .ink-note { position:absolute; width:1px; height:1px; left:0; top:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+#testing.notes-off .screen-note :is(.explain,.ink-note) { display:none; }
+body:is([data-points-state=approved],[data-points-state=read]) .screen-note .before,
+body:not([data-points-state=approved],[data-points-state=read]) .screen-note .after { display:none; }
+.test-foot { font-size:14px; border-top:1px solid var(--rule); padding-top:16px; margin-top:32px; max-width:none; }
+@media(max-width:1150px) {
+  .test-picker { column-gap:29px; font-size:16px; }
+  .test-picker [aria-controls][aria-pressed=true]::after { inset-inline:-9px; }
+  .subpicker { column-gap:12px; }
+}
+@media(max-width:1023px) {
+  .test-example:not([hidden]) { display:block; }
+  .design-reason { max-width:68ch; }
+  .design-reason h3 { max-width:26ch; margin-bottom:16px; }
+  .design-reason p+p { margin-top:12px; }
+  .version-pair { margin-top:26px; }
+  .test-picker { margin:20px 0; }
+  .test-opening { grid-template-columns:1fr; gap:14px; }
+  .subpicker { margin-bottom:15px; }
+}
+@media(max-width:739px) {
+  #testing { padding-block:16px 22px; }
+  .test-picker { display:grid; grid-template-columns:repeat(4,1fr); gap:0 6px; font-size:15px; }
+  .test-picker [aria-controls] { justify-self:center; min-width:44px; }
+  .test-picker .notes-toggle { grid-column:1/-1; justify-self:end; font-size:15px; }
+  .design-reason p { grid-template-columns:26px minmax(0,1fr); font-size:16px; gap:10px; }
+  .version-pair { grid-template-columns:100%; max-width:400px; margin-inline:auto; gap:26px; }
+  .version-pair figure { width:63%; }
+  .version-pair figure:first-child { justify-self:end; }
+  .version-pair figure:last-child { justify-self:start; }
+  .version-pair figcaption { margin-bottom:5px; }
+}
+@media(max-width:495px) {
+  .test-picker { display:flex; gap:0 22px; padding-inline:5px; }
+  .test-picker .notes-toggle { margin-left:0; }
+}
 .flow-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #bec5b9}
 .flow-nav .switch{border:none;align-self:stretch}
-.version-switch{display:flex;gap:2px;background:#dce1d6;border-radius:26px;padding:3px;margin-block:6px}
-.version-switch button{font-size:14px;font-weight:500;min-width:57px;min-height:36px;border-radius:24px;color:#374334}
-.version-switch button:hover{background:#f7f8f3}
-.version-switch button[aria-pressed=true]{color:white;background:#3c5536}
+.version-switch{display:flex;gap:10px;margin-block:6px}
+.version-switch button{font-size:14px;font-weight:500;min-width:44px;min-height:44px;border-bottom:2px solid transparent;color:#59574e}
+.version-switch button:hover{color:#171716;text-decoration:underline;text-underline-offset:4px}
+.version-switch button[aria-pressed=true]{color:#28251e;border-color:currentColor;font-weight:700}
 .stage-copy{margin-top:14px}
 .stage-copy p+p{margin-top:0}
 .gallery figure{width:min(100%,245px)}
 .extra-revision{margin-left:auto;font-size:14px;color:var(--green)}
-@media(max-width:1090px){
- .test-picker{gap:0 1.9vw;font-size:16px}
- .subpicker{gap:0 12px;font-size:14px}
- .version-pair{padding-inline:5%;gap:20px}
-}
 @media(max-width:900px){
- .test-picker .notes-toggle{font-size:13px}
- .subpicker{margin-bottom:14px}
- .test-example:not([hidden]){display:block}
- .test-example .version-pair{margin-top:22px}
- .design-reason{max-width:65ch}
- .design-reason h3{margin-bottom:15px}
- .design-reason p+p{margin-top:12px}
- .version-pair{gap:6%;padding-inline:6%}
  .flow-nav .switch{gap:15px}
 }
 @media(max-width:620px){
- .early b{display:block;margin-bottom:4px}
- .test-picker{font-size:15px;gap:0 18px;margin:12px 0 18px}
- .test-picker button{min-height:40px}
- .test-picker .notes-toggle{margin-left:0}
- .version-pair{gap:4%;padding:9px 3.2% 14px}
- .version-pair figcaption{margin:0 auto 6px;font-size:14px}
- .design-reason p{font-size:16px;gap:10px}
  .flow-nav{align-items:flex-start;flex-direction:column-reverse;gap:0}
  .flow-nav .switch{width:100%}
- .version-switch button{min-height:34px}
 }
 
 #send>div{align-self:center}
@@ -511,9 +460,6 @@ dialog img.actual{max-height:none;max-width:none}
 @media(max-width:620px){.chart-note{margin-left:41px}}
 /* Review: the same points event in both views and in the image viewer. */
 .points-demo:not([hidden]){display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;margin-top:16px}
-.design-reason .points-demo{margin-left:45px}
-.points-demo button{color:#fcfbf8;background:#3c5536;padding:10px 18px;min-height:42px;font-size:15px;line-height:1.4;font-weight:500;border-radius:24px}
-.points-demo button:hover{background:#2d452b}
 .points-demo small{font-size:14px;line-height:1.4;max-width:35ch;color:#50574c}
 .balance-trigger{position:absolute;z-index:1;left:5.08906%;top:11.26761%;width:89.82188%;height:11.26761%;border-radius:5.1%/18.75%;min-height:0;padding:0;overflow:hidden}
 .expanded-image:not(.has-chart) .balance-trigger{display:none}
@@ -536,14 +482,28 @@ dialog .activity-sheet img{position:absolute;bottom:0;left:0;max-height:none;max
 dialog .activity-done{position:absolute;z-index:1;left:6.10687%;top:87.44131%;width:87.78626%;height:6.10329%;padding:0;min-height:0;border-radius:999px}
 dialog .activity-done:focus-visible{outline-offset:2px}
 dialog #scale:disabled{opacity:.42;cursor:default}
-@media(max-width:620px){.design-reason .points-demo{margin-left:41px}.points-demo small{font-size:13px}}
+/* Editorial demo links stay native buttons because they operate on this page. */
+.map-entry,.design-reason .points-demo { margin:26px 0 0; }
+.map-entry.gallery-entry { text-align:center; margin:-8px 0 24px; }
+.map-entry button,.points-demo button {
+  display:inline-flex;
+  align-items:center;
+  gap:16px;
+  font:500 19px/1.3 Archivo,Arial,sans-serif;
+  letter-spacing:-.02em;
+  color:#1b1c19;
+  min-height:44px;
+  padding:8px 0 6px;
+  border-bottom:1.5px solid currentColor;
+}
+.map-entry button::after,.points-demo button::after {
+  content:""; width:18px; height:18px; flex:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 16L16 2M3 2H16V15' fill='none' stroke='%231b1c19' stroke-width='1.8'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.map-entry button:is(:hover,:focus-visible),.points-demo button:is(:hover,:focus-visible) { border-bottom-color:#205938; box-shadow:0 1px #205938; }
+.design-reason .points-demo small { flex-basis:100%; }
 
 /* Map prototype */
-.map-entry{margin:18px 0 0 45px}
-.map-entry button{min-height:42px;padding:10px 18px;background:#3c5536;color:#fcfbf8;font-weight:500;font-size:15px;line-height:1.4;border-radius:24px}
-.map-entry button:hover{background:#2d452b}
-.map-entry.gallery-entry{text-align:center;margin:-8px 0 24px}
-@media(max-width:620px){.map-entry{margin-left:41px}}
 #map-explorer{overflow:visible;width:min(93vw,calc((95dvh - 56px) * .4612676),393px);max-height:98dvh}
 #map-explorer form{display:flex;align-items:center;justify-content:space-between;background:none;padding:0 4px;color:white;gap:8px}
 #map-state{font-size:15px;font-weight:500;text-align:left;line-height:1.2}
@@ -678,28 +638,18 @@ dialog #scale:disabled{opacity:.42;cursor:default}
 
 </style>
 <script src="js/analytics.js?v=20261110" defer></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat&amp;display=swap">
-<style>
-
-.version-pair{gap:22px;padding:16px 17.7% 23px;grid-template-columns:repeat(2,minmax(0,min(26svh,246px)))}
-.screen-note svg.explain{overflow:visible;height:auto;aspect-ratio:393/852}
-.screen-note .explain .leader{stroke-width:3.1}
-.screen-note .explain .target,.screen-note .explain .leader{filter:drop-shadow(0 0 1.7px #fffee9)}
-.screen-note .script{font-family:Caveat,'Segoe Print',cursive;fill:#205938;stroke:none}
-.screen-note .ink-note{position:absolute;width:1px;height:1px;left:0;top:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#testing:has(.notes-toggle[aria-pressed=false]) .ink-note{visibility:hidden}
-body:is([data-points-state=approved],[data-points-state=read]) .screen-note .before, body:not([data-points-state=approved],[data-points-state=read]) .screen-note .after{display:none}
-@media(min-width:961px) and (max-width:1270px){.test-example:not([hidden]){grid-template-columns:35fr 65fr;column-gap:24px}.version-pair{gap:16px}}
-@media(max-width:960px),(max-height:690px){
-.version-pair{padding-inline:4%;gap:5%;align-items:start}
-.screen-note .explain .script,.screen-note .explain .leader{display:none}
-.screen-note{box-shadow:none;aspect-ratio:auto}
-.screen-note .ink-note{position:relative;display:block;clip-path:none;white-space:normal;overflow:visible;width:auto;height:auto;inset:auto;margin:10px auto 4px;max-width:22ch;color:#205938;font:clamp(18px,3.2vw,23px)/1.06 Caveat,'Segoe Print',cursive;text-align:center;text-wrap:balance;transform:rotate(-2deg)}
-}
-</style>
+<link rel="stylesheet" href="css/frame.css?v=20261219ba">
 </head>
 <body id="top">
-<header><nav class="wrap label" aria-label="Main"><a href="https://minjun-huang.github.io/">MinJun Huang</a><a href="https://minjun-huang.github.io/#work">Work</a><a href="https://minjun-huang.github.io/about.html">About</a></nav></header>
+<header class="nav">
+    <nav class="wrap nav__inner" aria-label="Main">
+      <a class="label nav__link" style="--n:0" href="index.html">MinJun Huang</a>
+      <div class="nav__links">
+        <a class="label nav__link nav__link--secondary" style="--n:1" href="index.html#work">Work</a>
+        <a class="label nav__link nav__link--secondary" style="--n:2" href="about.html">About</a>
+      </div>
+    </nav>
+  </header>
 <main class="wrap" data-case>
 <div class="hero">
   <div class="intro">
@@ -740,15 +690,15 @@ body:is([data-points-state=approved],[data-points-state=read]) .screen-note .bef
       <path d="M640 410 C579 368 544 236 399 261 M417 267 L399 261 L413 249"/>
     </svg>
     <figcaption>
-      <span>A five-minute job can still mean a detour.</span>
-      <span>Check what to bring before setting off.</span>
+      <span>Five minutes, plus the walk.</span>
+      <span>Check what to bring.</span>
     </figcaption>
   </figure>
 </div>
 </section>
 <section id="testing"><div class="rule label section-rule"><span>02 / Redesign</span><a href="#contents">Contents ↑</a></div>
-<h2 class="test-heading">From V1 to V2</h2>
-<p class="early"><b>Early design · 2025</b> I tested my MSc prototype in two rounds before designing V1.</p>
+<div class="test-opening"><h2 class="test-heading">From V1 to V2</h2>
+<p class="early"><b>Early design · 2025</b> I tested my MSc prototype in two rounds before designing V1.</p></div>
 <div class="test-picker" role="group" aria-label="Compare screens">
 <button type="button" aria-pressed="true" aria-controls="test-task-detail" >Task detail</button>
 <button type="button" aria-pressed="false" aria-controls="test-home" >Home</button>
@@ -758,7 +708,7 @@ body:is([data-points-state=approved],[data-points-state=read]) .screen-note .bef
 <button type="button" aria-pressed="false" aria-controls="test-stamps" >Stamps</button>
 <button type="button" aria-pressed="false" aria-controls="test-rewards" >Rewards</button>
 <button type="button" aria-pressed="false" aria-controls="test-map" >Map</button>
-<button type="button" class="notes-toggle" aria-pressed="true" aria-label="Show annotations">Annotations</button>
+<button type="button" class="notes-toggle" aria-expanded="true"><svg width="22" height="18" aria-hidden="true" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 9Q11 -4 21 9Q11 22 1 9Z"/><circle cx="11" cy="9" r="3" fill="currentColor" stroke="none"/><path class="slash" d="M3 1L19 17"/></svg><span>Hide notes</span></button>
 </div>
 <article id="test-task-detail" class="test-example" aria-label="Task detail">
 <div class="comparison" id="pair-02-home-2">
@@ -768,8 +718,8 @@ body:is([data-points-state=approved],[data-points-state=read]) .screen-note .bef
 
 <article id="test-home" class="test-example" aria-label="Home" hidden>
 <div class="comparison" id="pair-02-home-1">
-<div class="design-reason"><h3>Which task is closest?</h3><p><span class="version-marker">V1</span><span>I put the rewards panel above the filters, pushing the first task down the screen.</span></p><p><span class="version-marker">V2</span><span>I reduced the panel to a <strong>Rewards</strong> button and put Kingston Park, 300 m away, first.</span></p><div class="map-entry"><button type="button" data-map-open="home" aria-haspopup="dialog" aria-controls="map-explorer">Try task filters</button></div></div>
-<div class="version-pair"><figure><figcaption>V1</figcaption><div class="screen-note"><img src="assets/greener/screen-d2f71f773249.webp" width="588" height="1275" loading="lazy" alt="V1 · A rewards panel above the task list. Town Centre is the first place listed."><svg class="explain" viewBox="0 0 393 852" aria-hidden="true"><path class="target" d="M16 245 Q5 244 5 259 L5 349 Q5 363 16 361"/><path class="leader" d="M-99 240 C-90 281 -43 297 -3 302 M-17 292 Q-11 298 -3 302 L-18 311"/><text class="script " x="-104" y="145.1" text-anchor="middle" fill="#205938" stroke="none" font-family="Caveat,cursive" font-size="38" transform="rotate(-4 -104 182.6)"><tspan x="-104" y="145.1">Rewards push</tspan><tspan x="-104" y="182.6">the first</tspan><tspan x="-104" y="220.0">task down.</tspan></text></svg><span class="ink-note">Rewards push the first task down.</span></div></figure><figure><figcaption>V2</figcaption><div class="screen-note"><img src="assets/greener/screen-59a0ab27bd8e.svg" width="786" height="1704" loading="lazy" alt="V2 · A small Rewards button sits beside Tasks near you. Kingston Park is first in the list."><svg class="explain" viewBox="0 0 393 852" aria-hidden="true"><path class="target" d="M293 186 C242 191 247 242 316 241 C408 241 400 184 325 186 Q294 185 280 192"/><path class="leader" d="M492 276 C483 234 436 209 388 214 M402 204 Q396 210 388 214 L403 223"/><text class="script " x="497" y="318.0" text-anchor="middle" fill="#205938" stroke="none" font-family="Caveat,cursive" font-size="38" transform="rotate(3 497 374.1)"><tspan x="497" y="318.0">One button</tspan><tspan x="497" y="355.4">leaves more</tspan><tspan x="497" y="392.9">room for</tspan><tspan x="497" y="430.3">tasks.</tspan></text></svg><span class="ink-note">One button leaves more room for tasks.</span></div></figure></div></div>
+<div class="design-reason"><h3>Putting nearby tasks first</h3><p><span class="version-marker">V1</span><span>The rewards panel took up space above the list. Town Centre, 400 m away, came first.</span></p><p><span class="version-marker">V2</span><span>I made <strong>Rewards</strong> a button and put the closer task first, at Kingston Park (300 m).</span></p><div class="map-entry"><button type="button" data-map-open="home" aria-haspopup="dialog" aria-controls="map-explorer">Try task filters</button></div></div>
+<div class="version-pair"><figure><figcaption>V1</figcaption><div class="screen-note"><img src="assets/greener/screen-d2f71f773249.webp" width="588" height="1275" loading="lazy" alt="V1 · A rewards panel above the task list. Town Centre is the first place listed."><svg class="explain" viewBox="0 0 393 852" aria-hidden="true"><path class="target" d="M16 245 Q5 244 5 259 L5 349 Q5 363 16 361"/><path class="leader" d="M-99 240 C-90 281 -43 297 -3 302 M-17 292 Q-11 298 -3 302 L-18 311"/><text class="script " x="-104" y="145.1" text-anchor="middle" fill="#205938" stroke="none" font-family="Caveat,cursive" font-size="38" transform="rotate(-4 -104 182.6)"><tspan x="-104" y="145.1">This panel</tspan><tspan x="-104" y="182.6">pushes tasks</tspan><tspan x="-104" y="220.0">down.</tspan></text></svg><span class="ink-note">This panel pushes tasks down.</span></div></figure><figure><figcaption>V2</figcaption><div class="screen-note"><img src="assets/greener/screen-59a0ab27bd8e.svg" width="786" height="1704" loading="lazy" alt="V2 · A small Rewards button sits beside Tasks near you. Kingston Park is first in the list."><svg class="explain" viewBox="0 0 393 852" aria-hidden="true"><path class="target" d="M293 186 C242 191 247 242 316 241 C408 241 400 184 325 186 Q294 185 280 192"/><path class="leader" d="M492 276 C483 234 436 209 388 214 M402 204 Q396 210 388 214 L403 223"/><text class="script " x="497" y="318.0" text-anchor="middle" fill="#205938" stroke="none" font-family="Caveat,cursive" font-size="38" transform="rotate(3 497 374.1)"><tspan x="497" y="318.0">One button</tspan><tspan x="497" y="355.4">frees up</tspan><tspan x="497" y="392.9">space.</tspan></text></svg><span class="ink-note">One button frees up space.</span></div></figure></div></div>
 </article>
 
 <article id="test-onboarding" class="test-example" aria-label="Onboarding" hidden>
@@ -877,9 +827,19 @@ body:is([data-points-state=approved],[data-points-state=read]) .screen-note .bef
 <section id="next-steps"><div class="rule label section-rule"><span>05 / Next steps</span><a href="#contents">Contents ↑</a></div>
 <div class="pair"><h2>Could someone finish a task without help?</h2><div><p>I’d ask five new participants to find a five-minute task, explain what they need and submit a photo without prompting. I’d record where they pause or ask for help.</p><p>Afterwards, I’d ask when they expect the points to arrive. Whether rewards bring people back would need a longer trial.</p></div></div>
 </section>
-<div class="end"><a href="https://minjun-huang.github.io/case.html?slug=sitaware"><span class="label">Next project</span><h2>Margin Bell ↗</h2></a><a class="label" href="#top">Back to top ↑</a></div>
+<div class="end"><a href="case.html?slug=sitaware"><span class="label">Next project</span><h2>Margin Bell ↗</h2></a><a class="label" href="#top">Back to top ↑</a></div>
 </main>
-<footer><div class="wrap"><a href="mailto:huangminjun1@gmail.com">huangminjun1<wbr>@gmail.com</a><nav class="label" aria-label="Contact"><a href="https://www.linkedin.com/in/minjun-huang1">LinkedIn</a><a href="https://www.behance.net/minjunhuang1">Behance</a><a href="https://minjun-huang.github.io/assets/cv.pdf">CV</a></nav></div></footer>
+<footer class="footer">
+    <div class="wrap">
+      <p class="h2 footer__email"><a href="mailto:huangminjun1@gmail.com">huangminjun1<wbr>@gmail.com</a><span class="stop">.</span></p>
+      <div class="footer__links">
+        <a class="label footer__link" href="https://www.linkedin.com/in/minjun-huang1" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="label footer__link" href="https://www.behance.net/minjunhuang1" target="_blank" rel="noopener">Behance</a>
+        <a class="label footer__link" href="assets/cv.pdf" target="_blank" rel="noopener">CV</a>
+        <span class="label footer__link">London</span>
+      </div>
+    </div>
+  </footer>
 <dialog aria-label="Enlarged screen"><form method="dialog"><button id="scale" type="button">Zoom in +</button><button>Close ×</button></form><div><img alt=""></div></dialog>
 <dialog id="map-explorer" aria-label="Greener interactive prototype"><form method="dialog"><span id="map-state" aria-live="polite"></span><button type="button" id="map-approval" hidden>Simulate approval</button><button id="map-close" autofocus>Close ×</button></form>
 <div class="phone" id="phone">
@@ -1136,9 +1096,16 @@ for (const group of document.querySelectorAll('.test-picker,.subpicker,.switch')
     })
   }
 }
+const siteNav = document.querySelector('.nav')
+const syncNav = () => siteNav.classList.toggle('is-scrolled', window.scrollY > 0)
+syncNav()
+window.addEventListener('scroll', syncNav, {passive:true})
 const notes = document.querySelector('.notes-toggle')
 notes.addEventListener('click', () => {
-  notes.setAttribute('aria-pressed', String(notes.getAttribute('aria-pressed') !== 'true'))
+  const show = notes.getAttribute('aria-expanded') !== 'true'
+  notes.setAttribute('aria-expanded', String(show))
+  notes.querySelector('span').textContent = show ? 'Hide notes' : 'Show notes'
+  document.getElementById('testing').classList.toggle('notes-off', !show)
 })
 const flow = document.querySelector('#app-screens')
 const versions = [...flow.querySelectorAll('[data-version]')]
@@ -1563,11 +1530,19 @@ modal.addEventListener('focusin',e=>{if(!searchBox.hidden&&!searchBox.contains(e
   }
 })()
 
-if (location.hash === '#test-map') {
-  document.querySelector('[aria-controls="test-map"]').click()
-  document.querySelector('[aria-controls="pair-06-map-1"]').click()
-  const showComparison = () => document.getElementById('testing').scrollIntoView()
-  showComparison()
-  document.fonts.ready.then(showComparison)
+// A link may point to a screen or to one of its subviews.
+function openComparison() {
+  const target = document.getElementById(location.hash.slice(1))
+  const group = target?.closest('#testing .test-example')
+  if (!group) return
+  const activate = panel => document.querySelector('#testing [aria-controls="' + panel.id + '"]')?.click()
+  activate(group)
+  const pair = target.closest('.comparison') || group.querySelector('.comparison')
+  if (pair) activate(pair)
+  const scroll = () => document.getElementById('testing').scrollIntoView({block:'start'})
+  scroll()
+  document.fonts.ready.then(() => { if (location.hash === '#' + target.id) scroll() })
 }
+window.addEventListener('hashchange', openComparison)
+openComparison()
 </script></body></html>
