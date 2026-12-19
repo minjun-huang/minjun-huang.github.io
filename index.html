@@ -19,8 +19,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/style.css?v=20261219ba">
   <link rel="stylesheet" href="css/frame.css?v=20261219ba">
+  <link rel="stylesheet" href="css/home.css?v=20261219covers2">
   <script src="data/projects.js?v=20261202b" defer></script>
-  <script src="js/main.js?v=20261219ba" defer></script>
+  <script src="js/main.js?v=20261219covers2" defer></script>
   <script src="js/analytics.js?v=20261110" defer></script>
 </head>
 <body>
@@ -30,6 +31,7 @@
       <div class="nav__links">
         <a class="label nav__link nav__link--secondary" style="--n:1" href="index.html#work">Work</a>
         <a class="label nav__link nav__link--secondary" style="--n:2" href="about.html">About</a>
+        <a class="label nav__link nav__cv" style="--n:3" href="assets/cv.pdf" target="_blank" rel="noopener" aria-label="CV (PDF, opens in a new tab)">CV<svg viewBox="0 0 18 18" width="12" height="12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M2 16 16 2M3 2h13v13"/></svg></a>
       </div>
     </nav>
   </header>
@@ -46,12 +48,45 @@
 
     <section class="wrap section" id="work">
       <div class="section-rule" data-reveal>
-        <span class="label">01 / Selected work</span>
+        <span class="label">Selected work</span>
         <span class="label" data-work-year></span>
       </div>
+      <template id="cover-greener">
+        <div class="cover-copy">
+          <p class="cover-tag label"><span data-index aria-hidden="true"></span><span aria-hidden="true"> / </span>Community app</p>
+          <div class="cover-intro">
+            <h2 class="project-row__title"></h2>
+            <p class="project-row__summary">Find a five-minute task in a nearby park.</p>
+          </div>
+          <span class="cover-action">View case study <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M2 16 16 2M3 2h13v13"/></svg></span>
+        </div>
+        <div class="cover-art" aria-hidden="true"><img class="cover-screen parks" loading="lazy" alt="" src="assets/greener/screen-59a0ab27bd8e.svg" width="786" height="1704"><img class="cover-screen pickup" loading="lazy" alt="" src="assets/greener/screen-4946cd55914a.webp" width="786" height="1704"><span class="work-stamp" aria-hidden="true"><img class="park-imprint" loading="lazy" alt="" src="assets/greener/screen-2972ca648d79.svg" width="786" height="1704"></span></div>
+      </template>
+      <template id="cover-sitaware">
+        <div class="cover-copy">
+          <p class="cover-tag label"><span data-index aria-hidden="true"></span><span aria-hidden="true"> / </span>Break timer</p>
+          <div class="cover-intro">
+            <h2 class="project-row__title"></h2>
+            <p class="project-row__summary">One key drops each minute. After 45, it’s time to stand up.</p>
+          </div>
+          <span class="cover-action">View case study <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M2 16 16 2M3 2h13v13"/></svg></span>
+        </div>
+        <div class="cover-art" aria-hidden="true"><img class="cover-machine" loading="lazy" alt="" src="assets/sitaware/mb-hero.webp" width="1591" height="1533"></div>
+      </template>
+      <template id="cover-everyman">
+        <div class="cover-copy">
+          <p class="cover-tag label"><span data-index aria-hidden="true"></span><span aria-hidden="true"> / </span>Self-initiated concept</p>
+          <div class="cover-intro">
+            <h2 class="project-row__title"> <span class="cover-qualifier">App Redesign</span></h2>
+            <p class="project-row__summary">I added a countdown and an order button to the ticket.</p>
+          </div>
+          <span class="cover-action">View case study <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M2 16 16 2M3 2h13v13"/></svg></span>
+        </div>
+        <div class="cover-art" aria-hidden="true"><img class="cover-screen seats" loading="lazy" alt="" src="assets/everyman/s-seats.webp" width="600" height="1298"><img class="cover-screen ticket" loading="lazy" alt="" src="assets/everyman/s-open.webp" width="600" height="1298"></div>
+      </template>
       <div class="project-list" data-project-list>
         <noscript>
-          <p class="body">The project list needs JavaScript. For my work and CV, email huangminjun1@gmail.com.</p>
+          <p class="body"><a href="greener.html">Greener</a> · <a href="case.html?slug=sitaware">Margin Bell</a> · <a href="case.html?slug=everyman">Everyman App Redesign</a></p>
         </noscript>
       </div>
     </section>

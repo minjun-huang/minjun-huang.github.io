@@ -1,0 +1,154 @@
+/* Homepage navigation */
+.nav .nav__cv {
+  gap:6px;
+  color:var(--accent);
+  font-weight:700;
+  justify-content:flex-end;
+  min-width:44px;
+}
+.nav__cv svg { stroke-width:2.1; }
+@media(max-width:370px) {
+  .nav__inner.wrap { padding-inline:14px }
+  .nav .nav__links,.nav .nav__inner { gap:0 7px }
+  .nav .label { letter-spacing:.035em }
+}
+@media(max-width:319px) {
+  .nav .nav__inner { justify-content:center }
+  .nav .nav__links { margin:0 auto; column-gap:18px }
+}
+#work { margin-top:clamp(64px,7.3vw,108px); }
+#work .section-rule { color:var(--ink-2); border-color:#ccc; }
+#work .project-list { container-type:inline-size; gap:clamp(24px,3vw,48px); }
+#work noscript a { text-decoration:underline; text-underline-offset:4px; }
+/* The slot for the artwork stays separate from the real, selectable text. */
+.work-cover {
+  display:grid;
+  grid-template-columns:44% 56%;
+  position:relative;
+  min-height:49cqi;
+  color:var(--cover-ink,#171717);
+  background:var(--cover-bg,#fff);
+  overflow:hidden;
+  border-radius:3px;
+}
+.work-cover:focus-visible { outline:3px solid var(--accent); outline-offset:4px }
+.cover-copy {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:24px;
+  padding:4.5cqi 0 4.5cqi 5cqi;
+  position:relative;
+  z-index:1;
+}
+.cover-tag { color:var(--detail); font-size:clamp(12px,1.06cqi,15px); }
+.cover-tag span + span { margin-inline:5px; }
+.cover-intro { width:100%; }
+.work-cover .project-row__title {
+  font:700 5.75cqi/1 Archivo,Arial,sans-serif;
+  letter-spacing:-.048em;
+  margin:0;
+  text-wrap:balance;
+}
+.work-cover .project-row__summary {
+  font-size:clamp(18px,1.95cqi,27px);
+  line-height:1.32;
+  letter-spacing:-.022em;
+  max-width:27ch;
+  color:var(--cover-copy);
+  text-wrap:balance;
+  margin-top:1.55cqi;
+}
+.cover-action {
+  display:inline-flex;
+  min-height:44px;
+  gap:16px;
+  align-items:center;
+  font-size:clamp(16px,1.42cqi,20px);
+  font-weight:500;
+  letter-spacing:-.018em;
+  border-bottom:1px solid;
+}
+.cover-action svg { width:.94em; height:.94em; }
+.work-cover:is(:focus-visible,:hover) .cover-action { box-shadow:0 1px currentColor; }
+.cover-art { position:relative; align-self:center; width:100%; aspect-ratio:56/49; }
+.cover-art img { display:block; height:auto; }
+.cover-screen { position:absolute; width:37.25%; }
+.work-cover--greener {
+  --cover-bg:#fbfaf5; --cover-ink:#233b2c; --detail:#45624a; --cover-copy:#414a41;
+  box-shadow:inset 0 0 0 1px #e8e6de;
+}
+.work-cover--greener .cover-screen { width:34%; filter:drop-shadow(0 .58cqi .9cqi #3a2a181c) drop-shadow(0 .1cqi .2cqi #3a2a180b); }
+.parks { left:11%; top:4.8%; }
+.pickup { left:49.5%; bottom:4.8%; }
+.work-stamp {
+  position:absolute;
+  width:16%;
+  aspect-ratio:1;
+  top:24%;
+  left:-21%;
+  clip-path:circle(48%);
+  transform:rotate(-13deg);
+  overflow:hidden;
+  mix-blend-mode:multiply;
+}
+/* Canbury bandstand, centred at (311,741) in the existing 786 × 1704 rewards screen. */
+.work-stamp img {
+  width:670%; max-width:none;
+  transform:translate(-32.1%,-40.04%);
+  filter:brightness(1.035);
+}
+.work-cover--sitaware {
+  --cover-bg:#e8e8e6; --cover-ink:#181715; --cover-copy:#363533; --detail:#643e32;
+}
+.cover-machine {
+  position:absolute;
+  top:0; right:6%;
+  width:90.55%;
+  filter:brightness(1.04);
+  mix-blend-mode:multiply;
+}
+.work-cover--everyman {
+  --cover-bg:#171416; --cover-ink:#fff6ee; --cover-copy:#ece0da; --detail:#f1a7af;
+}
+.work-cover--everyman .cover-qualifier {
+  display:block;
+  color:var(--detail);
+}
+.work-cover--everyman .cover-screen {
+  box-shadow:0 .85cqi 2cqi #07020645,0 0 0 1px #ffffff18;
+  border-radius:10% / 4.62%;
+}
+.seats { width:30%; left:11%; top:13%; }
+.ticket { left:46%; top:4%; }
+.work-cover--everyman .cover-action { color:#f3b1ba }
+
+@container (max-width:880px) {
+  .cover-copy { gap:20px; }
+  .work-cover .project-row__summary { font-size:clamp(16px,2.1cqi,18px); }
+  .cover-tag { letter-spacing:.075em; }
+  .work-stamp { top:19%; left:-18% }
+}
+@container (max-width:660px) {
+  .work-cover { display:flex; flex-direction:column; gap:0; }
+  .cover-copy { width:100%; padding:7cqi 7cqi 0; gap:4.8cqi; }
+  .work-cover .project-row__title { font-size:clamp(32px,10.3cqi,55px); }
+  .work-cover .project-row__summary { font-size:clamp(16px,4.85cqi,21px); max-width:31ch; min-height:2.64em; margin-top:2.6cqi; text-wrap:balance; }
+  .cover-tag { font-size:clamp(11px,3.2cqi,13px); }
+  .cover-action { position:absolute; right:7cqi; top:calc(7cqi - 12px); width:38px; min-height:38px; justify-content:end; font-size:0; border:0; }
+  .cover-action svg { width:20px; height:20px }
+  .work-cover:is(:focus-visible,:hover) .cover-action { box-shadow:none; }
+  .cover-art { width:99%; margin-block:2cqi 4cqi; }
+  .work-cover--greener .project-row__summary { max-width:22ch; }
+  .work-stamp { width:min(17%,84px); top:auto; bottom:calc(100% + 3cqi); left:73%; }
+  .parks { left:13.5%; }
+  .pickup { left:52.5%; }
+  .cover-machine { width:85%; right:7.5%; top:4% }
+  .seats { left:14% }
+  .ticket { left:49% }
+}
+@media(max-width:760px) {
+  #work { margin-top:48px }
+  #work .project-list { margin-top:22px }
+}
