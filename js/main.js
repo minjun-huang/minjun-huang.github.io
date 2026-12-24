@@ -143,7 +143,8 @@ function featureMobile(data) {
   const wrap = el("div", "feature-m");
   const head = el("div", "feature-m__head");
   head.append(el("span", "feature-m__no", data.no), el("h3", "feature-m__title", data.title), el("p", "feature-m__text", data.text));
-  const shots = el("div", `feature-m__shots feature-m__shots--${data.shots.length > 2 ? "grid" : "row"}`);
+  const useGrid = data.shots.length > 2 && !data.swipe;
+  const shots = el("div", `feature-m__shots feature-m__shots--${useGrid ? "grid" : "row"}`);
   shots.style.setProperty("--n", data.shots.length);
   data.shots.forEach((shot) => {
     const fig = el("figure", "feature-m__shot");
