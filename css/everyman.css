@@ -1028,3 +1028,563 @@ html:has(.em-show dialog[open]) {
     min-height: 20.34px;
   }
 }
+
+/* The problem and the four annotated design responses. */
+@font-face {
+  font-family: "Caveat";
+  font-weight: 400;
+  src: url("../assets/greener/notes-caveat.woff") format("woff");
+  font-display: swap;
+}
+.fn-study {
+  --rose: #f4a0aa;
+  --fn-line: #ffffff2d;
+  --sub: #c5bebb;
+  --display: "Libre Baskerville", Georgia, serif;
+  position: relative;
+  container-type: inline-size;
+  border-top: 1px solid var(--fn-line);
+  color: #f6f2ee;
+  background: #121010;
+  font:
+    400 16px/1.5 Archivo,
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.fn-study :where(figure, h2, h3, h4, p),
+.fn-dialog figure {
+  margin: 0;
+  font: inherit;
+}
+.fn-study button {
+  appearance: none;
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 0;
+  font: inherit;
+}
+.fn-study [hidden] {
+  display: none !important;
+}
+.fn-study button:focus-visible,
+.fn-dialog button:focus-visible {
+  outline: 2px solid #f4a0aa;
+  outline-offset: 4px;
+}
+.fn-study svg {
+  display: block;
+}
+.fn-study .fn-label {
+  font:
+    500 11.5px/1.4 Archivo,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.124em;
+}
+.fn-kicker,
+.fn-label h2,
+.fn-kicker > span,
+.fn-list h3,
+.fn-example figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.fn-kicker {
+  justify-content: space-between;
+  color: var(--rose);
+}
+.fn-kicker {
+  padding: 20px 0 0;
+}
+.fn-kicker h2.section-rule {
+  padding: 0;
+  color: inherit;
+  border: 0;
+}
+.fn-kicker .section-rule::before {
+  content: none;
+}
+.fn-study {
+  scroll-margin-top: calc(var(--em-head) + 16px);
+}
+.fn-label i {
+  background: currentColor;
+  width: 28px;
+  height: 1px;
+  display: inline-block;
+  opacity: 0.74;
+}
+.fn-kicker b {
+  font-weight: 500;
+}
+.fn-kicker > span {
+  color: #b0a9a6;
+}
+.fn-kicker > span i {
+  width: 15px;
+}
+.fn-study .fn-title {
+  font: 400 clamp(39px, 4.35cqw, 64px) / 1.17 var(--display);
+  letter-spacing: -0.05em;
+}
+.fn-study .fn-copy,
+.fn-panel p {
+  font-size: clamp(16px, 1.52cqw, 20px);
+  line-height: 1.52;
+  letter-spacing: -0.012em;
+  color: var(--sub);
+  text-wrap: pretty;
+}
+
+.fn-study strong {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.085em;
+  color: var(--rose);
+}
+.fn-study .fn-index {
+  color: var(--rose);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.fn-overview {
+  display: grid;
+  grid-template-columns: 47% 46%;
+  justify-content: space-between;
+  align-items: center;
+}
+.fn-overview {
+  margin: 4.1cqw 0 5cqw;
+}
+.fn-summary .fn-copy {
+  margin-top: 21px;
+  max-width: 49ch;
+}
+.fn-count {
+  display: flex;
+  align-items: center;
+  gap: 2.1cqw;
+  margin-top: 2.8cqw;
+}
+.fn-count strong {
+  font-size: clamp(60px, 7.35cqw, 106px);
+  line-height: 1.14;
+  margin-left: -0.04em;
+}
+.fn-count p {
+  font:
+    500 clamp(15px, 1.48cqw, 21px) / 1.52 Archivo,
+    sans-serif;
+  letter-spacing: -0.022em;
+}
+.fn-count p span {
+  color: #c1bab5;
+  font-weight: 400;
+}
+.fn-seating {
+  width: 100%;
+  padding-inline: 0.5cqw;
+}
+.fn-seating > svg {
+  width: 100%;
+  height: auto;
+}
+.fn-seating .counted {
+  color: var(--rose);
+}
+.fn-seating .remainder {
+  color: #625b5a;
+}
+.fn-seating figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: #b8afab;
+  line-height: 1.4;
+  margin: 1.55cqw 1cqw 0;
+}
+.fn-seating figcaption span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.fn-seating i {
+  display: inline-block;
+  background: var(--rose);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.fn-entry {
+  border-top: 1px solid var(--fn-line);
+}
+
+.fn-list .fn-entry:last-child {
+  border-bottom: 1px solid var(--fn-line);
+}
+.fn-entry h4 button {
+  font: 400 clamp(17px, 1.68cqw, 25px) / 1.4 var(--display);
+  letter-spacing: -0.028em;
+  text-wrap: pretty;
+  padding-right: 12px;
+}
+.fn-entry button:is(:hover, :focus-visible) {
+  color: var(--rose);
+}
+/* Each callout and its focus target share the same coordinate system. */
+.fn-notes {
+  position: relative;
+  min-height: 49cqw;
+}
+.fn-list {
+  width: 47%;
+}
+.fn-list h3 {
+  color: var(--rose);
+  padding: 0 0 19px;
+}
+.fn-entry h4 button {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: 3.8cqw 1fr 3.2cqw;
+  position: relative;
+  padding: 2.35cqw 0;
+  font-size: clamp(17px, 1.84cqw, 26px);
+  text-wrap: pretty;
+  line-height: 1.4;
+}
+.fn-entry h4 svg {
+  width: 17px;
+  justify-self: end;
+  color: #bcb5b0;
+}
+.fn-entry h4 button[aria-expanded="true"] {
+  color: var(--rose);
+}
+.fn-entry h4 button[aria-expanded="true"] svg {
+  color: var(--rose);
+}
+.fn-entry h4 button[aria-expanded="true"] svg path:last-child {
+  display: none;
+}
+.fn-entry h4 button[aria-disabled="true"] {
+  cursor: default;
+}
+.fn-entry h4 button[aria-disabled="true"] svg {
+  opacity: 0;
+}
+.fn-panel p {
+  margin: -1.35cqw 3.3cqw 2.6cqw 3.8cqw;
+  max-width: 40ch;
+}
+.fn-example {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 45.5%;
+}
+.fn-drawing {
+  aspect-ratio: 1;
+  position: relative;
+  margin: auto;
+  width: 100%;
+  color: var(--rose);
+}
+.fn-drawing > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.fn-study .fn-focus {
+  position: absolute;
+  top: 1%;
+  left: 6.8%;
+  width: 45%;
+  cursor: zoom-in;
+}
+.fn-study .fn-focus img {
+  width: 100%;
+  box-shadow:
+    0 0 0 1px #ffffff30,
+    inset 0 0 0 1px #ffffff12;
+  border-radius: 11%/5.1%;
+}
+.fn-study .fn-focus.sticker {
+  width: 83%;
+  left: 5%;
+  top: 30%;
+}
+.fn-study .fn-focus.sticker img {
+  border-radius: 0;
+  box-shadow: none;
+}
+.fn-note {
+  position: absolute;
+  left: 58%;
+  width: 42%;
+  font:
+    400 2.49cqw/1.02 Caveat,
+    cursive;
+  color: var(--rose);
+  transform: rotate(-5deg);
+  text-align: center;
+  pointer-events: none;
+}
+.fn-example figcaption {
+  font-weight: 400;
+  justify-content: center;
+  color: #bdb5b0;
+  text-align: center;
+  margin-top: 1.2cqw;
+}
+.fn-example:has(.sticker) .fn-note {
+  left: 17%;
+}
+.fn-dialog {
+  padding: 0;
+  margin: auto;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  overflow: visible;
+  max-width: 100vw;
+  max-height: 100dvh;
+}
+.fn-dialog::backdrop {
+  background: #080708f5;
+}
+.fn-dialog img {
+  display: block;
+  margin: auto;
+  width: auto;
+  height: auto;
+  max-width: 94vw;
+  max-height: calc(100dvh - 118px);
+  object-fit: contain;
+}
+.fn-dialog figcaption {
+  color: #ece5de;
+  font:
+    400 14px/1.3 Archivo,
+    sans-serif;
+  text-align: center;
+  padding: 12px 0;
+}
+.fn-dialog button {
+  position: fixed;
+  right: 12px;
+  top: 10px;
+  z-index: 1;
+  color: white;
+  background: #0b0a0ae6;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  font: 300 30px/1 Arial;
+  place-content: center;
+  border: 1px solid #ffffff45;
+  border-radius: 50%;
+  cursor: pointer;
+}
+html:has(.fn-dialog[open]) {
+  overflow: hidden;
+}
+
+@media (min-width: 761px) and (max-width: 1099px) {
+  .fn-overview {
+    grid-template-columns: 49% 47%;
+  }
+  .fn-study .fn-title {
+    font-size: 4.55cqw;
+  }
+  .fn-count p {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .fn-count strong {
+    font-size: 7.3cqw;
+  }
+  .fn-seating figcaption {
+    font-size: 11.5px;
+  }
+  .fn-notes {
+    min-height: 53cqw;
+  }
+  .fn-list {
+    width: 48%;
+  }
+  .fn-example {
+    width: 49%;
+  }
+  .fn-panel p {
+    font-size: 15px;
+  }
+  .fn-entry h4 button {
+    font-size: 17px;
+    grid-template-columns: 4cqw 1fr 4cqw;
+  }
+  .fn-note {
+    font-size: 2.65cqw;
+  }
+  .fn-example figcaption {
+    font-size: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .fn-study .fn-label {
+    font-size: 10.5px;
+    letter-spacing: 0.09em;
+  }
+  .fn-kicker,
+  .fn-label h2,
+  .fn-kicker > span,
+  .fn-list h3,
+  .fn-example figcaption {
+    gap: 9px;
+  }
+  .fn-kicker {
+    padding-top: 17px;
+  }
+  .fn-kicker > span {
+    display: flex;
+    text-align: right;
+  }
+  .fn-label i {
+    width: 17px;
+  }
+  .fn-overview {
+    display: block;
+    margin: 34px 0 43px;
+  }
+  .fn-study .fn-title {
+    font-size: clamp(25px, 9cqw, 46px);
+    line-height: 1.21;
+  }
+  .fn-study .fn-copy {
+    margin-top: 16px;
+    max-width: 52ch;
+  }
+  .fn-count {
+    margin-top: 24px;
+    gap: 5cqw;
+  }
+  .fn-count strong {
+    font-size: clamp(45px, 16cqw, 76px);
+  }
+  .fn-count p {
+    font-size: 15px;
+    line-height: 1.38;
+  }
+  .fn-count p br {
+    display: none;
+  }
+  .fn-count p span {
+    display: block;
+    font-size: 14px;
+    line-height: 1.35;
+    margin-top: 6px;
+  }
+  .fn-seating {
+    margin: 33px auto 0;
+    max-width: 470px;
+  }
+  .fn-seating figcaption {
+    font-size: 12px;
+    margin: 12px 0 0;
+  }
+  .fn-seating figcaption span {
+    gap: 7px;
+  }
+  .fn-notes {
+    min-height: 0;
+  }
+  .fn-list {
+    width: 100%;
+  }
+  .fn-entry h4 button {
+    grid-template-columns: 31px 1fr 26px;
+    padding: 20px 0;
+    font-size: 18px;
+  }
+  .fn-panel p {
+    margin: -9px 0 22px 31px;
+    font-size: 15.5px;
+  }
+  .fn-example {
+    position: relative;
+    width: 100%;
+    margin: 0 auto 20px;
+    max-width: 450px;
+  }
+  .fn-note {
+    font-size: min(5.5cqw, 25px);
+  }
+  .fn-example figcaption {
+    font-size: 10px;
+    margin: 12px auto 0;
+  }
+}
+@media (max-width: 519px) {
+  .fn-kicker {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .fn-kicker > span {
+    font-size: 0;
+    letter-spacing: 0;
+    gap: 0;
+    line-height: 1.4;
+  }
+  .fn-kicker > span:after {
+    content: "Baker Street  /  One day";
+    letter-spacing: 0.065em;
+    font-size: 10.5px;
+  }
+  .fn-kicker > span i {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .fn-kicker > span:after {
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
+  .fn-kicker {
+    gap: 8px;
+  }
+  .fn-study .fn-label {
+    font-size: 10px;
+  }
+  .fn-kicker h2 {
+    gap: 6px;
+  }
+  .fn-seating figcaption {
+    font-size: 10.5px;
+  }
+  .fn-count {
+    gap: 12px;
+  }
+  .fn-count p,
+  .fn-count p span {
+    font-size: 13.5px;
+    text-wrap: balance;
+  }
+  .fn-example figcaption {
+    letter-spacing: 0.05em;
+    font-size: 9.5px;
+  }
+}
