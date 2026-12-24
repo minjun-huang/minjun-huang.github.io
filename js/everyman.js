@@ -217,5 +217,165 @@ function everymanProgramme(project) {
   const note = el("p", "em-note", cfg.notice + " Projector photograph by ");
   note.append(credit, ".");
   context.append(facts, note);
-  return { hero, context };
+  return { hero, context, study: everymanStudy() };
+}
+
+// Baker Street field observation. Keep each callout with the corresponding screen.
+function everymanStudy() {
+  const findings = [
+    {
+      title: "Guests asked staff how to order.",
+      fix: "I used the confirmation to explain that guests can order from their ticket, scan the table code or ask the team.",
+
+      name: "Booking confirmation",
+      src: "s-booked.png",
+      alt: "Booking confirmation with the three options and the times for seat service.",
+      note: "Explain it before<br>guests arrive.",
+      mark: "M 44 364 Q 108 362 160 364 M 46 366 Q 96 364 122 365",
+      arrow: "M 351 297 C 305 298 307 361 171 355 M 183 349 Q 180 352 170 355 L 181 362",
+      y: 221,
+    },
+    {
+      title: "Guests had to scan to see ordering times.",
+      fix: "I added the times beside each screening and repeated them on the ticket.",
+
+      name: "Film page",
+      src: "s-film.png",
+      alt: "Film page with seat service times directly below the selected screening.",
+      note: "Let people plan<br>when to arrive.",
+      mark: "M 124 350 Q 164 349 201 351 M 128 352 Q 163 351 177 352",
+      arrow: "M 345 286 C 306 284 290 350 207 345 M 218 339 L 206 345 L 217 352",
+      y: 202,
+    },
+    {
+      title: "After last orders, the only link led home.",
+      fix: "I added a link to the bar menu on the ticket stub so guests still had a way to order.",
+
+      name: "Ticket stub",
+      src: "s-stub.png",
+      alt: "Ticket stub after seat service has ended, with a link to see the bar menu.",
+      note: "Missed the cut-off?<br>There’s still the bar.",
+      mark: "M 103 399 C 105 380 195 380 194 398 C 194 415 98 418 103 396 L 105 393",
+      arrow: "M 344 322 C 314 352 297 394 201 398 M 211 391 L 200 398 L 212 404",
+      y: 241,
+    },
+    {
+      title: "The sticker didn’t explain the QR code.",
+      fix: "I labelled the code with what it does, when ordering stops and where to go afterwards.",
+
+      name: "Table sticker",
+      src: "s-sticker.webp?v=1",
+      sticker: true,
+      alt: "Table sticker telling guests to scan to order to their seat until the film starts, then order at the bar.",
+      note: "Give people a reason<br>to scan the code.",
+      mark: "M 205 280 Q 290 278 388 280 M 211 282 Q 252 280 308 281",
+      arrow: "M 303 412 C 412 431 490 311 439 277 M 441 289 L 438 276 L 451 277",
+      y: 391,
+    },
+  ];
+
+  const root = el("section", "fn-study");
+  root.setAttribute("aria-label", "The problem and findings");
+  root.id = "field-study";
+  const small = (i) => String(i + 1).padStart(2, "0");
+  const photo = (d) =>
+    `<img src="assets/everyman/${d.src}" width="${d.sticker ? 748 : 390}" height="${d.sticker ? 358 : 844}" alt="${d.alt}" decoding="async">`;
+  function seating() {
+    // A pictogram of the count. It does not describe an auditorium or observed positions.
+    const seats = [];
+    const rowSizes = [14, 14, 16, 18, 18, 16, 16, 18];
+    rowSizes.forEach((size, r) => {
+      for (let j = 0; j < size; j++) {
+        const column = j - (size - 1) / 2;
+        const side = Math.abs(column) > 3.5;
+        const dx = column * 25 + (side ? 19 * Math.sign(column) : 0);
+        const y = 64 + r * 29 + (r >= 5 ? 5 : 0) - Math.pow(dx / 240, 2) * (18 + r * 0.65);
+        const angle = -dx * 0.044;
+        seats.push(
+          `<use href="#fn-seat" class="${seats.length < 80 ? "counted" : "remainder"}" transform="translate(${250 + dx} ${y.toFixed(1)}) rotate(${angle.toFixed(1)})"/>`,
+        );
+      }
+    });
+    return `<figure class="fn-seating"><svg viewBox="0 0 500 290" role="img" aria-label="The pink seats represent the first 80 guests who asked for help, out of about 130. The seating is illustrative.">
+   <defs><g id="fn-seat"><path fill="currentColor" d="M-6.65 1.5V-4.4Q-6.65-7.35-3.2-7.35H3.2Q6.65-7.35 6.65-4.4V1.5Q6.65 3.2 4.9 3.2H-4.9Q-6.65 3.2-6.65 1.5Z"/>
+   <path d="M-8.6-.8V3.2Q-8.6 5.55-6 5.55H6Q8.6 5.55 8.6 3.2V-.8M-6.3 5.55v1.8m12.6-1.8v1.8" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"/></g></defs>
+   <path d="M54 22 Q250 -11 446 22" stroke="#e6ddd7" opacity=".65" stroke-width="1.1" fill="none"/>
+   <text x="250" y="28" text-anchor="middle" font-family="Archivo,sans-serif" font-size="10.5" letter-spacing="3.3" fill="#bdb5b0">SCREEN</text>
+   ${seats.join("")}</svg>
+   <figcaption><span><i></i>First 80 guests who asked</span><span>Illustrative seating</span></figcaption></figure>`;
+  }
+
+  root.innerHTML = `
+ <div class="fn-kicker fn-label">
+   <h2 class="section-rule"><b>01</b><i></i><span>The problem</span></h2>
+   <span>Everyman Baker Street <i></i> One day</span>
+ </div>
+ <div class="fn-overview"><div class="fn-summary">
+ <h3 class="fn-title">Three ways to order.<br>None in the app.</h3>
+ <p class="fn-copy">Everyman’s FAQ says to ask the team, scan the QR code on your table or use the link in your booking email. The app leaves all three out, and seat service ends just before the film starts.</p>
+ <div class="fn-count"><strong>80+</strong><p>guests asked staff how to order food.<br><span>I counted about 130 guests that day.</span></p></div>
+ </div>${seating()}</div>
+ 
+ <div class="fn-notes"><div class="fn-list"><h3 class="fn-label">Findings <i></i> My design notes</h3>
+ ${findings
+   .map(
+     (
+       d,
+       i,
+     ) => `<div class="fn-entry"><h4><button type="button" aria-controls="fn-panel-${i}" aria-expanded="${i === 0}" data-toggle="${i}"><span class="fn-index">${small(i)}</span>${d.title}<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10h16"/><path d="M10 2v16"/></svg></button></h4>
+ <div class="fn-panel" id="fn-panel-${i}" ${i === 0 ? "" : "hidden"}><p>${d.fix}</p>
+ <figure class="fn-example"><div class="fn-drawing">
+ <button type="button" class="fn-focus ${d.sticker ? "sticker" : ""}" data-open="${i}" aria-label="View redesign, ${d.name}" aria-haspopup="dialog">${photo(d)}</button>
+ <svg viewBox="0 0 500 500" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path stroke="${d.sticker ? "#58272d" : "currentColor"}" d="${d.mark}"/><path d="${d.arrow}"/></svg>
+ <span class="fn-note" style="top:${d.y / 5}%">${d.note}</span></div>
+ <figcaption class="fn-label">${small(i)} / ${d.name} <i></i> Redesign</figcaption></figure></div></div>`,
+   )
+   .join("")}</div></div>`;
+
+  const modal = document.createElement("dialog");
+  modal.className = "fn-dialog";
+  modal.setAttribute("aria-label", "Design detail");
+  modal.innerHTML = `<button type="button" aria-label="Close" autofocus>×</button><figure></figure>`;
+  modal.addEventListener("click", (e) => {
+    if (!e.target.matches("img")) modal.close();
+  });
+  modal.addEventListener("close", () => {
+    modal.querySelector("figure").replaceChildren();
+  });
+
+  root.append(modal);
+  const wide = matchMedia("(min-width:761px)");
+  const buttons = Array.from(root.querySelectorAll("[data-toggle]"));
+  function displayNote(active) {
+    buttons.forEach((button) => {
+      const expanded = button === active;
+      button.setAttribute("aria-expanded", String(expanded));
+      button.setAttribute("aria-disabled", String(expanded && wide.matches));
+      root.querySelector("#" + button.getAttribute("aria-controls")).hidden = !expanded;
+    });
+  }
+  // The side-by-side layout always shows one screen. On phones all entries can collapse.
+  wide.addEventListener("change", () => {
+    const current = buttons.find((button) => button.getAttribute("aria-expanded") === "true");
+    displayNote(current || buttons[0]);
+  });
+  displayNote(buttons[0]);
+  root.addEventListener("click", (e) => {
+    const view = e.target.closest("[data-open]");
+    if (view) {
+      const d = findings[Number(view.dataset.open)];
+      modal.querySelector("figure").innerHTML = photo(d) + `<figcaption>${d.name} · Redesign</figcaption>`;
+      modal.showModal();
+      return;
+    }
+    const question = e.target.closest("[data-toggle]");
+    if (!question || question.getAttribute("aria-disabled") === "true") return;
+    const open = question.getAttribute("aria-expanded") !== "true";
+    displayNote(open ? question : null);
+    if (!wide.matches && open) {
+      const top = document.querySelector(".nav").offsetHeight + 12;
+      window.scrollBy({ top: question.getBoundingClientRect().top - top, behavior: "instant" });
+    }
+  });
+  return root;
 }

@@ -485,6 +485,15 @@ async function renderCase(root) {
     let sectionIndex = 0;
     // The interactive opening replaces the split introduction and static timeline.
     const story = programme ? project.blocks.slice(2) : project.blocks;
+    // The interactive findings replace the first chapter. Keep its place in the numbering.
+    if (programme && programme.study) {
+      const nextSection = story.findIndex((block, index) => index > 0 && block.type === "section");
+      if (nextSection > 0 && story[0].type === "section") {
+        blocks.append(programme.study);
+        story.splice(0, nextSection);
+        sectionIndex = 1;
+      }
+    }
     story.forEach((block) => {
       if (block.type === "section") sectionIndex += 1;
       const element = renderBlock(block, project, sectionIndex);
