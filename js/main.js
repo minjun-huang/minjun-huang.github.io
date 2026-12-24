@@ -475,6 +475,10 @@ async function renderCase(root) {
     }
 
     document.title = `${project.title}, MinJun Huang`;
+    if (project.slug === "sitaware" && typeof renderMarginBell === "function") {
+      renderMarginBell(root, nextProject(projects, project));
+      return;
+    }
     if (project.theme) document.body.classList.add(`theme-${project.theme}`);
     const programme = project.slug === "everyman" && project.programme &&
       typeof everymanProgramme === "function" ? everymanProgramme(project) : null;
