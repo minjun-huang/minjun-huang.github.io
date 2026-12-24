@@ -99,6 +99,18 @@ window.PROJECTS = [
   {
     slug: "everyman",
     theme: "cinema",
+    programme: {
+      number: "03",
+      label: "App redesign",
+      lead: "I redesigned the cinema ticket so guests can order food to their seats before the trailers end.",
+      projector: "assets/everyman/projector.jpg",
+      compactProjector: "assets/everyman/projector-small.jpg",
+      credit: { name: "Jeremy Yap", url: "https://unsplash.com/photos/turned-on-projector-J39X2xX_8CQ" },
+      film: "Wicker",
+      screen: "02",
+      moments: ["19:25", "20:07", "20:31"],
+      notice: "Unsolicited concept. Not affiliated with Everyman. Film images from Wicker, Hamnet and Casablanca, shown for illustration only."
+    },
     title: "Everyman",
     year: 2026,
     summary: "I added a way to order food from the ticket during the trailers.",
