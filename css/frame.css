@@ -163,6 +163,26 @@ html { scroll-padding-top:0; }
   .nav__links { margin-left:auto; }
   .nav .label { letter-spacing:.065em; }
 }
+/* CV link in the portfolio navigation */
+.nav .nav__cv {
+  gap:6px;
+  min-width:44px;
+  justify-content:flex-end;
+  color:var(--accent,#2140f5);
+  font-weight:700;
+}
+.nav__cv svg { stroke-width:2.1; }
+.has-programme .nav .nav__cv { color:#90afff; }
+.has-programme .nav .nav__cv:hover { color:#b6caff; text-decoration:underline; }
+@media(max-width:370px) {
+  .nav:has(.nav__cv) .nav__inner.wrap { padding-inline:14px; }
+  .nav:has(.nav__cv) :is(.nav__links,.nav__inner) { gap:0 7px; }
+  .nav:has(.nav__cv) .label { letter-spacing:.035em; }
+}
+@media(max-width:319px) {
+  .nav:has(.nav__cv) .nav__inner { justify-content:center; }
+  .nav:has(.nav__cv) .nav__links { margin:0 auto; column-gap:18px; }
+}
 .footer {
   padding-block:clamp(56px,7vw,96px) 48px;
   background:var(--footer-bg,#0a0a0a);
