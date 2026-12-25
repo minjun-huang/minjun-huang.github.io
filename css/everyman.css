@@ -1,11 +1,12 @@
 /* Everyman, the screening programme. The rest of the case uses the shared case styles. */
 @font-face {
-  font-family: "Libre Baskerville";
-  font-weight: 400;
+  font-family: "Newsreader";
+  font-weight: 200 800;
   font-display: swap;
-  src: url("../assets/everyman/LibreBaskerville.ttf") format("truetype");
+  src: url("../assets/everyman/Newsreader.woff2") format("woff2");
 }
 .has-programme {
+  --em-serif: "Newsreader", Georgia, serif;
   --em-head: clamp(54px, 4.7vw, 82px);
   --em-g: calc(0.0555 * min(100vw, 2020px));
   --notice: 0px;
@@ -109,10 +110,12 @@
 }
 .em-show h1 {
   font:
-    400 calc(0.075 * var(--measure)) / 1.15 "Libre Baskerville",
-    Georgia,
-    serif;
-  letter-spacing: -0.061em;
+    410 calc(0.08325 * var(--measure)) / calc(1.15 / 1.11) var(--em-serif);
+  font-variation-settings: "opsz" 52;
+  font-kerning: normal;
+  letter-spacing: -0.027em;
+  position: relative;
+  top: 0.065em;
   grid-area: 1/1/3/2;
   margin-left: -0.052em;
   color: #fcfaf5;
@@ -316,7 +319,7 @@ html:has(.em-show dialog[open]) {
     gap: 9px;
   }
   .em-show h1 {
-    font-size: clamp(41px, 11.85vw, 73px);
+    font-size: calc(clamp(41px, 11.85vw, 73px) * 1.11);
     margin: 9px 0 11px -0.045em;
   }
   .em-show .lead {
@@ -642,11 +645,13 @@ html:has(.em-show dialog[open]) {
 }
 .em-show .count,
 .em-show .unit {
-  font-family: "Libre Baskerville", Georgia, serif;
+  font-family: Archivo, Arial, sans-serif;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: #faf6ef;
   font-size: clamp(31px, 2.7vw, 55px);
   line-height: 1.13;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.031em;
 }
 .em-show .unit:not(:empty) {
   margin-left: 0.23em;
@@ -764,6 +769,7 @@ html:has(.em-show dialog[open]) {
 }
 .em-show .cues button > span:first-child {
   font-size: clamp(19px, 1.57vw, 31px);
+  font-variant-numeric: tabular-nums;
   font-weight: 500;
   letter-spacing: -0.014em;
 }
@@ -977,7 +983,7 @@ html:has(.em-show dialog[open]) {
 }
 .em-show [data-act="2"] .count {
   font-size: clamp(24px, 2.12vw, 40px);
-  letter-spacing: -0.046em;
+  letter-spacing: -0.031em;
 }
 .em-show [data-act="2"] .pol {
   min-height: clamp(35px, 3.051vw, 62px);
@@ -1040,7 +1046,7 @@ html:has(.em-show dialog[open]) {
   --rose: #f4a0aa;
   --fn-line: #ffffff2d;
   --sub: #c5bebb;
-  --display: "Libre Baskerville", Georgia, serif;
+  --display: var(--em-serif);
   position: relative;
   container-type: inline-size;
   border-top: 1px solid var(--fn-line);
@@ -1131,8 +1137,9 @@ html:has(.em-show dialog[open]) {
   width: 15px;
 }
 .fn-study .fn-title {
-  font: 400 clamp(39px, 4.35cqw, 64px) / 1.17 var(--display);
-  letter-spacing: -0.05em;
+  font: 425 calc(clamp(39px, 4.35cqw, 64px) * 1.115) / calc(1.18 / 1.115) var(--display);
+  font-variation-settings: "opsz" 31;
+  letter-spacing: -0.024em;
 }
 .fn-study .fn-copy,
 .fn-panel p {
@@ -1145,8 +1152,9 @@ html:has(.em-show dialog[open]) {
 
 .fn-study strong {
   font-family: var(--display);
-  font-weight: 400;
-  letter-spacing: -0.085em;
+  font-weight: 410;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.04em;
   color: var(--rose);
 }
 .fn-study .fn-index {
@@ -1234,8 +1242,9 @@ html:has(.em-show dialog[open]) {
   border-bottom: 1px solid var(--fn-line);
 }
 .fn-entry h4 button {
-  font: 400 clamp(17px, 1.68cqw, 25px) / 1.4 var(--display);
-  letter-spacing: -0.028em;
+  font: 425 calc(clamp(17px, 1.68cqw, 25px) * 1.115) / calc(1.42 / 1.115) var(--display);
+  font-variation-settings: "opsz" 17;
+  letter-spacing: -0.009em;
   text-wrap: pretty;
   padding-right: 12px;
 }
@@ -1260,9 +1269,7 @@ html:has(.em-show dialog[open]) {
   grid-template-columns: 3.8cqw 1fr 3.2cqw;
   position: relative;
   padding: 2.35cqw 0;
-  font-size: clamp(17px, 1.84cqw, 26px);
   text-wrap: pretty;
-  line-height: 1.4;
 }
 .fn-entry h4 svg {
   width: 17px;
@@ -1408,7 +1415,7 @@ html:has(.fn-dialog[open]) {
     grid-template-columns: 49% 47%;
   }
   .fn-study .fn-title {
-    font-size: 4.55cqw;
+    font-size: calc(4.55cqw * 1.115);
   }
   .fn-count p {
     font-size: 15px;
@@ -1433,7 +1440,6 @@ html:has(.fn-dialog[open]) {
     font-size: 15px;
   }
   .fn-entry h4 button {
-    font-size: 17px;
     grid-template-columns: 4cqw 1fr 4cqw;
   }
   .fn-note {
@@ -1470,8 +1476,7 @@ html:has(.fn-dialog[open]) {
     margin: 34px 0 43px;
   }
   .fn-study .fn-title {
-    font-size: clamp(25px, 9cqw, 46px);
-    line-height: 1.21;
+    font-size: calc(clamp(27px, 7.5vw, 40px) * 1.115);
   }
   .fn-study .fn-copy {
     margin-top: 16px;
@@ -1517,7 +1522,6 @@ html:has(.fn-dialog[open]) {
   .fn-entry h4 button {
     grid-template-columns: 31px 1fr 26px;
     padding: 20px 0;
-    font-size: 18px;
   }
   .fn-panel p {
     margin: -9px 0 22px 31px;
@@ -1587,4 +1591,96 @@ html:has(.fn-dialog[open]) {
     letter-spacing: 0.05em;
     font-size: 9.5px;
   }
+}
+
+/* Shared case components on the Everyman page. */
+.has-programme :is(.feature-m .feature-m__title, .em-story .spec__title, .em-story .case-heading, .next-project__title) {
+  font-family: var(--em-serif);
+  font-variation-settings: "opsz" 31;
+  font-weight: 425;
+  letter-spacing: -0.024em;
+}
+.has-programme .feature-m .feature-m__title {
+  font-size: 35.68px;
+  line-height: calc(1.155 / 1.115);
+}
+.has-programme .em-story .case-heading { font-size: 24.53px; }
+.has-programme .em-story .spec__title { font-size: 28.99px; }
+@media (max-width: 699px) {
+  .has-programme .feature-m .feature-m__title { font-size: 26.76px; }
+}
+
+/* Everyman screenshots. The curtain sits behind the ticket sequence only. */
+.has-programme .case-blocks > .scenes {
+  margin-top: calc(var(--section) - var(--space-32));
+}
+.scenes {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  --rose: #f4a0aa;
+  --fog: #c9c0bd;
+  --hair: #ffffff28;
+}
+.scenes .rail{min-width:0;position:relative;isolation:isolate}
+.has-programme .scenes .section-rule:before,
+.has-programme .scenes .feature-m:before,
+.has-programme .scenes .feature-m:after{content:none}
+.has-programme .scenes .section-rule{border-top:1px solid var(--hair);padding-top:20px;align-items:center;color:var(--rose)}
+.has-programme .scenes .section-rule .label{color:inherit;font-size:12px}
+.has-programme .scenes .case-figure{position:relative;margin:0}
+.has-programme .scenes .case-figure+.case-figure{border-top:1px solid var(--hair)}
+.has-programme .scenes .feature-m{
+ padding:5.15cqw 1.55cqw 5.35cqw 3.4cqw;background:transparent;position:relative;align-items:center;
+ display:grid;grid-template-columns:minmax(0,29.8%) minmax(0,63.7%);gap:0;justify-content:space-between;
+ margin:0;isolation:isolate
+}
+.has-programme .scenes .feature-m__head{position:relative;align-self:start;margin-top:4.75cqw;z-index:2}
+.has-programme .scenes .feature-m__no{display:flex;align-items:center;gap:14px;color:var(--rose);font:500 12px/1.4 Archivo,sans-serif;letter-spacing:.10em;text-transform:uppercase}
+.has-programme .scenes .feature-m__no::before{content:"";width:29px;height:1px;background:currentColor;opacity:.7;order:1}
+.has-programme .scenes .feature-m__no .topic{order:2}
+.has-programme .scenes .feature-m__title{font-size:clamp(34px,3.95cqw,64px);letter-spacing:-.033em;line-height:1.025;margin-top:1.95cqw;max-width:15ch;text-wrap:balance;color:#faf5f0}
+.has-programme .scenes .feature-m__text{margin-top:1.65cqw;color:var(--fog);font:400 clamp(16px,1.393cqw,20px)/1.5 Archivo,Arial,sans-serif;letter-spacing:-.008em;max-width:36ch;text-wrap:pretty}
+.has-programme .scenes .feature-m__shots{gap:1.78cqw;position:relative;z-index:1;margin:0;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));justify-content:start}
+.has-programme .scenes .feature-m__shot{min-width:0}
+.has-programme .scenes .zoom-btn{background:transparent;border-radius:11% / 5.1%;box-shadow:0 0 0 1px #ffffff3b,0 13px 27px #06040433,0 2px 4px #0003}
+.has-programme .scenes .zoom-btn:hover{box-shadow:0 0 0 1px #f6a3ae,0 13px 27px #06040433}
+.has-programme .scenes .zoom-btn img{filter:none;border-radius:inherit;display:block;width:100%;height:auto}
+.has-programme .scenes .feature-m__cap{margin:1.45cqw 0 0;text-align:center;justify-content:center;display:flex;flex-direction:row;align-items:baseline;gap:.85cqw;flex-wrap:wrap;color:#d0c6c3}
+.has-programme .scenes .feature-m__cap .label{font-size:clamp(13px,1.17cqw,18px);letter-spacing:0;line-height:1.25;font-weight:400;color:inherit;text-transform:none}
+.has-programme .scenes .feature-m__cap time{font-variant-numeric:tabular-nums;font-weight:500;font-size:clamp(14px,1.32cqw,19px);letter-spacing:-.02em;color:var(--rose)}
+.has-programme .scenes .case-figure.first .feature-m::before{
+ content:"";position:absolute;pointer-events:none;inset:-44px calc((100cqw - 100vw)/2) 0;height:auto;z-index:-1;background:
+ linear-gradient(90deg,#121010 1%,rgba(18,16,16,.87) 22%,rgba(18,16,16,.07) 58%,transparent 100%),
+ linear-gradient(to bottom,#121010,transparent 26%,transparent 62%,#121010 100%),
+ url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTU1IiBoZWlnaHQ9IjE1NSIgdmlld0JveD0iMCAwIDE1NSAxNTUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGZpbHRlciBpZD0ibiIgeD0iMCUiIHk9IjAlIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjg4IiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9ImxpbmVhciIgc2xvcGU9IjIuOCIgaW50ZXJjZXB0PSItLjkiLz48ZmVGdW5jRyB0eXBlPSJsaW5lYXIiIHNsb3BlPSIyLjgiIGludGVyY2VwdD0iLS45Ii8+PGZlRnVuY0IgdHlwZT0ibGluZWFyIiBzbG9wZT0iMi44IiBpbnRlcmNlcHQ9Ii0uOSIvPjwvZmVDb21wb25lbnRUcmFuc2Zlcj48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjbikiIG9wYWNpdHk9Ii4xNSIvPjwvc3ZnPg=="), linear-gradient(91deg,#210e12 0.000%,#301317 1.099%,#62262f 2.302%,#48191f 3.506%,#2b0e15 4.762%,#1b090d 5.233%,#1b090d 5.233%,#240e14 5.965%,#50161e 6.767%,#521c24 7.570%,#280b10 8.407%,#15070a 8.721%,#15070a 8.721%,#381315 9.881%,#662128 11.151%,#3c1017 12.422%,#2a0e11 13.747%,#210e12 14.244%,#210e12 14.244%,#301317 15.140%,#62262f 16.120%,#48191f 17.101%,#2b0e15 18.124%,#1b090d 18.508%,#1b090d 18.508%,#240e14 19.769%,#50161e 21.151%,#521c24 22.533%,#280b10 23.975%,#15070a 24.516%,#15070a 24.516%,#381315 25.635%,#662128 26.860%,#3c1017 28.086%,#2a0e11 29.365%,#210e12 29.845%,#210e12 29.845%,#301317 30.700%,#62262f 31.636%,#48191f 32.572%,#2b0e15 33.548%,#1b090d 33.915%,#1b090d 33.915%,#240e14 35.217%,#50161e 36.643%,#521c24 38.070%,#280b10 39.558%,#15070a 40.116%,#15070a 40.116%,#381315 41.276%,#662128 42.547%,#3c1017 43.817%,#2a0e11 45.142%,#210e12 45.640%,#210e12 45.640%,#301317 46.413%,#62262f 47.260%,#48191f 48.107%,#2b0e15 48.990%,#1b090d 49.322%,#1b090d 49.322%,#240e14 50.461%,#50161e 51.709%,#521c24 52.957%,#280b10 54.260%,#15070a 54.748%,#15070a 54.748%,#381315 55.643%,#662128 56.624%,#3c1017 57.605%,#2a0e11 58.628%,#210e12 59.012%,#210e12 59.012%,#301317 60.212%,#62262f 61.527%,#48191f 62.842%,#2b0e15 64.214%,#1b090d 64.729%,#1b090d 64.729%,#240e14 65.746%,#50161e 66.860%,#521c24 67.975%,#280b10 69.138%,#15070a 69.574%,#15070a 69.574%,#381315 70.428%,#662128 71.364%,#3c1017 72.300%,#2a0e11 73.277%,#210e12 73.643%,#210e12 73.643%,#301317 74.600%,#62262f 75.647%,#48191f 76.695%,#2b0e15 77.788%,#1b090d 78.198%,#1b090d 78.198%,#240e14 79.439%,#50161e 80.798%,#521c24 82.158%,#280b10 83.577%,#15070a 84.109%,#15070a 84.109%,#381315 84.963%,#662128 85.899%,#3c1017 86.835%,#2a0e11 87.812%,#210e12 88.178%,#210e12 88.178%,#301317 89.318%,#62262f 90.566%,#48191f 91.814%,#2b0e15 93.116%,#1b090d 93.605%,#1b090d 93.605%,#240e14 94.948%,#50161e 96.419%,#521c24 97.890%,#280b10 99.424%,#15070a 100.000%);
+ background-size:auto,auto,155px 155px,100% 100%;
+}
+.has-programme .scenes .section-rule{position:relative;z-index:2}
+.has-programme .scenes .first .zoom-btn{box-shadow:0 0 0 1px #ffffff30,0 18px 28px #0006}
+@media(min-width:760px) and (max-width:1150px){
+ .has-programme .scenes .feature-m__head{margin-top:1.2cqw}
+ .has-programme .scenes .feature-m__title{font-size:3.98cqw}
+ .has-programme .scenes .feature-m__text{font-size:15px;line-height:1.43}
+ .has-programme .scenes .feature-m__cap{flex-direction:column;align-items:center;margin-top:1.8cqw;gap:4px}
+ .has-programme .scenes .feature-m__no{font-size:11px;gap:9px}
+}
+@media(max-width:759px){
+ .has-programme .scenes .section-rule{padding-top:14px}
+ .has-programme .scenes .feature-m{display:block;padding:32px 0 30px}
+ .has-programme .scenes .feature-m__head{margin:0}
+ .has-programme .scenes .feature-m__title{font-size:clamp(32px,9.7cqw,44px);margin-top:17px}
+ .has-programme .scenes .feature-m__text{margin:15px 0 0;max-width:50ch;font-size:16px;line-height:1.49}
+ .has-programme .scenes .feature-m__no{font-size:11px}
+ .has-programme .scenes .rail{margin-top:25px}
+ .has-programme .scenes .feature-m__shots{
+  display:flex;flex-wrap:nowrap;margin:0 calc((100cqw - 100vw) / 2) 0 0;padding:3px calc((100vw - 100cqw) / 2) 12px 1px;overflow-x:auto;scroll-padding-inline-start:1px;
+  scroll-snap-type:x mandatory;scrollbar-width:none;gap:16px
+ }
+ .has-programme .scenes .feature-m__shot{flex:0 0 min(74cqw,277px);scroll-snap-align:start}
+ .has-programme .scenes .feature-m__cap{margin-top:16px;gap:11px}
+ .has-programme .scenes .feature-m__cap .label{font-size:14px}
+ .has-programme .scenes .case-figure.first .feature-m::before{inset:20% calc((100cqw - 100vw) / 2) 0;background-image:linear-gradient(to bottom,#121010,#12101099 15%,transparent 40%,transparent 68%,#121010),url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTU1IiBoZWlnaHQ9IjE1NSIgdmlld0JveD0iMCAwIDE1NSAxNTUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGZpbHRlciBpZD0ibiIgeD0iMCUiIHk9IjAlIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjg4IiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNSIHR5cGU9ImxpbmVhciIgc2xvcGU9IjIuOCIgaW50ZXJjZXB0PSItLjkiLz48ZmVGdW5jRyB0eXBlPSJsaW5lYXIiIHNsb3BlPSIyLjgiIGludGVyY2VwdD0iLS45Ii8+PGZlRnVuY0IgdHlwZT0ibGluZWFyIiBzbG9wZT0iMi44IiBpbnRlcmNlcHQ9Ii0uOSIvPjwvZmVDb21wb25lbnRUcmFuc2Zlcj48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjbikiIG9wYWNpdHk9Ii4xNSIvPjwvc3ZnPg=="),linear-gradient(91deg,#210e12 0.000%,#301317 1.099%,#62262f 2.302%,#48191f 3.506%,#2b0e15 4.762%,#1b090d 5.233%,#1b090d 5.233%,#240e14 5.965%,#50161e 6.767%,#521c24 7.570%,#280b10 8.407%,#15070a 8.721%,#15070a 8.721%,#381315 9.881%,#662128 11.151%,#3c1017 12.422%,#2a0e11 13.747%,#210e12 14.244%,#210e12 14.244%,#301317 15.140%,#62262f 16.120%,#48191f 17.101%,#2b0e15 18.124%,#1b090d 18.508%,#1b090d 18.508%,#240e14 19.769%,#50161e 21.151%,#521c24 22.533%,#280b10 23.975%,#15070a 24.516%,#15070a 24.516%,#381315 25.635%,#662128 26.860%,#3c1017 28.086%,#2a0e11 29.365%,#210e12 29.845%,#210e12 29.845%,#301317 30.700%,#62262f 31.636%,#48191f 32.572%,#2b0e15 33.548%,#1b090d 33.915%,#1b090d 33.915%,#240e14 35.217%,#50161e 36.643%,#521c24 38.070%,#280b10 39.558%,#15070a 40.116%,#15070a 40.116%,#381315 41.276%,#662128 42.547%,#3c1017 43.817%,#2a0e11 45.142%,#210e12 45.640%,#210e12 45.640%,#301317 46.413%,#62262f 47.260%,#48191f 48.107%,#2b0e15 48.990%,#1b090d 49.322%,#1b090d 49.322%,#240e14 50.461%,#50161e 51.709%,#521c24 52.957%,#280b10 54.260%,#15070a 54.748%,#15070a 54.748%,#381315 55.643%,#662128 56.624%,#3c1017 57.605%,#2a0e11 58.628%,#210e12 59.012%,#210e12 59.012%,#301317 60.212%,#62262f 61.527%,#48191f 62.842%,#2b0e15 64.214%,#1b090d 64.729%,#1b090d 64.729%,#240e14 65.746%,#50161e 66.860%,#521c24 67.975%,#280b10 69.138%,#15070a 69.574%,#15070a 69.574%,#381315 70.428%,#662128 71.364%,#3c1017 72.300%,#2a0e11 73.277%,#210e12 73.643%,#210e12 73.643%,#301317 74.600%,#62262f 75.647%,#48191f 76.695%,#2b0e15 77.788%,#1b090d 78.198%,#1b090d 78.198%,#240e14 79.439%,#50161e 80.798%,#521c24 82.158%,#280b10 83.577%,#15070a 84.109%,#15070a 84.109%,#381315 84.963%,#662128 85.899%,#3c1017 86.835%,#2a0e11 87.812%,#210e12 88.178%,#210e12 88.178%,#301317 89.318%,#62262f 90.566%,#48191f 91.814%,#2b0e15 93.116%,#1b090d 93.605%,#1b090d 93.605%,#240e14 94.948%,#50161e 96.419%,#521c24 97.890%,#280b10 99.424%,#15070a 100.000%);background-size:100% 100%,155px 155px,170% 100%}
 }
