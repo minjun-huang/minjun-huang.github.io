@@ -72,7 +72,7 @@ window.PROJECTS = [
       film: "Wicker",
       screen: "02",
       moments: ["19:25", "20:07", "20:31"],
-      notice: "Unsolicited concept. Not affiliated with Everyman. Film images from Wicker, Hamnet and Casablanca, shown for illustration only."
+      notice: "I work at Everyman as a team member. This independent redesign grew out of what I noticed while serving guests. It was not commissioned by Everyman. Film images from Wicker, Hamnet and Casablanca, shown for illustration only."
     },
     title: "Everyman",
     year: 2026,
@@ -80,7 +80,7 @@ window.PROJECTS = [
     tags: ["Mobile app", "UI design", "Concept redesign"],
     cover: "assets/everyman/s-open.png",
     blocks: [
-      {"type":"split","variant":"hero","label":"UX / UI case study · 2026","title":"When can I order food to my seat?","text":"I redesigned the Everyman ticket to show guests when they can order during the trailers and where to go afterwards. Unsolicited concept. Not affiliated with Everyman. Film images from Wicker, Hamnet and Casablanca, shown for illustration only.","headFacts":[{"k":"Role","v":"UX/UI designer, solo"},{"k":"Context","v":"Self-initiated concept"},{"k":"Tools","v":"Figma"}],"image":{"src":"assets/everyman/s-open.png","alt":"Wicker at Baker Street, seats E3 and E4. The ticket shows last orders at 20:25 above the Order food & drinks button.","width":390,"height":844}},
+      {"type":"split","variant":"hero","label":"UX / UI case study · 2026","title":"When can I order food to my seat?","text":"I redesigned the Everyman ticket to show guests when they can order during the trailers and where to go afterwards. I work at Everyman as a team member. This independent redesign grew out of what I noticed while serving guests. It was not commissioned by Everyman. Film images from Wicker, Hamnet and Casablanca, shown for illustration only.","headFacts":[{"k":"Role","v":"UX/UI designer, solo"},{"k":"Context","v":"Self-initiated concept"},{"k":"Tools","v":"Figma"}],"image":{"src":"assets/everyman/s-open.png","alt":"Wicker at Baker Street, seats E3 and E4. The ticket shows last orders at 20:25 above the Order food & drinks button.","width":390,"height":844}},
       {"type": "timeline", "label": "Order to your seat", "start": {"time": "20:00", "text": "Trailers start"}, "end": {"time": "20:25", "text": "Last orders"}, "after": "Film starts. Order at the bar."}, {"type": "section", "value": "The problem"},
       {"type": "heading", "value": "Three ways to order to your seat. The app shows none of them."},
       {"type": "text", "value": "Everyman brings food and drinks to your sofa. Its FAQ lists three ways to order once you are seated: wait for a team member, scan the QR code on your table, or follow a link in the confirmation email. The app, where the ticket lives, mentions none of them."},
