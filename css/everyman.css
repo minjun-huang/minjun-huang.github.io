@@ -34,6 +34,7 @@
   text-decoration: none;
 }
 .has-programme main:has(.em-show) {
+  overflow-x: clip;
   background: var(--bg);
 }
 .em-show {
@@ -1615,6 +1616,7 @@ html:has(.fn-dialog[open]) {
   margin-top: calc(var(--section) - var(--space-32));
 }
 .scenes {
+  scroll-margin-top: var(--em-head);
   position: relative;
   isolation: isolate;
   display: flex;
