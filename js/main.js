@@ -71,18 +71,20 @@ function caseUrl(project) {
 
 function projectRow(project, index) {
   const wip = project.status === "wip";
-  // A project in progress has no case page yet: a plain block, not a link.
-  const row = el(wip ? "div" : "a", wip ? "project-row project-row--wip" : "project-row");
+  const cover = !wip && document.getElementById("cover-" + project.slug);
+  const content = cover ? cover.content.cloneNode(true) : null;
+  // Covers with two destinations use sibling links, never a link inside another link.
+  const caseLink = content?.querySelector("[data-case-link]");
+  const row = el(wip ? "div" : caseLink ? "article" : "a", wip ? "project-row project-row--wip" : "project-row");
   if (wip) {
     row.tabIndex = 0;
   } else {
-    row.href = caseUrl(project);
+    (caseLink || row).href = caseUrl(project);
+    const prototype = content?.querySelector("[data-prototype-link]");
+    if (prototype) prototype.href = caseUrl(project) + "#prototype";
   }
 
-  // Cover layouts are optional. Other projects still use the standard image row.
-  const cover = !wip && document.getElementById("cover-" + project.slug);
-  if (cover) {
-    const content = cover.content.cloneNode(true);
+  if (content) {
     content.querySelector(".project-row__title").prepend(project.title);
     content.querySelector("[data-index]").textContent = String(index + 1).padStart(2, "0");
     row.classList.add("work-cover", "work-cover--" + project.slug);
