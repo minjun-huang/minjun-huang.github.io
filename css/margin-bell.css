@@ -954,3 +954,35 @@
  .mb .app-view .a-home .a-pane{padding-bottom:5px}
 }
 
+
+/* Align sibling tabs without double-counting top padding and label margins. */
+.mb .app-view :is(.a-plan,.a-record,.a-settings) .a-pane{padding-top:12px}
+.mb .app-view :is(.a-plan,.a-record,.a-settings) .a-eyebrow{margin:0}
+.mb .app-view :is(.a-plan,.a-record,.a-settings) h2{margin:8px 0 16px}
+.mb .app-view .a-plan .a-slip{margin-block:16px 24px}
+.mb .app-view .a-plan .a-hold{padding-bottom:0}
+/* Filled, stacked actions need a visible separation even in the bells-off path. */
+.mb .app-view .a-quiet .a-btn + .a-btn{margin-top:12px}
+@media(max-height:760px){
+  .mb .app-view .a-plan .a-slip{padding-block:12px;margin-bottom:16px}
+  .mb .app-view .a-plan .a-divider{margin-block:10px}
+}
+@media(max-height:605px){
+  .mb .app-view .a-exercise .a-pane{padding-bottom:8px}
+  .mb .app-view .a-exercise .a-track{margin:8px 0 4px}
+  .mb .app-view .a-exercise .a-sheet h2{margin:8px 0 4px}
+  .mb .app-view .a-exercise .a-sheet p{margin:6px 0 8px}
+  .mb .app-view .a-exercise .a-next{padding-top:8px}
+}
+@media(max-height:712px) and (min-width:320px){
+  /* Compare the two times side by side when the vertical receipt pushes the main action behind the nav. */
+  .mb .app-view .a-plan .a-slip{
+    display:grid; grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;
+    grid-auto-flow:column;column-gap:6px;padding:16px 8px 12px;text-align:center;
+  }
+  .mb .app-view .a-plan .a-slip span{font-size:13px;letter-spacing:.01em}
+  .mb .app-view .a-plan .a-divider{grid-column:2;grid-row:1/-1;margin:0;border:0;border-left:2px dashed #d0ccc3}
+}
+@media(max-height:605px){
+  .mb .app-view .a-done .a-pane{padding-bottom:12px}
+}
