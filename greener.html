@@ -278,6 +278,96 @@ dialog img.actual{max-height:none;max-width:none}
   .research-notes{stroke-width:4}
 }
 
+/* Check-in detail from the MSc study and the later redesign. */
+#check-in{
+  margin-top:clamp(2.5rem,5vw,5rem);
+  padding-top:clamp(2rem,4vw,4rem);
+  border-top:1px solid var(--line);
+  scroll-margin-top:3rem;
+}
+.checkin-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9%;
+  position:relative;
+  padding:5%;
+  background:var(--case-paper);
+  color:var(--ink);
+  container-type:inline-size;
+}
+.checkin-pair figure{
+  display:grid;
+  align-items:center;
+  grid-template-rows:auto 1fr;
+  row-gap:1.1rem;
+  min-width:0;
+}
+.checkin-pair figcaption{
+  margin:0;
+  color:inherit;
+  text-transform:none;
+  font:400 clamp(1.22rem,4cqi,1.7rem)/1.1 Caveat,"Segoe Print",cursive;
+  letter-spacing:normal;
+}
+.checkin-focus{
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 4px 18px #30281a17;
+}
+.checkin-focus .zoom,.checkin-focus img,.checkin-focus svg{
+  position:absolute;
+  inset:0;
+  height:100%;
+  width:100%;
+}
+.checkin-focus .zoom:focus-visible{outline-offset:-3px}
+.checkin-focus svg,.checkin-arrow{
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.8;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+  pointer-events:none;
+}
+.checkin-arrow{position:absolute;left:46.5%;width:7%;top:54%}
+/* Only the left screen of the archived comparison shows the early prototype. */
+.checkin-before{aspect-ratio:370/226}
+.checkin-before img{width:243.243%;height:auto;transform:translate(-5%,-60%)}
+.checkin-after{aspect-ratio:786/880}
+.checkin-after img{object-fit:cover;object-position:center 22.82%}
+.checkin-after svg{stroke-width:4}
+dialog .expanded-image:has(>img[src$="/compare-task-detail.webp"]){
+  width:min(94vw,calc((95dvh - 60px) * .475),400px);
+  aspect-ratio:400/842;
+  position:relative;
+  overflow:hidden;
+}
+dialog .expanded-image:has(>img.actual[src$="/compare-task-detail.webp"]){width:600px}
+dialog img[src$="/compare-task-detail.webp"]{
+  position:absolute;
+  inset:0;
+  width:225%;
+  height:auto;
+  max-width:none;
+  max-height:none;
+  transform:translate(-3.3333%,-9%);
+}
+@container(max-width:450px){
+  .checkin-pair figure{row-gap:.7rem}
+  .checkin-pair figcaption{font-size:clamp(1rem,5.6cqi,1.35rem)}
+}
+@media(min-width:801px) and (max-width:930px){
+  #check-in{grid-template-columns:1fr;row-gap:1.625rem}
+  #check-in .research-story{max-width:38rem}
+}
+@media(max-width:540px){
+  .checkin-pair{grid-template-columns:1fr;padding:1.5rem 8%;gap:1.8rem;justify-items:center}
+  .checkin-pair figure{width:min(100%,19.5rem)}
+  .checkin-pair figcaption{font-size:1.45rem}
+  .checkin-arrow{display:none}
+}
+
+
 /* Greener / V1 and V2 */
 @font-face{font-family:"Caveat";font-style:normal;font-weight:400;font-display:swap;src:url(assets/greener/notes-caveat.woff) format("woff")}
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url(assets/greener/notes-cormorant-garamond.woff) format("woff")}
@@ -694,6 +784,36 @@ dialog #scale:disabled{opacity:.42;cursor:default}
       <span>Check what to bring.</span>
     </figcaption>
   </figure>
+</div>
+<div class="research-layout" id="check-in">
+  <div class="research-story">
+    <p class="research-source">MSc usability testing <span aria-hidden="true">·</span> 2025</p>
+    <h2>One tap instead of two.</h2>
+    <p>During early usability testing, participants were unsure whether they needed to complete both check-in steps. I made <strong>location confirmation automatic</strong>, leaving just the photo to submit.</p>
+  </div>
+  <div class="checkin-pair">
+    <figure>
+      <figcaption>Before · MSc prototype</figcaption>
+      <div class="checkin-focus checkin-before">
+        <img src="assets/greener/compare-task-detail.webp" width="900" height="960" loading="lazy" alt="Two separate buttons, Location Check-In and Photo Check-In, with the word ‘or’ between them.">
+        <svg viewBox="0 0 370 226" aria-hidden="true">
+          <path d="M191 106 C174 102 157 110 160 126 S211 142 211 123 Q211 104 181 105"/>
+        </svg>
+      </div>
+    </figure>
+    <svg class="checkin-arrow" viewBox="0 0 60 33" aria-hidden="true">
+      <path d="M3 19 Q22 7 55 15 M43 4 Q50 12 56 15 L41 25"/>
+    </svg>
+    <figure>
+      <figcaption>After · V2, not yet tested</figcaption>
+      <div class="checkin-focus checkin-after">
+        <img src="assets/greener/screen-14a96af3abc3.webp" width="786" height="1704" loading="lazy" alt="Kingston Park is already marked Location confirmed. The user can take a photo or choose one from their library.">
+        <svg viewBox="0 0 786 880" aria-hidden="true">
+          <path d="M706 28 C628 16 419 12 428 63 S763 106 760 64 Q758 30 660 25"/>
+        </svg>
+      </div>
+    </figure>
+  </div>
 </div>
 </section>
 <section id="testing"><div class="rule label section-rule"><span>02 / Redesign</span><a href="#contents">Contents ↑</a></div>
