@@ -101,13 +101,50 @@
 }
 .work-cover--sitaware {
   --cover-bg:#e8e8e6; --cover-ink:#181715; --cover-copy:#363533; --detail:#643e32;
+  isolation:isolate;
 }
 .cover-machine {
   position:absolute;
-  top:0; right:6%;
+  top:50%; left:48%;
   width:90.55%;
-  filter:brightness(1.04);
-  mix-blend-mode:multiply;
+  transform:translate(-50%,-50%);
+}
+/* The case link stretches across the artwork. The prototype remains a separate link. */
+.work-cover--sitaware .cover-copy { position:static; z-index:auto }
+.cover-actions {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px clamp(18px,2.15cqi,30px);
+  font-size:clamp(16px,1.42cqi,20px);
+}
+.cover-actions a { white-space:nowrap; }
+.cover-actions .cover-action::after { content:""; position:absolute; inset:0; z-index:1 }
+.cover-actions .cover-action:focus-visible { outline:none }
+.work-cover:has(.cover-actions .cover-action:focus-visible) { outline:3px solid var(--accent); outline-offset:4px }
+.cover-actions .cover-prototype {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  z-index:2;
+  min-height:max(44px,2.8em);
+  padding:0 1.1em;
+  gap:.55em;
+  font-weight:500;
+  letter-spacing:-.018em;
+  color:#fff;
+  background:var(--cover-ink);
+  border-radius:99px;
+}
+.cover-prototype svg { width:.82em; height:.82em; }
+.cover-actions .cover-prototype:focus-visible { outline:3px solid var(--accent); outline-offset:4px }
+.cover-actions .cover-prototype:is(:hover,:focus-visible) { background:#a33424 }
+.work-cover--sitaware:has(.cover-prototype:hover) .cover-action { box-shadow:none }
+@container (min-width:661px) and (max-width:820px) {
+  .cover-actions { font-size:14px; gap:14px }
+  .cover-actions .cover-action { gap:8px; font-size:14px }
+  .cover-actions .cover-prototype { padding-inline:.85em }
 }
 .work-cover--everyman {
   --cover-bg:#171416; --cover-ink:#fff6ee; --cover-copy:#ece0da; --detail:#f1a7af;
@@ -144,7 +181,22 @@
   .work-stamp { width:min(17%,84px); top:auto; bottom:calc(100% + 3cqi); left:73%; }
   .parks { left:13.5%; }
   .pickup { left:52.5%; }
-  .cover-machine { width:85%; right:7.5%; top:4% }
+  .cover-machine { width:91%; left:50% }
+  .work-cover--sitaware .cover-art { margin:4cqi auto 1.5cqi }
+  .cover-actions { gap:clamp(12px,5cqi,24px); font-size:clamp(14px,4cqi,17px); }
+  .cover-actions .cover-action { position:static; width:auto; font-size:inherit; min-height:44px; border-bottom:1px solid; gap:.55em }
+  .cover-actions .cover-action svg { width:1em; height:1em }
+  .cover-actions .cover-prototype { padding-inline:1em }
+}
+@container (max-width:335px) {
+  .cover-actions { gap:12px }
+  .cover-actions .cover-action { gap:6px }
+  .cover-actions .cover-prototype { padding-inline:12px }
+  .cover-actions .cover-prototype svg { width:10px }
+}
+@container (max-width:298px) {
+  .cover-actions .cover-action svg { display:none }
+  .cover-actions .cover-prototype { padding-inline:10px }
   .seats { left:14% }
   .ticket { left:49% }
 }
