@@ -464,6 +464,45 @@ function renderMissing(root, message) {
   root.replaceChildren(back, el("h1", "h2", message));
 }
 
+// The first group shows one ticket at three different points in the screening.
+function renderEverymanScreens(blocks, moments) {
+  const first = blocks.querySelector(".case-figure .feature-m")?.closest(".case-figure");
+  const label = first?.previousElementSibling;
+  if (!label?.matches(".section-rule")) return;
+
+  const screens = el("section", "scenes");
+  screens.id = "screens";
+  label.id = "screens-label";
+  screens.setAttribute("aria-labelledby", label.id);
+  label.before(screens);
+  screens.append(label);
+
+  const topics = ["The ticket", "Ticket access", "Showtimes", "Seats", "Membership"];
+  let index = 0;
+  while (screens.nextElementSibling?.matches(".case-figure")) {
+    const figure = screens.nextElementSibling;
+    const row = figure.querySelector(".feature-m__shots");
+    if (!row) break;
+    const rail = el("div", "rail");
+    row.before(rail);
+    rail.append(row);
+    if (topics[index]) {
+      figure.querySelector(".feature-m__no")?.append(el("span", "topic", topics[index]));
+    }
+    if (index === 0) {
+      figure.classList.add("first");
+      row.querySelectorAll(".feature-m__cap").forEach((cap, i) => {
+        if (!moments?.[i]) return;
+        const stamp = el("time", "", moments[i]);
+        stamp.dateTime = moments[i];
+        cap.prepend(stamp);
+      });
+    }
+    screens.append(figure);
+    index++;
+  }
+}
+
 async function renderCase(root) {
   const slug = new URLSearchParams(window.location.search).get("slug");
   try {
@@ -511,6 +550,7 @@ async function renderCase(root) {
       document.body.classList.add("has-programme");
       root.classList.remove("wrap", "page-head");
       const reading = el("div", "wrap em-story");
+      renderEverymanScreens(blocks, project.programme.moments);
       reading.append(programme.context, blocks);
       if (next) reading.append(next);
       root.replaceChildren(programme.hero, reading);
